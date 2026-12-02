@@ -1,0 +1,309 @@
+# Olli Device Setup SDK cho Android
+
+[English](README.md) | **Tiếng Việt** | [简体中文](README.zh-CN.md)
+
+Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
+(access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
+
+- Artifact: `ai.olli:olli-device-setup:1.0.0`
+- minSdk 21, compileSdk 37 (Android 17)
+- API Kotlin coroutines + API callback cho Java
+- Mã nguồn đóng. Tài liệu API: [`docs/`](docs/index.html), danh sách API public: [`api/olli-device-setup.api`](api/olli-device-setup.api)
+
+## 1. Truy cập Maven repository
+
+SDK được lưu trên GitHub Packages và cần xác thực.
+
+1. Liên hệ Olli để cấp quyền truy cập package cho tài khoản (hoặc organization) GitHub của bạn.
+2. Tạo **Personal Access Token (classic)** trên GitHub, chỉ chọn quyền `read:packages`.
+3. Đặt thông tin đăng nhập trong `~/.gradle/gradle.properties` (không bao giờ đặt trong repository):
+
+   ```properties
+   olli.user=<tên người dùng GitHub>
+   olli.token=<token của bạn>
+   ```
+
+   Trên CI, dùng biến môi trường `OLLI_USER` / `OLLI_TOKEN`.
+
+4. Thêm repository trong `settings.gradle.kts`:
+
+   ```kotlin
+   dependencyResolutionManagement {
+       repositories {
+           google()
+           mavenCentral()
+           maven {
+               url = uri("https://maven.pkg.github.com/olli-ai/olli-device-setup-internal")
+               credentials {
+                   username = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).get()
+                   password = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).get()
+               }
+           }
+       }
+   }
+   ```
+
+5. Thêm dependency:
+
+   ```kotlin
+   dependencies {
+       implementation("ai.olli:olli-device-setup:1.0.0")
+   }
+   ```
+
+Không cần thêm rule ProGuard/R8: các rule đã nằm sẵn trong AAR.
+
+## 2. Khởi tạo
+
+```kotlin
+class MyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        OlliDeviceSetup.init(this, OlliConfig.Builder().debug(BuildConfig.DEBUG).build())
+    }
+}
+```
+
+Gọi `init` trong `Application.onCreate`: SDK theo dõi các activity của bạn để nhận biết hộp thoại Wifi
+của hệ thống Android (xem [Giữ kết nối với Wifi của thiết bị](#giữ-kết-nối-với-wifi-của-thiết-bị-mobile-data-mạng-wifi-khác)).
+
+Các tuỳ chọn của `OlliConfig.Builder`:
+
+| Tuỳ chọn | Mặc định | Mục đích |
+|---|---|---|
+| `debug(Boolean)` | `false` | In log của SDK ra Logcat (tag `OlliDeviceSetup`) |
+| `logListener(OlliLogListener?)` | `null` | Nhận log từng bước trong app (cả bản release) |
+| `okHttpClient(OkHttpClient?)` | `null` | Gửi request của luồng WIFI qua client của bạn (Chucker, OkHttp Profiler...) |
+
+## 3. Quyền (permission)
+
+SDK khai báo các quyền trong manifest của nó (được gộp vào app của bạn) nhưng **không tự xin quyền
+runtime**. Hãy xin quyền trước khi gọi SDK; nếu không, các hàm trả về `PERMISSION_DENIED` (message liệt
+kê các quyền còn thiếu).
+
+```kotlin
+val launcher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { /* ... */ }
+launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH))
+```
+
+| Loại | Phiên bản Android | Quyền runtime |
+|---|---|---|
+| BLUETOOTH | 12+ | `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT` |
+| BLUETOOTH | ≤ 11 | `ACCESS_FINE_LOCATION` (+ bật Vị trí) |
+| WIFI | tất cả | `ACCESS_FINE_LOCATION` (+ bật Vị trí để quét) |
+| WIFI | 13+ | + `NEARBY_WIFI_DEVICES` |
+| WIFI | 17+ và `targetSdk` của app ≥ 37 | + `ACCESS_LOCAL_NETWORK` |
+
+Bluetooth, Wifi và Vị trí phải do người dùng bật: SDK trả về `BLUETOOTH_DISABLED`, `WIFI_DISABLED` hoặc
+`LOCATION_DISABLED` để bạn mở đúng màn hình cài đặt.
+
+### Android 17 (API 37) – truy cập mạng cục bộ
+
+App có targetSdk 37 không thể kết nối tới thiết bị trong mạng cục bộ nếu thiếu quyền runtime
+`ACCESS_LOCAL_NETWORK` (nhóm NEARBY_DEVICES). Luồng WIFI giao tiếp với thiết bị tại
+`http://<gateway của thiết bị>:8080`, vì vậy:
+
+- Nếu app target 37+, hãy xin quyền này (đã có sẵn trong `requiredPermissions(WIFI)`).
+- Nếu app target 36 trở xuống, không cần làm gì.
+- Luồng BLUETOOTH không dùng mạng cục bộ.
+
+### HTTP không mã hoá (cleartext)
+
+Web server của thiết bị dùng `http://`. SDK dùng socket riêng gắn vào mạng của thiết bị, nên bạn
+**không cần** sửa `network_security_config` hay cho phép cleartext. SDK cũng không đổi mạng mặc định
+của app (không dùng `bindProcessToNetwork`).
+
+### Giữ kết nối với Wifi của thiết bị (mobile data, mạng Wifi khác)
+
+Bạn **không** cần tắt mobile data. Request tới thiết bị luôn đi qua mạng của thiết bị, kể cả khi mobile
+data (hoặc mạng khác) vẫn là mạng mặc định cho phần còn lại của app.
+
+- **Android 10+**: SDK xin mạng của thiết bị bằng `WifiNetworkSpecifier`. Android giữ kết nối này cho
+  app tới khi gọi `disconnect()` / kết thúc bước 4 và không tự chuyển mạng dù AP không có internet.
+- **Android 9 trở xuống**: AP của thiết bị trở thành Wifi chính của điện thoại. Vì không có internet,
+  Android có thể hỏi *"Mạng này không có Internet. Vẫn giữ kết nối?"* và một số ROM (MIUI, ...) có thể
+  tự chuyển về Wifi đã lưu. Hãy hướng dẫn người dùng chọn **Giữ kết nối**.
+- **Hộp thoại hệ thống trên Android 10+**: `connect` (WIFI) hiện hộp thoại của Android để kết nối vào AP
+  của thiết bị. Thời gian người dùng ở trong hộp thoại **không** tính vào `timeout` của bước 2 (SDK không
+  bao giờ huỷ yêu cầu khi người dùng còn đang trả lời; hộp thoại không được trả lời sẽ bị bỏ sau 3 phút).
+  Nếu người dùng đóng hộp thoại hoặc đóng thông báo lỗi của nó, `connect` báo lỗi `CONNECT_REJECTED`
+  trong vài giây (không tự thử lại). Nên để timeout từ 10000 ms (mặc định trên Android 11+) trở lên:
+  timeout vẫn dùng cho việc kết nối vào AP sau khi người dùng đồng ý.
+- Nếu điện thoại rời AP của thiết bị trong bước 3 hoặc 4 (thiết bị tắt AP hoặc khởi động lại, tắt
+  Wifi, Android đổi mạng), bước đó báo lỗi `DEVICE_DISCONNECTED` ngay thay vì chờ hết timeout. Hãy gọi
+  lại `connect`.
+
+### Log từng bước
+
+Để biết quá trình cài đặt dừng ở đâu (khi debug hoặc ngoài thực tế), hãy thêm log listener. Mọi giai
+đoạn của mọi bước đều được ghi lại: quét, kết nối BLE GATT / MTU / xác thực, xin mạng Wifi và gateway,
+từng request tới thiết bị (mã HTTP, thời gian), các lần thử lại, trạng thái thiết bị báo về, và lỗi kèm
+mã lỗi. Log không bao giờ chứa mật khẩu, token, `authPass` của BLE hay nội dung dữ liệu gửi đi.
+
+```kotlin
+val config = OlliConfig.Builder()
+    .logListener { entry -> myLog.add(entry.toString()) } // main thread
+    .build()
+```
+
+Ví dụ (BLUETOOTH, bước 3 lỗi):
+
+```
+INFO [GET_WIFI_LIST] Start (type=BLUETOOTH, timeout=default, retryCount=1)
+DEBUG [GET_WIFI_LIST] Preparing the BLE channel (MTU + authentication)
+DEBUG [GET_WIFI_LIST] MTU = 517
+DEBUG [GET_WIFI_LIST] Authentication request sent, waiting for the device
+WARN [GET_WIFI_LIST] Authentication answer not valid (read 3/3)
+ERROR [GET_WIFI_LIST] Failed after 4210 ms: error 4000: Device authentication failed
+```
+
+`debug(true)` cũng in các dòng này ra Logcat (tag `OlliDeviceSetup`). Nội dung log bằng tiếng Anh.
+
+### Debug request Wifi (Chucker, OkHttp Profiler)
+
+Truyền `OkHttpClient` của bạn (bản debug) để các interceptor thấy được request gửi tới thiết bị:
+
+```kotlin
+val config = OlliConfig.Builder().debug(BuildConfig.DEBUG)
+if (BuildConfig.DEBUG) {
+    config.okHttpClient(
+        OkHttpClient.Builder()
+            .addInterceptor(ChuckerInterceptor(context))
+            .addInterceptor(OkHttpProfilerInterceptor())
+            .build()
+    )
+}
+OlliDeviceSetup.init(context, config.build())
+```
+
+OkHttp tuân theo network security config của app, nên bản debug phải cho phép cleartext
+(`cleartextTrafficPermitted="true"`); nếu không, request báo lỗi `CLEARTEXT communication ... not permitted`.
+Không truyền `okHttpClient(...)` thì SDK dùng client riêng, không cần OkHttp cũng không cần cleartext.
+
+### Xung đột khi gộp manifest
+
+Nếu app đã khai báo `BLUETOOTH_SCAN` với flag khác, giữ khai báo của bạn bằng
+`tools:replace="android:usesPermissionFlags"` (hoặc bỏ thuộc tính bằng `tools:remove`).
+SDK khai báo `BLUETOOTH_SCAN` với `neverForLocation`.
+
+## 4. Bốn bước cài đặt (Kotlin)
+
+```kotlin
+lifecycleScope.launch {
+    // 1. Tìm thiết bị tên "<PREFIX>-<serial>". Bỏ qua bước này nếu người dùng tự nhập tên thiết bị.
+    val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
+        is OlliResult.Success -> r.data            // danh sách rỗng = không tìm thấy (không phải lỗi)
+        is OlliResult.Failure -> return@launch showError(r)
+    }
+
+    // 2. Kết nối (SDK giữ kết nối cho bước 3 và 4).
+    val connected = OlliDeviceSetup.connect(devices.first().name, retryCount = 2)
+    if (connected is OlliResult.Failure) return@launch showError(connected)
+
+    // 3. Các mạng Wifi thiết bị nhìn thấy. BLE cần tham số firmware do Olli cung cấp.
+    val wifi = when (val r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = 2)) {
+        is OlliResult.Success -> r.data           // hiển thị, cho người dùng chọn mạng
+        is OlliResult.Failure -> return@launch showError(r)
+    }
+
+    // 4. Gửi thông tin Wifi + server. Khi thành công, SDK tự ngắt kết nối.
+    when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
+        is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
+        is OlliResult.Failure -> showError(r)   // vẫn giữ kết nối: có thể gọi lại setupDevice
+    }
+}
+
+// Khi người dùng rời màn hình cài đặt:
+override fun onDestroy() {
+    OlliDeviceSetup.disconnect()
+    super.onDestroy()
+}
+```
+
+Với luồng **WIFI**, truyền `type = OlliConnectionType.WIFI` cho mọi bước (và `password` cho `connect` nếu
+mật khẩu AP của thiết bị không phải mặc định `"password"`); không cần `bleConfig` / `connectWifiUuid`.
+
+`changeWifi(...)` chuyển thiết bị đã đăng ký sang mạng Wifi khác (tham số giống `setupDevice`, thành công
+khi thiết bị kết nối được vào mạng).
+
+Quy tắc:
+
+- Mỗi lúc chỉ chạy một thao tác: gọi thêm khi đang chạy sẽ trả về `BUSY`.
+- `timeout` (ms) áp dụng cho từng lần thử; `retryCount` = số lần thử lại sau khi lỗi (mặc định 0).
+  Với `scanDevices`, lần quét không tìm thấy thiết bị nào cũng được thử lại.
+- Huỷ coroutine của bạn sẽ huỷ thao tác và giải phóng tài nguyên.
+- `disconnect()` huỷ thao tác đang chạy (trả về `CANCELLED`) và đóng kết nối.
+
+Timeout mặc định (ms):
+
+| Bước | BLUETOOTH | WIFI |
+|---|---|---|
+| 1. `scanDevices` | 5000 | 15000 |
+| 2. `connect` | 10000 | 10000 (Android 11+), 50000 (Android 10 trở xuống) |
+| 3. `getWifiList` | 10000 | 10000 |
+| 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+
+### Java
+
+```java
+OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLUETOOTH, null,
+    new OlliCallback<List<OlliDevice>>() {
+        @Override public void onSuccess(List<OlliDevice> devices) { /* main thread */ }
+        @Override public void onFailure(int errorCode, @NonNull String message) { /* main thread */ }
+    });
+// task.cancel();  // callback không được gọi sau cancel()
+```
+
+Override `onFailure(int errorCode, String message, Integer deviceCode)` để nhận mã lỗi gốc của firmware.
+
+## 5. Mã lỗi
+
+`OlliResult.Failure(errorCode, message, deviceCode)` — `errorCode` là một giá trị trong `OlliErrorCode`;
+`message` bằng tiếng Anh để ghi log; `deviceCode` là mã lỗi gốc của firmware khi lỗi do thiết bị báo về.
+
+| Mã | Tên | Ý nghĩa |
+|---|---|---|
+| 1000 | `NOT_INITIALIZED` | Chưa gọi `init()` |
+| 1001 | `BUSY` | Đang có thao tác khác chạy |
+| 1002 | `INVALID_ARGUMENT` | Thiếu/sai tham số (vd. không có `bleConfig` cho BLUETOOTH) |
+| 1003 | `NOT_CONNECTED` | Gọi bước 3/4 khi chưa kết nối (gọi `connect` trước) |
+| 1004 | `CANCELLED` | Bị huỷ bởi `disconnect()` |
+| 1100 | `PERMISSION_DENIED` | Thiếu quyền runtime (liệt kê trong message) |
+| 1101 | `BLUETOOTH_DISABLED` | Bluetooth đang tắt |
+| 1102 | `WIFI_DISABLED` | Wifi đang tắt |
+| 1103 | `LOCATION_DISABLED` | Vị trí đang tắt |
+| 1104 | `BLUETOOTH_NOT_SUPPORTED` | Điện thoại không hỗ trợ BLE |
+| 2000 | `SCAN_FAILED` | Bước 1 lỗi |
+| 2001 | `SCAN_TIMEOUT` | Bước 1 hết thời gian (API quét báo lỗi) |
+| 3000 | `CONNECT_FAILED` | Bước 2 lỗi |
+| 3001 | `CONNECT_TIMEOUT` | Bước 2 hết thời gian |
+| 3002 | `DEVICE_NOT_FOUND` | Không có thiết bị với tên này |
+| 3003 | `GATEWAY_NOT_FOUND` | Đã vào AP của thiết bị nhưng không có địa chỉ gateway |
+| 3004 | `DEVICE_DISCONNECTED` | Mất kết nối trong bước 3/4 trước khi cài đặt xong (mất liên kết BLE, hoặc điện thoại rời AP của thiết bị). SDK đóng kết nối: hãy gọi lại `connect` |
+| 3005 | `CONNECT_REJECTED` | WIFI, Android 10+: người dùng từ chối/đóng hộp thoại Wifi của hệ thống hoặc đóng thông báo lỗi "không kết nối được". Không tự thử lại |
+| 4000 | `AUTH_FAILED` | Xác thực BLE thất bại (sai `authPass`) |
+| 4001 | `MTU_FAILED` | Yêu cầu MTU thất bại |
+| 4002 | `WIFI_LIST_FAILED` | Bước 3 lỗi |
+| 4003 | `WIFI_LIST_TIMEOUT` | Bước 3 hết thời gian |
+| 5000 | `SETUP_FAILED` | Bước 4 lỗi |
+| 5001 | `SETUP_TIMEOUT` | Bước 4 hết thời gian |
+| 5002 | `DEVICE_WIFI_CONNECT_FAILED` | Thiết bị không vào được Wifi (sai mật khẩu, không tìm thấy SSID, không có internet) |
+| 5003 | `DEVICE_SERVER_REGISTER_FAILED` | Thiết bị không đăng ký được với server |
+| 9000 | `UNKNOWN` | Lỗi không xác định |
+
+Mã firmware trong `deviceCode`: `10001` thiếu SSID, `10002` sai mật khẩu Wifi, `10004` không tìm thấy SSID,
+`10006` Wifi không có internet, `10003` thiếu access token, `10005` server từ chối đăng ký,
+`10008` không kết nối được server, `10009` đăng ký quá thời gian.
+
+## 6. Sample
+
+[`sample/`](sample) là app một màn hình chạy 4 bước, dùng SDK từ Maven.
+Đặt `olli.user` / `olli.token` (xem ở trên), điền các giá trị firmware do Olli cung cấp vào `MainActivity`, rồi chạy:
+
+```bash
+cd sample && ./gradlew :app:installDebug
+```
+
+## Giấy phép
+
+Độc quyền. Xem [LICENSE](LICENSE). Nghiêm cấm dịch ngược, decompile hoặc phân phối lại SDK.

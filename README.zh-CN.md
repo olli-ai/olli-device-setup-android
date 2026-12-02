@@ -1,0 +1,301 @@
+# Olli Device Setup SDK（Android）
+
+[English](README.md) | [Tiếng Việt](README.vi.md) | **简体中文**
+
+在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
+让用户选择 Wi-Fi 网络，并将设备注册到服务器。
+
+- Artifact：`ai.olli:olli-device-setup:1.0.0`
+- minSdk 21，compileSdk 37（Android 17）
+- Kotlin 协程 API + Java 回调 API
+- 闭源。API 参考：[`docs/`](docs/index.html)，公开 API 列表：[`api/olli-device-setup.api`](api/olli-device-setup.api)
+
+## 1. 访问 Maven 仓库
+
+SDK 托管在 GitHub Packages 上，需要身份验证。
+
+1. 请联系 Olli，为您的 GitHub 账号（或组织）开通该 package 的访问权限。
+2. 在 GitHub 创建 **Personal Access Token (classic)**，只勾选 `read:packages` 权限。
+3. 将凭据写入 `~/.gradle/gradle.properties`（切勿提交到代码仓库）：
+
+   ```properties
+   olli.user=<GitHub 用户名>
+   olli.token=<您的 token>
+   ```
+
+   在 CI 上请改用环境变量 `OLLI_USER` / `OLLI_TOKEN`。
+
+4. 在 `settings.gradle.kts` 中添加仓库：
+
+   ```kotlin
+   dependencyResolutionManagement {
+       repositories {
+           google()
+           mavenCentral()
+           maven {
+               url = uri("https://maven.pkg.github.com/olli-ai/olli-device-setup-internal")
+               credentials {
+                   username = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).get()
+                   password = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).get()
+               }
+           }
+       }
+   }
+   ```
+
+5. 添加依赖：
+
+   ```kotlin
+   dependencies {
+       implementation("ai.olli:olli-device-setup:1.0.0")
+   }
+   ```
+
+无需添加 ProGuard/R8 规则：规则已包含在 AAR 中。
+
+## 2. 初始化
+
+```kotlin
+class MyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        OlliDeviceSetup.init(this, OlliConfig.Builder().debug(BuildConfig.DEBUG).build())
+    }
+}
+```
+
+请在 `Application.onCreate` 中调用 `init`：SDK 会跟踪您的 Activity，以识别 Android 系统的 Wi-Fi 对话框
+（参见[保持连接设备 Wi-Fi](#保持连接设备-wi-fi移动数据其他-wi-fi-网络)）。
+
+`OlliConfig.Builder` 选项：
+
+| 选项 | 默认值 | 用途 |
+|---|---|---|
+| `debug(Boolean)` | `false` | 将 SDK 日志输出到 Logcat（tag `OlliDeviceSetup`） |
+| `logListener(OlliLogListener?)` | `null` | 在应用中接收分步日志（release 版本同样可用） |
+| `okHttpClient(OkHttpClient?)` | `null` | 通过您的客户端发送 WIFI 流程的请求（Chucker、OkHttp Profiler 等） |
+
+## 3. 权限
+
+SDK 在其 manifest 中声明所需权限（会合并到您的应用中），但**不会主动申请运行时权限**。请在调用 SDK 之前
+申请权限；否则调用会返回 `PERMISSION_DENIED`（message 中会列出缺少的权限）。
+
+```kotlin
+val launcher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { /* ... */ }
+launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH))
+```
+
+| 类型 | Android 版本 | 运行时权限 |
+|---|---|---|
+| BLUETOOTH | 12+ | `BLUETOOTH_SCAN`、`BLUETOOTH_CONNECT` |
+| BLUETOOTH | ≤ 11 | `ACCESS_FINE_LOCATION`（+ 开启定位） |
+| WIFI | 全部 | `ACCESS_FINE_LOCATION`（+ 扫描时需开启定位） |
+| WIFI | 13+ | + `NEARBY_WIFI_DEVICES` |
+| WIFI | 17+ 且应用 `targetSdk` ≥ 37 | + `ACCESS_LOCAL_NETWORK` |
+
+蓝牙、Wi-Fi 和定位必须由用户开启：SDK 会返回 `BLUETOOTH_DISABLED`、`WIFI_DISABLED` 或
+`LOCATION_DISABLED`，方便您打开对应的设置页面。
+
+### Android 17（API 37）– 本地网络访问
+
+targetSdk 为 37 的应用，如果没有运行时权限 `ACCESS_LOCAL_NETWORK`（NEARBY_DEVICES 权限组），将无法访问本地
+网络中的设备。WIFI 流程通过 `http://<设备网关>:8080` 与设备通信，因此：
+
+- 如果应用 target 37+，请申请该权限（已自动包含在 `requiredPermissions(WIFI)` 中）。
+- 如果应用 target 36 或更低，无需处理。
+- BLUETOOTH 流程不使用本地网络。
+
+### 明文 HTTP（cleartext）
+
+设备的 Web 服务器使用 `http://`。SDK 使用绑定到设备网络的独立 socket，因此您**无需**修改
+`network_security_config`，也无需允许明文流量。SDK 也不会更改应用的默认网络（不使用 `bindProcessToNetwork`）。
+
+### 保持连接设备 Wi-Fi（移动数据、其他 Wi-Fi 网络）
+
+您**无需**关闭移动数据。发往设备的请求始终通过设备网络发送，即使移动数据（或其他网络）仍是应用其余部分的
+默认网络。
+
+- **Android 10+**：SDK 通过 `WifiNetworkSpecifier` 请求设备 AP。Android 会为您的应用保持该连接，直到调用
+  `disconnect()` 或第 4 步结束，并且不会因为 AP 无法上网而切换网络。
+- **Android 9 及以下**：设备 AP 会成为手机的主 Wi-Fi。由于它无法上网，Android 可能询问
+  *“此网络无法访问互联网，是否保持连接？”*，部分 ROM（MIUI 等）还可能自动切回已保存的 Wi-Fi。请引导用户
+  选择**保持连接**。
+- **Android 10+ 系统对话框**：`connect`（WIFI）会弹出 Android 对话框以连接设备 AP。用户在对话框中停留的时间
+  **不计入**第 2 步的 `timeout`（SDK 绝不会取消用户仍在处理的请求；无人响应的对话框会在 3 分钟后放弃）。
+  如果用户关闭对话框或关闭其错误提示，`connect` 会在几秒内返回 `CONNECT_REJECTED`（不会自动重试）。
+  建议 timeout 不低于 10000 ms（Android 11+ 的默认值）：用户同意后，连接 AP 的过程仍受 timeout 限制。
+- 如果在第 3 或第 4 步中手机离开设备 AP（设备关闭 AP 或重启、Wi-Fi 被关闭、Android 切换网络），该步骤会立即
+  返回 `DEVICE_DISCONNECTED`，而不是等到超时。请重新调用 `connect`。
+
+### 分步日志
+
+要了解配置流程在哪一步中断（调试时或现场使用时），请添加日志监听器。每个步骤的每个阶段都会被记录：扫描、
+BLE GATT 连接 / MTU / 认证、Wi-Fi 网络请求与网关、每个发往设备的请求（HTTP 状态码、耗时）、重试、设备上报的
+状态，以及带错误码的失败信息。日志绝不包含密码、token、BLE `authPass` 或数据内容。
+
+```kotlin
+val config = OlliConfig.Builder()
+    .logListener { entry -> myLog.add(entry.toString()) } // 主线程
+    .build()
+```
+
+示例（BLUETOOTH，第 3 步失败）：
+
+```
+INFO [GET_WIFI_LIST] Start (type=BLUETOOTH, timeout=default, retryCount=1)
+DEBUG [GET_WIFI_LIST] Preparing the BLE channel (MTU + authentication)
+DEBUG [GET_WIFI_LIST] MTU = 517
+DEBUG [GET_WIFI_LIST] Authentication request sent, waiting for the device
+WARN [GET_WIFI_LIST] Authentication answer not valid (read 3/3)
+ERROR [GET_WIFI_LIST] Failed after 4210 ms: error 4000: Device authentication failed
+```
+
+`debug(true)` 也会将同样的内容输出到 Logcat（tag `OlliDeviceSetup`）。日志内容为英文。
+
+### 调试 Wi-Fi 请求（Chucker、OkHttp Profiler）
+
+传入您自己的 `OkHttpClient`（debug 版本），让其拦截器能看到发往设备的请求：
+
+```kotlin
+val config = OlliConfig.Builder().debug(BuildConfig.DEBUG)
+if (BuildConfig.DEBUG) {
+    config.okHttpClient(
+        OkHttpClient.Builder()
+            .addInterceptor(ChuckerInterceptor(context))
+            .addInterceptor(OkHttpProfilerInterceptor())
+            .build()
+    )
+}
+OlliDeviceSetup.init(context, config.build())
+```
+
+OkHttp 会遵循应用的网络安全配置，因此 debug 版本必须允许明文流量（`cleartextTrafficPermitted="true"`）；
+否则请求会报错 `CLEARTEXT communication ... not permitted`。
+不调用 `okHttpClient(...)` 时，SDK 使用自带的客户端，既不需要 OkHttp，也不需要允许明文流量。
+
+### Manifest 合并冲突
+
+如果您的应用已用不同的 flag 声明了 `BLUETOOTH_SCAN`，可通过
+`tools:replace="android:usesPermissionFlags"` 保留您的声明（或用 `tools:remove` 移除该属性）。
+SDK 声明的 `BLUETOOTH_SCAN` 带有 `neverForLocation`。
+
+## 4. 四个步骤（Kotlin）
+
+```kotlin
+lifecycleScope.launch {
+    // 1. 查找名称为 "<PREFIX>-<serial>" 的设备。如果用户手动输入设备名，可跳过此步。
+    val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
+        is OlliResult.Success -> r.data            // 空列表 = 未找到（不是错误）
+        is OlliResult.Failure -> return@launch showError(r)
+    }
+
+    // 2. 连接（SDK 会为第 3、4 步保持连接）。
+    val connected = OlliDeviceSetup.connect(devices.first().name, retryCount = 2)
+    if (connected is OlliResult.Failure) return@launch showError(connected)
+
+    // 3. 获取设备能看到的 Wi-Fi 网络。BLE 需要 Olli 提供的固件参数。
+    val wifi = when (val r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = 2)) {
+        is OlliResult.Success -> r.data           // 显示列表，让用户选择网络
+        is OlliResult.Failure -> return@launch showError(r)
+    }
+
+    // 4. 发送 Wi-Fi 凭据和服务器信息。成功后 SDK 会自动断开连接。
+    when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
+        is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
+        is OlliResult.Failure -> showError(r)   // 连接仍保持：可以再次调用 setupDevice
+    }
+}
+
+// 用户离开配置页面时：
+override fun onDestroy() {
+    OlliDeviceSetup.disconnect()
+    super.onDestroy()
+}
+```
+
+对于 **WIFI** 流程，请在每一步传入 `type = OlliConnectionType.WIFI`（如果设备 AP 密码不是默认的
+`"password"`，还需向 `connect` 传入 `password`）；不需要 `bleConfig` / `connectWifiUuid`。
+
+`changeWifi(...)` 用于将已注册的设备切换到其他 Wi-Fi 网络（参数与 `setupDevice` 相同，设备连上网络即视为成功）。
+
+规则：
+
+- 同一时间只能执行一个操作：在运行期间再次调用会返回 `BUSY`。
+- `timeout`（毫秒）作用于每次尝试；`retryCount` = 失败后的额外重试次数（默认 0）。
+  对于 `scanDevices`，未找到任何设备的扫描也会重试。
+- 取消您的协程会取消该操作并释放资源。
+- `disconnect()` 会取消正在运行的操作（返回 `CANCELLED`）并关闭连接。
+
+默认超时（毫秒）：
+
+| 步骤 | BLUETOOTH | WIFI |
+|---|---|---|
+| 1. `scanDevices` | 5000 | 15000 |
+| 2. `connect` | 10000 | 10000（Android 11+），50000（Android 10 及以下） |
+| 3. `getWifiList` | 10000 | 10000 |
+| 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+
+### Java
+
+```java
+OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLUETOOTH, null,
+    new OlliCallback<List<OlliDevice>>() {
+        @Override public void onSuccess(List<OlliDevice> devices) { /* 主线程 */ }
+        @Override public void onFailure(int errorCode, @NonNull String message) { /* 主线程 */ }
+    });
+// task.cancel();  // 调用 cancel() 后不会再回调
+```
+
+重写 `onFailure(int errorCode, String message, Integer deviceCode)` 可获取固件原始错误码。
+
+## 5. 错误码
+
+`OlliResult.Failure(errorCode, message, deviceCode)` — `errorCode` 为 `OlliErrorCode` 中的值；
+`message` 为英文，用于日志；当错误由设备上报时，`deviceCode` 为固件原始错误码。
+
+| 代码 | 名称 | 含义 |
+|---|---|---|
+| 1000 | `NOT_INITIALIZED` | 未调用 `init()` |
+| 1001 | `BUSY` | 已有其他操作在运行 |
+| 1002 | `INVALID_ARGUMENT` | 参数缺失或无效（例如 BLUETOOTH 未提供 `bleConfig`） |
+| 1003 | `NOT_CONNECTED` | 未连接就调用第 3/4 步（请先调用 `connect`） |
+| 1004 | `CANCELLED` | 被 `disconnect()` 取消 |
+| 1100 | `PERMISSION_DENIED` | 缺少运行时权限（message 中列出） |
+| 1101 | `BLUETOOTH_DISABLED` | 蓝牙已关闭 |
+| 1102 | `WIFI_DISABLED` | Wi-Fi 已关闭 |
+| 1103 | `LOCATION_DISABLED` | 定位已关闭 |
+| 1104 | `BLUETOOTH_NOT_SUPPORTED` | 手机不支持 BLE |
+| 2000 | `SCAN_FAILED` | 第 1 步失败 |
+| 2001 | `SCAN_TIMEOUT` | 第 1 步超时（扫描 API 报错） |
+| 3000 | `CONNECT_FAILED` | 第 2 步失败 |
+| 3001 | `CONNECT_TIMEOUT` | 第 2 步超时 |
+| 3002 | `DEVICE_NOT_FOUND` | 找不到该名称的设备 |
+| 3003 | `GATEWAY_NOT_FOUND` | 已连接设备 AP，但获取不到网关地址 |
+| 3004 | `DEVICE_DISCONNECTED` | 第 3/4 步完成前连接中断（BLE 连接断开，或手机离开设备 AP）。SDK 会关闭连接：请重新调用 `connect` |
+| 3005 | `CONNECT_REJECTED` | WIFI，Android 10+：用户拒绝/关闭了系统 Wi-Fi 对话框，或关闭了其“无法连接”错误提示。不会自动重试 |
+| 4000 | `AUTH_FAILED` | BLE 认证失败（`authPass` 错误） |
+| 4001 | `MTU_FAILED` | MTU 请求失败 |
+| 4002 | `WIFI_LIST_FAILED` | 第 3 步失败 |
+| 4003 | `WIFI_LIST_TIMEOUT` | 第 3 步超时 |
+| 5000 | `SETUP_FAILED` | 第 4 步失败 |
+| 5001 | `SETUP_TIMEOUT` | 第 4 步超时 |
+| 5002 | `DEVICE_WIFI_CONNECT_FAILED` | 设备无法连接 Wi-Fi（密码错误、找不到 SSID、无法上网） |
+| 5003 | `DEVICE_SERVER_REGISTER_FAILED` | 设备无法在服务器注册 |
+| 9000 | `UNKNOWN` | 未知错误 |
+
+`deviceCode` 中的固件错误码：`10001` 缺少 SSID，`10002` Wi-Fi 密码错误，`10004` 找不到 SSID，
+`10006` Wi-Fi 无法上网，`10003` 缺少 access token，`10005` 服务器拒绝注册，`10008` 无法连接服务器，
+`10009` 注册超时。
+
+## 6. 示例应用
+
+[`sample/`](sample) 是一个单页面应用，通过 Maven 引入 SDK 并运行这 4 个步骤。
+设置 `olli.user` / `olli.token`（见上文），在 `MainActivity` 中填入 Olli 提供的固件参数，然后运行：
+
+```bash
+cd sample && ./gradlew :app:installDebug
+```
+
+## 许可
+
+专有软件。参见 [LICENSE](LICENSE)。禁止对 SDK 进行逆向工程、反编译或再分发。

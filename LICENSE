@@ -1,0 +1,17 @@
+Olli Device Setup SDK - Proprietary License
+
+Copyright (c) 2026 Olli Inc. All rights reserved.
+
+The Olli Device Setup SDK (the "SDK"), including its binaries, documentation and samples, is the
+confidential and proprietary property of Olli Inc. Use of the SDK is permitted only under a written
+agreement with Olli Inc. and only to integrate Olli devices into the licensee's applications.
+
+Without prior written permission of Olli Inc., you may not:
+  - copy, modify, merge, publish, distribute, sublicense or sell the SDK or any part of it,
+    except as embedded in your application binaries;
+  - reverse engineer, decompile, disassemble or otherwise attempt to derive the source code,
+    algorithms, keys or protocols of the SDK, including its native libraries;
+  - remove or alter any notice of Olli Inc.
+
+THE SDK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL OLLI INC. BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SDK.

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>OlliErrorCode</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
+                    olli-device-setup
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":olli-device-setup/release">release</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":olli-device-setup/release"
+                                       data-filter=":olli-device-setup/release"/>
+                                <span class="checkbox--icon"></span>
+                                release
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    olli-device-setup
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="olli-device-setup::ai.olli.devicesetup/OlliErrorCode///PointingToDeclaration//1486323857">
+  <div class="breadcrumbs"><a href="../../../index.html">olli-device-setup</a><span class="delimiter">/</span><a href="../index.html">ai.olli.devicesetup</a><span class="delimiter">/</span><span class="current">OlliErrorCode</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Olli</span><wbr></wbr><span>Error</span><wbr></wbr><span><span>Code</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">OlliErrorCode</a></div><p class="paragraph">Error codes returned in <a href="../-olli-result/-failure/error-code.html">OlliResult.Failure.errorCode</a> and <a href="../-olli-callback/on-failure.html">OlliCallback.onFailure</a>.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1057376557%2FProperties%2F1486323857" anchor-label="AUTH_FAILED" id="-1057376557%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-a-u-t-h_-f-a-i-l-e-d.html"><span>AUTH_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1057376557%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-a-u-t-h_-f-a-i-l-e-d.html">AUTH_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4000</span></div><div class="brief "><p class="paragraph">BLE authentication with the device failed (wrong <code class="lang-kotlin">authPass</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="956508358%2FProperties%2F1486323857" anchor-label="BLUETOOTH_DISABLED" id="956508358%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-b-l-u-e-t-o-o-t-h_-d-i-s-a-b-l-e-d.html"><span>BLUETOOTH_</span><wbr></wbr><span>DISABLED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="956508358%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-b-l-u-e-t-o-o-t-h_-d-i-s-a-b-l-e-d.html">BLUETOOTH_DISABLED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1101</span></div><div class="brief "><p class="paragraph">Bluetooth is turned off.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-856060138%2FProperties%2F1486323857" anchor-label="BLUETOOTH_NOT_SUPPORTED" id="-856060138%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-b-l-u-e-t-o-o-t-h_-n-o-t_-s-u-p-p-o-r-t-e-d.html"><span>BLUETOOTH_</span><wbr></wbr><span>NOT_</span><wbr></wbr><span>SUPPORTED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-856060138%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-b-l-u-e-t-o-o-t-h_-n-o-t_-s-u-p-p-o-r-t-e-d.html">BLUETOOTH_NOT_SUPPORTED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1104</span></div><div class="brief "><p class="paragraph">The phone does not support Bluetooth Low Energy.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-348180518%2FProperties%2F1486323857" anchor-label="BUSY" id="-348180518%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-b-u-s-y.html"><span><span>BUSY</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-348180518%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-b-u-s-y.html">BUSY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1001</span></div><div class="brief "><p class="paragraph">Another operation is running. The SDK runs one operation at a time.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1929731722%2FProperties%2F1486323857" anchor-label="CANCELLED" id="-1929731722%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-a-n-c-e-l-l-e-d.html"><span><span>CANCELLED</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1929731722%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-a-n-c-e-l-l-e-d.html">CANCELLED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1004</span></div><div class="brief "><p class="paragraph">The operation was cancelled, for example by <a href="../-olli-device-setup/disconnect.html">OlliDeviceSetup.disconnect</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1284561697%2FProperties%2F1486323857" anchor-label="CONNECT_FAILED" id="1284561697%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-o-n-n-e-c-t_-f-a-i-l-e-d.html"><span>CONNECT_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1284561697%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-o-n-n-e-c-t_-f-a-i-l-e-d.html">CONNECT_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3000</span></div><div class="brief "><p class="paragraph">Step 2 failed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1160953280%2FProperties%2F1486323857" anchor-label="CONNECT_REJECTED" id="1160953280%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-o-n-n-e-c-t_-r-e-j-e-c-t-e-d.html"><span>CONNECT_</span><wbr></wbr><span>REJECTED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1160953280%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-o-n-n-e-c-t_-r-e-j-e-c-t-e-d.html">CONNECT_REJECTED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3005</span></div><div class="brief "><p class="paragraph">WIFI flow, Android 10+: the user rejected or dismissed the system dialog that connects the phone to the device access point, or closed its error message (&quot;could not connect&quot;). Not retried automatically: ask the user, then call <code class="lang-kotlin">connect</code> again.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1685179205%2FProperties%2F1486323857" anchor-label="CONNECT_TIMEOUT" id="-1685179205%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-o-n-n-e-c-t_-t-i-m-e-o-u-t.html"><span>CONNECT_</span><wbr></wbr><span>TIMEOUT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1685179205%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-c-o-n-n-e-c-t_-t-i-m-e-o-u-t.html">CONNECT_TIMEOUT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3001</span></div><div class="brief "><p class="paragraph">Step 2 timed out.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1126084611%2FProperties%2F1486323857" anchor-label="DEVICE_DISCONNECTED" id="1126084611%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-d-e-v-i-c-e_-d-i-s-c-o-n-n-e-c-t-e-d.html"><span>DEVICE_</span><wbr></wbr><span><span>DISCONNECTED</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1126084611%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-d-e-v-i-c-e_-d-i-s-c-o-n-n-e-c-t-e-d.html">DEVICE_DISCONNECTED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3004</span></div><div class="brief "><p class="paragraph">The connection to the device was lost during step 3 or 4, before the setup finished. BLUETOOTH: the device dropped the BLE link (out of range, rebooted, Bluetooth turned off). WIFI: the phone left the device access point (the device turned its AP off or rebooted, Wifi was turned off, or Android switched to another network). The SDK closes the connection: call <code class="lang-kotlin">connect</code> again.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="116400934%2FProperties%2F1486323857" anchor-label="DEVICE_NOT_FOUND" id="116400934%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-d-e-v-i-c-e_-n-o-t_-f-o-u-n-d.html"><span>DEVICE_</span><wbr></wbr><span>NOT_</span><wbr></wbr><span>FOUND</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="116400934%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-d-e-v-i-c-e_-n-o-t_-f-o-u-n-d.html">DEVICE_NOT_FOUND</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3002</span></div><div class="brief "><p class="paragraph">No device with the requested name was found.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1251422495%2FProperties%2F1486323857" anchor-label="DEVICE_SERVER_REGISTER_FAILED" id="-1251422495%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-d-e-v-i-c-e_-s-e-r-v-e-r_-r-e-g-i-s-t-e-r_-f-a-i-l-e-d.html"><span>DEVICE_</span><wbr></wbr><span>SERVER_</span><wbr></wbr><span>REGISTER_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1251422495%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-d-e-v-i-c-e_-s-e-r-v-e-r_-r-e-g-i-s-t-e-r_-f-a-i-l-e-d.html">DEVICE_SERVER_REGISTER_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">5003</span></div><div class="brief "><p class="paragraph">The device joined the Wifi network but could not register with the server.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="195320384%2FProperties%2F1486323857" anchor-label="DEVICE_WIFI_CONNECT_FAILED" id="195320384%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-d-e-v-i-c-e_-w-i-f-i_-c-o-n-n-e-c-t_-f-a-i-l-e-d.html"><span>DEVICE_</span><wbr></wbr><span>WIFI_</span><wbr></wbr><span>CONNECT_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="195320384%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-d-e-v-i-c-e_-w-i-f-i_-c-o-n-n-e-c-t_-f-a-i-l-e-d.html">DEVICE_WIFI_CONNECT_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">5002</span></div><div class="brief "><p class="paragraph">The device could not join the Wifi network (wrong password, SSID not found, no internet...).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1460041364%2FProperties%2F1486323857" anchor-label="GATEWAY_NOT_FOUND" id="-1460041364%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-g-a-t-e-w-a-y_-n-o-t_-f-o-u-n-d.html"><span>GATEWAY_</span><wbr></wbr><span>NOT_</span><wbr></wbr><span>FOUND</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1460041364%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-g-a-t-e-w-a-y_-n-o-t_-f-o-u-n-d.html">GATEWAY_NOT_FOUND</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3003</span></div><div class="brief "><p class="paragraph">Connected to the device access point but could not read its gateway address.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1672486446%2FProperties%2F1486323857" anchor-label="INVALID_ARGUMENT" id="1672486446%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-n-v-a-l-i-d_-a-r-g-u-m-e-n-t.html"><span>INVALID_</span><wbr></wbr><span>ARGUMENT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1672486446%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-i-n-v-a-l-i-d_-a-r-g-u-m-e-n-t.html">INVALID_ARGUMENT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1002</span></div><div class="brief "><p class="paragraph">A parameter is missing or invalid (for example <code class="lang-kotlin">bleConfig</code> is null for BLUETOOTH).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-430380415%2FProperties%2F1486323857" anchor-label="LOCATION_DISABLED" id="-430380415%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-l-o-c-a-t-i-o-n_-d-i-s-a-b-l-e-d.html"><span>LOCATION_</span><wbr></wbr><span>DISABLED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-430380415%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-l-o-c-a-t-i-o-n_-d-i-s-a-b-l-e-d.html">LOCATION_DISABLED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1103</span></div><div class="brief "><p class="paragraph">Location is turned off (required for scanning on some Android versions).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1566874853%2FProperties%2F1486323857" anchor-label="MTU_FAILED" id="1566874853%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-m-t-u_-f-a-i-l-e-d.html"><span>MTU_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1566874853%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-m-t-u_-f-a-i-l-e-d.html">MTU_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4001</span></div><div class="brief "><p class="paragraph">The BLE MTU request failed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-270244150%2FProperties%2F1486323857" anchor-label="NOT_CONNECTED" id="-270244150%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-o-t_-c-o-n-n-e-c-t-e-d.html"><span>NOT_</span><wbr></wbr><span>CONNECTED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-270244150%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-n-o-t_-c-o-n-n-e-c-t-e-d.html">NOT_CONNECTED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1003</span></div><div class="brief "><p class="paragraph">Step 3 or 4 was called without a device connection (call <code class="lang-kotlin">connect</code> first).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-316285985%2FProperties%2F1486323857" anchor-label="NOT_INITIALIZED" id="-316285985%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-o-t_-i-n-i-t-i-a-l-i-z-e-d.html"><span>NOT_</span><wbr></wbr><span><span>INITIALIZED</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-316285985%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-n-o-t_-i-n-i-t-i-a-l-i-z-e-d.html">NOT_INITIALIZED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1000</span></div><div class="brief "><p class="paragraph"><a href="../-olli-device-setup/init.html">OlliDeviceSetup.init</a> has not been called.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="606901724%2FProperties%2F1486323857" anchor-label="PERMISSION_DENIED" id="606901724%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-p-e-r-m-i-s-s-i-o-n_-d-e-n-i-e-d.html"><span>PERMISSION_</span><wbr></wbr><span>DENIED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="606901724%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-p-e-r-m-i-s-s-i-o-n_-d-e-n-i-e-d.html">PERMISSION_DENIED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1100</span></div><div class="brief "><p class="paragraph">A runtime permission is missing. The message lists which ones.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="467733416%2FProperties%2F1486323857" anchor-label="SCAN_FAILED" id="467733416%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-a-n_-f-a-i-l-e-d.html"><span>SCAN_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="467733416%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-s-c-a-n_-f-a-i-l-e-d.html">SCAN_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">2000</span></div><div class="brief "><p class="paragraph">Step 1 failed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1237052140%2FProperties%2F1486323857" anchor-label="SCAN_TIMEOUT" id="-1237052140%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-a-n_-t-i-m-e-o-u-t.html"><span>SCAN_</span><wbr></wbr><span>TIMEOUT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1237052140%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-s-c-a-n_-t-i-m-e-o-u-t.html">SCAN_TIMEOUT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">2001</span></div><div class="brief "><p class="paragraph">Step 1 timed out while the scan API reported an error (an empty list is not an error).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1081717300%2FProperties%2F1486323857" anchor-label="SETUP_FAILED" id="1081717300%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-e-t-u-p_-f-a-i-l-e-d.html"><span>SETUP_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1081717300%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-s-e-t-u-p_-f-a-i-l-e-d.html">SETUP_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">5000</span></div><div class="brief "><p class="paragraph">Step 4 failed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="616579080%2FProperties%2F1486323857" anchor-label="SETUP_TIMEOUT" id="616579080%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-e-t-u-p_-t-i-m-e-o-u-t.html"><span>SETUP_</span><wbr></wbr><span>TIMEOUT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="616579080%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-s-e-t-u-p_-t-i-m-e-o-u-t.html">SETUP_TIMEOUT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">5001</span></div><div class="brief "><p class="paragraph">Step 4 timed out.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1667901213%2FProperties%2F1486323857" anchor-label="UNKNOWN" id="1667901213%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-u-n-k-n-o-w-n.html"><span><span>UNKNOWN</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1667901213%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-u-n-k-n-o-w-n.html">UNKNOWN</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">9000</span></div><div class="brief "><p class="paragraph">Unexpected error.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="134979297%2FProperties%2F1486323857" anchor-label="WIFI_DISABLED" id="134979297%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-w-i-f-i_-d-i-s-a-b-l-e-d.html"><span>WIFI_</span><wbr></wbr><span>DISABLED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="134979297%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-w-i-f-i_-d-i-s-a-b-l-e-d.html">WIFI_DISABLED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1102</span></div><div class="brief "><p class="paragraph">Wifi is turned off.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1066665889%2FProperties%2F1486323857" anchor-label="WIFI_LIST_FAILED" id="-1066665889%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-w-i-f-i_-l-i-s-t_-f-a-i-l-e-d.html"><span>WIFI_</span><wbr></wbr><span>LIST_</span><wbr></wbr><span>FAILED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1066665889%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-w-i-f-i_-l-i-s-t_-f-a-i-l-e-d.html">WIFI_LIST_FAILED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4002</span></div><div class="brief "><p class="paragraph">Step 3 failed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1558790339%2FProperties%2F1486323857" anchor-label="WIFI_LIST_TIMEOUT" id="-1558790339%2FProperties%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-w-i-f-i_-l-i-s-t_-t-i-m-e-o-u-t.html"><span>WIFI_</span><wbr></wbr><span>LIST_</span><wbr></wbr><span>TIMEOUT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1558790339%2FProperties%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-w-i-f-i_-l-i-s-t_-t-i-m-e-o-u-t.html">WIFI_LIST_TIMEOUT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4003</span></div><div class="brief "><p class="paragraph">Step 3 timed out.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1663032450%2FFunctions%2F1486323857" anchor-label="message" id="-1663032450%2FFunctions%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="message.html"><span><span>message</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1663032450%2FFunctions%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="message.html"><span class="token function">message</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">code<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Returns the default English message for <a href="message.html">code</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

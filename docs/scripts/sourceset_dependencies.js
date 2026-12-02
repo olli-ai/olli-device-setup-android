@@ -1,0 +1,1 @@
+sourceset_dependencies='{":olli-device-setup/release":[]}'

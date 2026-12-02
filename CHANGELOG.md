@@ -1,0 +1,30 @@
+# Changelog
+
+## 1.0.0 - 2026-12-02
+
+First release.
+
+- 4-step device setup over Bluetooth Low Energy or the device Wifi access point:
+  `scanDevices`, `connect`, `getWifiList`, `setupDevice`.
+- `scanDevices(..., retryCount)`: scans again when a scan fails or finds no device.
+- `changeWifi` to move an already registered device to another Wifi network.
+- Coroutine (`suspend`) API and Java callback API (results on the main thread, cancellable).
+- `requiredPermissions(type)` helper, including Android 17 `ACCESS_LOCAL_NETWORK`.
+- Error codes in `OlliErrorCode`; raw firmware codes in `OlliResult.Failure.deviceCode`.
+- `OlliConfig.Builder.okHttpClient(...)`: optional OkHttp client for the Wifi-flow requests, so app
+  interceptors (Chucker, OkHttpProfiler...) can inspect them in debug builds. OkHttp stays optional.
+- Connection loss during step 3/4 fails the running step right away with
+  `OlliErrorCode.DEVICE_DISCONNECTED` (instead of waiting for the timeout) and closes the connection:
+  BLE link dropped by the device, or the phone leaving the device access point (network lost, or
+  Android 9 and lower switching to another Wifi; requests are never sent over another network).
+- WIFI `connect` on Android 10+: dismissing the system Wifi dialog (or closing its "could not connect"
+  error, which Android 10 does not report to apps) fails right away with
+  `OlliErrorCode.CONNECT_REJECTED`, not retried, instead of waiting for the timeout. The time the user
+  spends in that dialog is not counted in the `connect` timeout.
+- `OlliConfig.Builder.logListener(...)`: step-by-step log (`OlliLogEntry` with level, `OlliStep` and
+  message) for every stage of the BLE and Wifi flows: scan, GATT connection, MTU, authentication,
+  device network request, gateway, each device request with HTTP code and duration, retries, device
+  status, and failures with their error code. Works in release builds; never contains passwords,
+  tokens, the BLE `authPass` or payloads.
+- Partner documentation in English (default), Vietnamese and Simplified Chinese.
+- minSdk 21, compileSdk 37.

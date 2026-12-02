@@ -1,0 +1,311 @@
+# Olli Device Setup SDK for Android
+
+**English** | [Tiếng Việt](README.vi.md) | [简体中文](README.zh-CN.md)
+
+Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
+find the device, connect, let the user pick a Wifi network, and register the device with your server.
+
+- Artifact: `ai.olli:olli-device-setup:1.0.0`
+- minSdk 21, compileSdk 37 (Android 17)
+- Kotlin coroutines API + Java callback API
+- Closed source. API reference: [`docs/`](docs/index.html), public API listing: [`api/olli-device-setup.api`](api/olli-device-setup.api)
+
+## 1. Access the Maven repository
+
+The SDK is hosted on GitHub Packages and needs authentication.
+
+1. Ask Olli to grant your GitHub account (or organization) access to the package.
+2. Create a GitHub **Personal Access Token (classic)** with only the `read:packages` scope.
+3. Put the credentials in `~/.gradle/gradle.properties` (never in your repository):
+
+   ```properties
+   olli.user=<your GitHub user name>
+   olli.token=<your token>
+   ```
+
+   On CI, use the environment variables `OLLI_USER` / `OLLI_TOKEN` instead.
+
+4. Add the repository in `settings.gradle.kts`:
+
+   ```kotlin
+   dependencyResolutionManagement {
+       repositories {
+           google()
+           mavenCentral()
+           maven {
+               url = uri("https://maven.pkg.github.com/olli-ai/olli-device-setup-internal")
+               credentials {
+                   username = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).get()
+                   password = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).get()
+               }
+           }
+       }
+   }
+   ```
+
+5. Add the dependency:
+
+   ```kotlin
+   dependencies {
+       implementation("ai.olli:olli-device-setup:1.0.0")
+   }
+   ```
+
+No ProGuard/R8 rules are needed: they ship inside the AAR.
+
+## 2. Initialize
+
+```kotlin
+class MyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        OlliDeviceSetup.init(this, OlliConfig.Builder().debug(BuildConfig.DEBUG).build())
+    }
+}
+```
+
+Call `init` in `Application.onCreate`: the SDK follows your activities to notice the Android system
+Wifi dialog (see [Staying on the device Wifi](#staying-on-the-device-wifi-mobile-data-other-wifi-networks)).
+
+`OlliConfig.Builder` options:
+
+| Option | Default | Purpose |
+|---|---|---|
+| `debug(Boolean)` | `false` | Print SDK logs to Logcat (tag `OlliDeviceSetup`) |
+| `logListener(OlliLogListener?)` | `null` | Receive the step-by-step log in your app (also in release) |
+| `okHttpClient(OkHttpClient?)` | `null` | Send WIFI-flow requests through your client (Chucker, OkHttp Profiler...) |
+
+## 3. Permissions
+
+The SDK declares its permissions in its manifest (merged into your app) but **does not request
+runtime permissions**. Request them before calling the SDK; otherwise calls fail with
+`PERMISSION_DENIED` (the message lists the missing permissions).
+
+```kotlin
+val launcher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { /* ... */ }
+launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH))
+```
+
+| Type | Android version | Runtime permissions |
+|---|---|---|
+| BLUETOOTH | 12+ | `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT` |
+| BLUETOOTH | ≤ 11 | `ACCESS_FINE_LOCATION` (+ Location turned on) |
+| WIFI | all | `ACCESS_FINE_LOCATION` (+ Location turned on for scanning) |
+| WIFI | 13+ | + `NEARBY_WIFI_DEVICES` |
+| WIFI | 17+ and app `targetSdk` ≥ 37 | + `ACCESS_LOCAL_NETWORK` |
+
+Bluetooth, Wifi and Location must be turned on by the user: the SDK returns `BLUETOOTH_DISABLED`,
+`WIFI_DISABLED` or `LOCATION_DISABLED` so you can show the right settings screen.
+
+### Android 17 (API 37) – local network access
+
+Apps targeting API 37 cannot reach devices on the local network without the runtime permission
+`ACCESS_LOCAL_NETWORK` (NEARBY_DEVICES group). The WIFI flow talks to the device at
+`http://<device gateway>:8080`, so:
+
+- If your app targets 37+, request it (it is included in `requiredPermissions(WIFI)` automatically).
+- If your app targets 36 or lower, nothing to do.
+- The BLUETOOTH flow does not use the local network.
+
+### Cleartext HTTP
+
+The device web server is plain `http://`. The SDK uses its own socket bound to the device network,
+so **you do not need** to change your `network_security_config` or allow cleartext traffic.
+The SDK also does not change your app's default network (no `bindProcessToNetwork`).
+
+### Staying on the device Wifi (mobile data, other Wifi networks)
+
+You do **not** need to turn mobile data off. Requests to the device always go through the device
+network, even while mobile data (or another network) stays the phone's default for the rest of your app.
+
+- **Android 10+**: the SDK requests the device AP with `WifiNetworkSpecifier`. Android keeps that
+  connection for your app until `disconnect()` / the end of step 4 and does not switch away because
+  the AP has no internet.
+- **Android 9 and lower**: the device AP becomes the phone's primary Wifi. Because it has no internet,
+  Android may ask *"This network has no internet access. Stay connected?"* and some ROMs (MIUI, ...)
+  may switch back to a saved Wifi automatically. Tell the user to choose **Stay connected / Keep**.
+- **Android 10+ system dialog**: `connect` (WIFI) shows Android's dialog to join the device AP. The
+  time the user spends in it is **not** counted in the step 2 `timeout` (the SDK never cancels a
+  request the user is still answering; an unanswered dialog is given up after 3 minutes). If the user
+  dismisses the dialog or closes its error message, `connect` fails within a few seconds with
+  `CONNECT_REJECTED` (not retried automatically). Keep the timeout at 10000 ms (the default on
+  Android 11+) or more: it still covers joining the AP once approved.
+- If the phone leaves the device AP during step 3 or 4 (device turned its AP off or rebooted, Wifi
+  turned off, Android switched network), the step fails right away with `DEVICE_DISCONNECTED`
+  instead of waiting for the timeout. Call `connect` again.
+
+### Step-by-step log
+
+To see where a setup stops (in debug or from the field), add a log listener. Every stage of every
+step is reported: scan, BLE GATT connection / MTU / authentication, Wifi network request and gateway,
+each device request (HTTP code, duration), retries, the status reported by the device, and the
+failure with its error code. Entries never contain passwords, tokens, the BLE `authPass` or payloads.
+
+```kotlin
+val config = OlliConfig.Builder()
+    .logListener { entry -> myLog.add(entry.toString()) } // main thread
+    .build()
+```
+
+Example (BLUETOOTH, step 3 failing):
+
+```
+INFO [GET_WIFI_LIST] Start (type=BLUETOOTH, timeout=default, retryCount=1)
+DEBUG [GET_WIFI_LIST] Preparing the BLE channel (MTU + authentication)
+DEBUG [GET_WIFI_LIST] MTU = 517
+DEBUG [GET_WIFI_LIST] Authentication request sent, waiting for the device
+WARN [GET_WIFI_LIST] Authentication answer not valid (read 3/3)
+ERROR [GET_WIFI_LIST] Failed after 4210 ms: error 4000: Device authentication failed
+```
+
+`debug(true)` also prints the same lines to Logcat (tag `OlliDeviceSetup`).
+
+### Debugging Wifi requests (Chucker, OkHttp Profiler)
+
+Pass your own `OkHttpClient` (debug builds) so its interceptors see the requests to the device:
+
+```kotlin
+val config = OlliConfig.Builder().debug(BuildConfig.DEBUG)
+if (BuildConfig.DEBUG) {
+    config.okHttpClient(
+        OkHttpClient.Builder()
+            .addInterceptor(ChuckerInterceptor(context))
+            .addInterceptor(OkHttpProfilerInterceptor())
+            .build()
+    )
+}
+OlliDeviceSetup.init(context, config.build())
+```
+
+OkHttp enforces your network security config, so the debug build must allow cleartext traffic
+(`cleartextTrafficPermitted="true"`); otherwise requests fail with `CLEARTEXT communication ... not permitted`.
+Without `okHttpClient(...)` the SDK uses its own client and needs neither OkHttp nor cleartext.
+
+### Manifest merge conflicts
+
+If your app already declares `BLUETOOTH_SCAN` with different flags, keep yours with
+`tools:replace="android:usesPermissionFlags"` (or remove the attribute with `tools:remove`).
+The SDK declares `BLUETOOTH_SCAN` with `neverForLocation`.
+
+## 4. The 4 steps (Kotlin)
+
+```kotlin
+lifecycleScope.launch {
+    // 1. Find devices named "<PREFIX>-<serial>". Skip this step if the user types the device name.
+    val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
+        is OlliResult.Success -> r.data            // empty list = nothing found (not an error)
+        is OlliResult.Failure -> return@launch showError(r)
+    }
+
+    // 2. Connect (the SDK keeps the connection for steps 3 and 4).
+    val connected = OlliDeviceSetup.connect(devices.first().name, retryCount = 2)
+    if (connected is OlliResult.Failure) return@launch showError(connected)
+
+    // 3. Wifi networks seen by the device. BLE needs the firmware parameters provided by Olli.
+    val wifi = when (val r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = 2)) {
+        is OlliResult.Success -> r.data           // show it, let the user pick a network
+        is OlliResult.Failure -> return@launch showError(r)
+    }
+
+    // 4. Send Wifi credentials + server info. On success the SDK disconnects by itself.
+    when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
+        is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
+        is OlliResult.Failure -> showError(r)   // connection kept: you can call setupDevice again
+    }
+}
+
+// When the user leaves the setup screen:
+override fun onDestroy() {
+    OlliDeviceSetup.disconnect()
+    super.onDestroy()
+}
+```
+
+For the **WIFI** flow pass `type = OlliConnectionType.WIFI` to every step (and `password` to `connect`
+if the device access point password is not the default `"password"`); `bleConfig` / `connectWifiUuid`
+are not needed.
+
+`changeWifi(...)` moves an already registered device to another Wifi network (same parameters as
+`setupDevice`, succeeds when the device joins the network).
+
+Rules:
+
+- One operation at a time: a second call returns `BUSY`.
+- `timeout` (ms) applies to each attempt; `retryCount` = extra attempts after a failure (default 0).
+  For `scanDevices`, a scan that finds no device is also tried again.
+
+Default timeouts:
+
+| Step | BLUETOOTH | WIFI |
+|---|---|---|
+| 1. `scanDevices` | 5000 | 15000 |
+| 2. `connect` | 10000 | 10000 (Android 11+), 50000 (Android 10 and lower) |
+| 3. `getWifiList` | 10000 | 10000 |
+| 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+- Cancelling your coroutine cancels the operation and releases its resources.
+- `disconnect()` cancels the running operation (it returns `CANCELLED`) and closes the connection.
+
+### Java
+
+```java
+OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLUETOOTH, null,
+    new OlliCallback<List<OlliDevice>>() {
+        @Override public void onSuccess(List<OlliDevice> devices) { /* main thread */ }
+        @Override public void onFailure(int errorCode, @NonNull String message) { /* main thread */ }
+    });
+// task.cancel();  // the callback is not called after cancel()
+```
+
+Override `onFailure(int errorCode, String message, Integer deviceCode)` to get the raw firmware code.
+
+## 5. Error codes
+
+`OlliResult.Failure(errorCode, message, deviceCode)` — `errorCode` is one of `OlliErrorCode`;
+`message` is English for logs; `deviceCode` is the raw firmware code when the device reported the error.
+
+| Code | Name | Meaning |
+|---|---|---|
+| 1000 | `NOT_INITIALIZED` | `init()` not called |
+| 1001 | `BUSY` | Another operation is running |
+| 1002 | `INVALID_ARGUMENT` | Missing/invalid parameter (e.g. no `bleConfig` for BLUETOOTH) |
+| 1003 | `NOT_CONNECTED` | Step 3/4 without a connection (call `connect` first) |
+| 1004 | `CANCELLED` | Cancelled by `disconnect()` |
+| 1100 | `PERMISSION_DENIED` | Missing runtime permission (listed in the message) |
+| 1101 | `BLUETOOTH_DISABLED` | Bluetooth is off |
+| 1102 | `WIFI_DISABLED` | Wifi is off |
+| 1103 | `LOCATION_DISABLED` | Location is off |
+| 1104 | `BLUETOOTH_NOT_SUPPORTED` | No BLE on this phone |
+| 2000 | `SCAN_FAILED` | Step 1 failed |
+| 2001 | `SCAN_TIMEOUT` | Step 1 timed out (scan API error) |
+| 3000 | `CONNECT_FAILED` | Step 2 failed |
+| 3001 | `CONNECT_TIMEOUT` | Step 2 timed out |
+| 3002 | `DEVICE_NOT_FOUND` | No device with that name |
+| 3003 | `GATEWAY_NOT_FOUND` | Joined the device AP but no gateway address |
+| 3004 | `DEVICE_DISCONNECTED` | Connection lost during step 3/4 before the setup finished (BLE link dropped, or the phone left the device AP). The SDK closes the connection: call `connect` again |
+| 3005 | `CONNECT_REJECTED` | WIFI, Android 10+: the user rejected/dismissed the system Wifi dialog or closed its "could not connect" error. Not retried automatically |
+| 4000 | `AUTH_FAILED` | BLE authentication failed (wrong `authPass`) |
+| 4001 | `MTU_FAILED` | MTU request failed |
+| 4002 | `WIFI_LIST_FAILED` | Step 3 failed |
+| 4003 | `WIFI_LIST_TIMEOUT` | Step 3 timed out |
+| 5000 | `SETUP_FAILED` | Step 4 failed |
+| 5001 | `SETUP_TIMEOUT` | Step 4 timed out |
+| 5002 | `DEVICE_WIFI_CONNECT_FAILED` | Device could not join the Wifi (wrong password, SSID not found, no internet) |
+| 5003 | `DEVICE_SERVER_REGISTER_FAILED` | Device could not register with the server |
+| 9000 | `UNKNOWN` | Unexpected error |
+
+Firmware codes in `deviceCode`: `10001` missing SSID, `10002` wrong Wifi password, `10004` SSID not
+found, `10006` Wifi without internet, `10003` missing access token, `10005` registration rejected,
+`10008` server unreachable, `10009` registration timeout.
+
+## 6. Sample
+
+[`sample/`](sample) is a one-screen app that runs the 4 steps using the SDK from Maven.
+Set `olli.user` / `olli.token` (see above), put the firmware values from Olli in `MainActivity`, then:
+
+```bash
+cd sample && ./gradlew :app:installDebug
+```
+
+## License
+
+Proprietary. See [LICENSE](LICENSE). Reverse engineering, decompiling or redistributing the SDK is prohibited.

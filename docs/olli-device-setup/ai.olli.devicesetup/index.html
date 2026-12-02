@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ai.olli.devicesetup</title>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    olli-device-setup
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":olli-device-setup/release">release</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":olli-device-setup/release"
+                                       data-filter=":olli-device-setup/release"/>
+                                <span class="checkbox--icon"></span>
+                                release
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    olli-device-setup
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageIds="olli-device-setup::ai.olli.devicesetup////PointingToDeclaration//1486323857">
+  <div class="breadcrumbs"><a href="../../index.html">olli-device-setup</a><span class="delimiter">/</span><span class="current">ai.olli.devicesetup</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1184633348%2FClasslikes%2F1486323857" anchor-label="OlliCallback" id="-1184633348%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-callback/index.html"><span>Olli</span><wbr></wbr><span><span>Callback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1184633348%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-olli-callback/index.html">OlliCallback</a><span class="token operator">&lt;</span><a href="-olli-callback/index.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Callback for apps written in Java (or Kotlin code without coroutines). Every method is invoked on the main thread.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1628063819%2FClasslikes%2F1486323857" anchor-label="OlliCancellable" id="-1628063819%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-cancellable/index.html"><span>Olli</span><wbr></wbr><span><span>Cancellable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1628063819%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-olli-cancellable/index.html">OlliCancellable</a></div><div class="brief "><p class="paragraph">Handle returned by the callback variants of <a href="-olli-device-setup/index.html">OlliDeviceSetup</a> so the app can cancel the operation.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1911337569%2FClasslikes%2F1486323857" anchor-label="OlliConfig" id="-1911337569%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-config/index.html"><span>Olli</span><wbr></wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1911337569%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-olli-config/index.html">OlliConfig</a></div><div class="brief "><p class="paragraph">Configuration passed to <a href="-olli-device-setup/init.html">OlliDeviceSetup.init</a>. Create it with <a href="-olli-config/-builder/index.html">Builder</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="546324073%2FClasslikes%2F1486323857" anchor-label="OlliConnectionType" id="546324073%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-connection-type/index.html"><span>Olli</span><wbr></wbr><span>Connection</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="546324073%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-olli-connection-type/index.html">OlliConnectionType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-olli-connection-type/index.html">OlliConnectionType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">How the SDK talks to the device during setup.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2094269478%2FClasslikes%2F1486323857" anchor-label="OlliDeviceSetup" id="-2094269478%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-device-setup/index.html"><span>Olli</span><wbr></wbr><span>Device</span><wbr></wbr><span><span>Setup</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2094269478%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">object </span><a href="-olli-device-setup/index.html">OlliDeviceSetup</a></div><div class="brief "><p class="paragraph">Entry point of the Olli Device Setup SDK.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2049755828%2FClasslikes%2F1486323857" anchor-label="OlliErrorCode" id="-2049755828%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-error-code/index.html"><span>Olli</span><wbr></wbr><span>Error</span><wbr></wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2049755828%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">object </span><a href="-olli-error-code/index.html">OlliErrorCode</a></div><div class="brief "><p class="paragraph">Error codes returned in <a href="-olli-result/-failure/error-code.html">OlliResult.Failure.errorCode</a> and <a href="-olli-callback/on-failure.html">OlliCallback.onFailure</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1520943827%2FClasslikes%2F1486323857" anchor-label="OlliLogEntry" id="1520943827%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-log-entry/index.html"><span>Olli</span><wbr></wbr><span>Log</span><wbr></wbr><span><span>Entry</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1520943827%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-olli-log-entry/index.html">OlliLogEntry</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>timeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>level<span class="token operator">: </span><a href="-olli-log-level/index.html">OlliLogLevel</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>step<span class="token operator">: </span><a href="-olli-step/index.html">OlliStep</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">One SDK log line. Passwords, tokens, the BLE <code class="lang-kotlin">authPass</code> and request/response bodies are never included, so entries can be shown to users or attached to bug reports.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-871602175%2FClasslikes%2F1486323857" anchor-label="OlliLogLevel" id="-871602175%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-log-level/index.html"><span>Olli</span><wbr></wbr><span>Log</span><wbr></wbr><span><span>Level</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-871602175%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-olli-log-level/index.html">OlliLogLevel</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-olli-log-level/index.html">OlliLogLevel</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Severity of an <a href="-olli-log-entry/index.html">OlliLogEntry</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1993706839%2FClasslikes%2F1486323857" anchor-label="OlliLogListener" id="-1993706839%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-log-listener/index.html"><span>Olli</span><wbr></wbr><span>Log</span><wbr></wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1993706839%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-olli-log-listener/index.html">OlliLogListener</a></div><div class="brief "><p class="paragraph">Receives SDK log entries. See <a href="-olli-config/-builder/log-listener.html">OlliConfig.Builder.logListener</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1875092772%2FClasslikes%2F1486323857" anchor-label="OlliResult" id="1875092772%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-result/index.html"><span>Olli</span><wbr></wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1875092772%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-olli-result/index.html">OlliResult</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-olli-result/index.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Result of an SDK operation: either <a href="-olli-result/-success/index.html">Success</a> with data or <a href="-olli-result/-failure/index.html">Failure</a> with an error code.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="678253909%2FClasslikes%2F1486323857" anchor-label="OlliStep" id="678253909%2FClasslikes%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-olli-step/index.html"><span>Olli</span><wbr></wbr><span><span>Step</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="678253909%2FClasslikes%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-olli-step/index.html">OlliStep</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-olli-step/index.html">OlliStep</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The SDK operation an <a href="-olli-log-entry/index.html">OlliLogEntry</a> belongs to.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
