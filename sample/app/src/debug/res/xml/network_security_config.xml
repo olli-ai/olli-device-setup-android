@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug only. The device access point serves cleartext HTTP on its gateway IP, which is not
+     known in advance, so cleartext is allowed for the whole debug app. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

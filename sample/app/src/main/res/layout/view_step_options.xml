@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Per-step SDK options: timeout of each attempt (ms) and number of extra attempts. Empty = SDK default. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Sample.OptionLabel"
+            android:text="@string/label_timeout" />
+
+        <EditText
+            android:id="@+id/timeout"
+            style="@style/Sample.Field"
+            android:layout_marginTop="0dp"
+            android:hint="@string/hint_sdk_default"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="7"
+            tools:text="10000" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/retryGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="2"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Sample.OptionLabel"
+            android:text="@string/label_retry" />
+
+        <EditText
+            android:id="@+id/retry"
+            style="@style/Sample.Field"
+            android:layout_marginTop="0dp"
+            android:hint="0"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="2"
+            tools:text="0" />
+    </LinearLayout>
+</LinearLayout>

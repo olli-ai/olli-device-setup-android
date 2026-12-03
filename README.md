@@ -8,7 +8,7 @@ find the device, connect, let the user pick a Wifi network, and register the dev
 - Artifact: `ai.olli:olli-device-setup:1.0.0`
 - minSdk 21, compileSdk 37 (Android 17)
 - Kotlin coroutines API + Java callback API
-- Closed source. API reference: [`docs/`](docs/index.html), public API listing: [`api/olli-device-setup.api`](api/olli-device-setup.api)
+- Closed source. API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
 ## 1. Access the Maven repository
 
@@ -299,8 +299,31 @@ found, `10006` Wifi without internet, `10003` missing access token, `10005` regi
 
 ## 6. Sample
 
-[`sample/`](sample) is a one-screen app that runs the 4 steps using the SDK from Maven.
-Set `olli.user` / `olli.token` (see above), put the firmware values from Olli in `MainActivity`, then:
+[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) is a one-screen app that runs the 4 steps using the SDK from Maven: choose
+Bluetooth or Wifi (AP), set the timeout and retries of each step, follow the step-by-step log, and
+(debug build) inspect the device requests with Chucker ("HTTP inspector").
+
+1. Set `olli.user` / `olli.token` (see [Access the Maven repository](#1-access-the-maven-repository)).
+2. Put the values provided by Olli and your test data in `sample/local.properties` (git-ignored,
+   never commit it). Every key is optional; the defaults are fake placeholders, so the BLUETOOTH
+   flow fails until the firmware values are set.
+
+```properties
+sdk.dir=/path/to/Android/sdk
+sample.devicePrefix=<device name prefix>
+sample.ble.authPass=<from Olli>
+sample.ble.serviceUuid=<from Olli>
+sample.ble.authUuid=<from Olli>
+sample.ble.scanWifiUuid=<from Olli>
+sample.ble.connectWifiUuid=<from Olli>
+sample.ble.mtuSize=<from Olli>
+sample.ble.packageLength=<from Olli>
+sample.mqttUrl=<your MQTT url>
+sample.accessToken=<test access token>
+sample.mqttToken=<test MQTT token>
+```
+
+3. Build and install:
 
 ```bash
 cd sample && ./gradlew :app:installDebug
@@ -308,4 +331,4 @@ cd sample && ./gradlew :app:installDebug
 
 ## License
 
-Proprietary. See [LICENSE](LICENSE). Reverse engineering, decompiling or redistributing the SDK is prohibited.
+Proprietary. See [LICENSE](https://github.com/olli-ai/olli-device-setup-android/blob/main/LICENSE). Reverse engineering, decompiling or redistributing the SDK is prohibited.

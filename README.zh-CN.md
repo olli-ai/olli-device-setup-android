@@ -8,7 +8,7 @@
 - Artifact：`ai.olli:olli-device-setup:1.0.0`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
-- 闭源。API 参考：[`docs/`](docs/index.html)，公开 API 列表：[`api/olli-device-setup.api`](api/olli-device-setup.api)
+- 闭源。API 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)，公开 API 列表：[`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
 ## 1. 访问 Maven 仓库
 
@@ -289,8 +289,29 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 
 ## 6. 示例应用
 
-[`sample/`](sample) 是一个单页面应用，通过 Maven 引入 SDK 并运行这 4 个步骤。
-设置 `olli.user` / `olli.token`（见上文），在 `MainActivity` 中填入 Olli 提供的固件参数，然后运行：
+[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) 是一个单页面应用，通过 Maven 引入 SDK 并运行这 4 个步骤：可选择蓝牙或 Wi-Fi（AP），
+为每个步骤设置超时和重试次数，查看分步日志，并可在 debug 版本中通过 Chucker（“HTTP inspector”）查看发往设备的请求。
+
+1. 设置 `olli.user` / `olli.token`（参见[访问 Maven 仓库](#1-访问-maven-仓库)）。
+2. 将 Olli 提供的参数和您的测试数据写入 `sample/local.properties`（已被 git 忽略，切勿提交）。所有键都是可选的；
+   默认值为虚拟占位数据，因此在填入正确的固件参数之前，BLUETOOTH 流程会失败。
+
+```properties
+sdk.dir=/path/to/Android/sdk
+sample.devicePrefix=<设备名称前缀>
+sample.ble.authPass=<由 Olli 提供>
+sample.ble.serviceUuid=<由 Olli 提供>
+sample.ble.authUuid=<由 Olli 提供>
+sample.ble.scanWifiUuid=<由 Olli 提供>
+sample.ble.connectWifiUuid=<由 Olli 提供>
+sample.ble.mtuSize=<由 Olli 提供>
+sample.ble.packageLength=<由 Olli 提供>
+sample.mqttUrl=<您的 MQTT url>
+sample.accessToken=<测试用 access token>
+sample.mqttToken=<测试用 MQTT token>
+```
+
+3. 编译并安装：
 
 ```bash
 cd sample && ./gradlew :app:installDebug
@@ -298,4 +319,4 @@ cd sample && ./gradlew :app:installDebug
 
 ## 许可
 
-专有软件。参见 [LICENSE](LICENSE)。禁止对 SDK 进行逆向工程、反编译或再分发。
+专有软件。参见 [LICENSE](https://github.com/olli-ai/olli-device-setup-android/blob/main/LICENSE)。禁止对 SDK 进行逆向工程、反编译或再分发。

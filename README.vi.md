@@ -8,7 +8,7 @@ Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low 
 - Artifact: `ai.olli:olli-device-setup:1.0.0`
 - minSdk 21, compileSdk 37 (Android 17)
 - API Kotlin coroutines + API callback cho Java
-- Mã nguồn đóng. Tài liệu API: [`docs/`](docs/index.html), danh sách API public: [`api/olli-device-setup.api`](api/olli-device-setup.api)
+- Mã nguồn đóng. Tài liệu API: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
 ## 1. Truy cập Maven repository
 
@@ -297,8 +297,31 @@ Mã firmware trong `deviceCode`: `10001` thiếu SSID, `10002` sai mật khẩu 
 
 ## 6. Sample
 
-[`sample/`](sample) là app một màn hình chạy 4 bước, dùng SDK từ Maven.
-Đặt `olli.user` / `olli.token` (xem ở trên), điền các giá trị firmware do Olli cung cấp vào `MainActivity`, rồi chạy:
+[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) là app một màn hình chạy 4 bước, dùng SDK từ Maven: chọn Bluetooth hoặc Wifi (AP),
+đặt timeout và số lần thử lại cho từng bước, theo dõi log từng bước, và (bản debug) xem request gửi tới
+thiết bị bằng Chucker ("HTTP inspector").
+
+1. Đặt `olli.user` / `olli.token` (xem [Truy cập Maven repository](#1-truy-cập-maven-repository)).
+2. Điền các giá trị do Olli cung cấp và dữ liệu test của bạn vào `sample/local.properties` (đã được
+   git bỏ qua, không bao giờ commit file này). Mọi khoá đều không bắt buộc; giá trị mặc định là dữ liệu
+   giả, nên luồng BLUETOOTH sẽ lỗi cho tới khi điền đúng giá trị firmware.
+
+```properties
+sdk.dir=/path/to/Android/sdk
+sample.devicePrefix=<tiền tố tên thiết bị>
+sample.ble.authPass=<do Olli cung cấp>
+sample.ble.serviceUuid=<do Olli cung cấp>
+sample.ble.authUuid=<do Olli cung cấp>
+sample.ble.scanWifiUuid=<do Olli cung cấp>
+sample.ble.connectWifiUuid=<do Olli cung cấp>
+sample.ble.mtuSize=<do Olli cung cấp>
+sample.ble.packageLength=<do Olli cung cấp>
+sample.mqttUrl=<MQTT url của bạn>
+sample.accessToken=<access token để test>
+sample.mqttToken=<MQTT token để test>
+```
+
+3. Build và cài đặt:
 
 ```bash
 cd sample && ./gradlew :app:installDebug
@@ -306,4 +329,4 @@ cd sample && ./gradlew :app:installDebug
 
 ## Giấy phép
 
-Độc quyền. Xem [LICENSE](LICENSE). Nghiêm cấm dịch ngược, decompile hoặc phân phối lại SDK.
+Độc quyền. Xem [LICENSE](https://github.com/olli-ai/olli-device-setup-android/blob/main/LICENSE). Nghiêm cấm dịch ngược, decompile hoặc phân phối lại SDK.

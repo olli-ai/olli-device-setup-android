@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edge-to-edge: the ScrollView draws behind the system bars; MainActivity pads @id/content with
+     the system bar / cutout / keyboard insets (clipToPadding=false so content scrolls under the bars). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/sdkVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            tools:text="SDK 1.0.0" />
+
+        <!-- Setup method -->
+        <LinearLayout style="@style/Sample.Card">
+
+            <TextView
+                style="@style/Sample.SectionTitle"
+                android:text="@string/mode_title" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/modeBle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/mode_option_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:contentDescription="@null"
+                        android:duplicateParentState="true"
+                        android:src="@drawable/ic_bluetooth"
+                        android:tint="@color/mode_tint" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:duplicateParentState="true"
+                        android:text="@string/mode_ble"
+                        android:textColor="@color/mode_tint"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="@string/mode_ble_desc"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/modeWifi"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/mode_option_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:contentDescription="@null"
+                        android:duplicateParentState="true"
+                        android:src="@drawable/ic_wifi"
+                        android:tint="@color/mode_tint" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:duplicateParentState="true"
+                        android:text="@string/mode_wifi"
+                        android:textColor="@color/mode_tint"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="@string/mode_wifi_desc"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/modeNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/ble_config_note"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnResetOptions"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="4dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:text="@string/action_reset_options"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+
+        <!-- Step 1 -->
+        <LinearLayout style="@style/Sample.Card">
+
+            <TextView
+                style="@style/Sample.SectionTitle"
+                android:text="@string/step1" />
+
+            <EditText
+                android:id="@+id/prefix"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_prefix"
+                android:importantForAutofill="no"
+                tools:text="OLLI" />
+
+            <include
+                android:id="@+id/optionsScan"
+                layout="@layout/view_step_options" />
+
+            <include
+                android:id="@+id/actionScan"
+                layout="@layout/view_step_action" />
+
+            <LinearLayout
+                android:id="@+id/devices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- Step 2 -->
+        <LinearLayout
+            android:id="@+id/cardConnect"
+            style="@style/Sample.Card">
+
+            <TextView
+                style="@style/Sample.SectionTitle"
+                android:text="@string/step2" />
+
+            <EditText
+                android:id="@+id/deviceName"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_device_name"
+                android:importantForAutofill="no" />
+
+            <FrameLayout
+                android:id="@+id/apPasswordGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <EditText
+                    android:id="@+id/apPassword"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_ap_password"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:paddingEnd="48dp"
+                    android:text="password" />
+
+                <ImageButton
+                    android:id="@+id/apPasswordToggle"
+                    style="@style/Sample.PasswordToggle" />
+            </FrameLayout>
+
+            <include
+                android:id="@+id/optionsConnect"
+                layout="@layout/view_step_options" />
+
+            <include
+                android:id="@+id/actionConnect"
+                layout="@layout/view_step_action" />
+        </LinearLayout>
+
+        <!-- Step 3 -->
+        <LinearLayout style="@style/Sample.Card">
+
+            <TextView
+                style="@style/Sample.SectionTitle"
+                android:text="@string/step3" />
+
+            <include
+                android:id="@+id/optionsWifiList"
+                layout="@layout/view_step_options" />
+
+            <include
+                android:id="@+id/actionWifiList"
+                layout="@layout/view_step_action" />
+
+            <LinearLayout
+                android:id="@+id/wifiList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- Step 4 -->
+        <LinearLayout style="@style/Sample.Card">
+
+            <TextView
+                style="@style/Sample.SectionTitle"
+                android:text="@string/step4" />
+
+            <EditText
+                android:id="@+id/ssid"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_ssid"
+                android:importantForAutofill="no" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/wifiPassword"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_wifi_password"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/wifiPasswordToggle"
+                    style="@style/Sample.PasswordToggle" />
+            </FrameLayout>
+
+            <EditText
+                android:id="@+id/mqttUrl"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_mqtt_url"
+                android:importantForAutofill="no"
+                android:inputType="textUri" />
+
+            <EditText
+                android:id="@+id/accessToken"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_access_token"
+                android:importantForAutofill="no" />
+
+            <EditText
+                android:id="@+id/mqttToken"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_mqtt_token"
+                android:importantForAutofill="no" />
+
+            <EditText
+                android:id="@+id/environment"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_environment"
+                android:importantForAutofill="no"
+                android:text="staging" />
+
+            <include
+                android:id="@+id/optionsSetup"
+                layout="@layout/view_step_options" />
+
+            <include
+                android:id="@+id/actionSetup"
+                layout="@layout/view_step_action" />
+
+            <Button
+                android:id="@+id/btnDisconnect"
+                style="@style/Sample.Button.Outline"
+                android:text="@string/action_disconnect" />
+        </LinearLayout>
+
+        <!-- Log -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Sample.SectionTitle"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/log_title" />
+
+            <TextView
+                android:id="@+id/btnHttpInspector"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="@string/action_http_inspector"
+                android:textColor="@color/primary" />
+
+            <TextView
+                android:id="@+id/btnClearLog"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="@string/action_clear_log"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/log_bg"
+            android:fontFamily="monospace"
+            android:minHeight="120dp"
+            android:padding="12dp"
+            android:textColor="@color/log_text"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
