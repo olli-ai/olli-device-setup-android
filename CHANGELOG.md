@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.3 - 2026-12-03
+
+- Explicit failure messages: `OlliResult.Failure.message` (and the `message` of `OlliCallback.onFailure`)
+  now reads `[STEP] ERROR_NAME (code): details | cause: … | last stage: … | after N ms`: the failed
+  operation, the error constant name, the reason (device code, number of attempts), the root cause
+  (for example `IOException: Connection refused`), the last stage reached and the duration.
+  Example: `[GET_WIFI_LIST] AUTH_FAILED (4000): Device authentication failed: the device answer does
+  not match OlliBleConfig.authPass (read 3/3) | last stage: Authentication answer not valid (read 3/3) | after 4210 ms`.
+- `OlliResult.Failure.step`: the `OlliStep` that failed. The 1.0.x constructors are kept; `copy(...)`
+  gained the `step` parameter (Kotlin sources still compile; binaries calling `copy` must be rebuilt).
+- `OlliDeviceSetup.isConnected()` / `connectedDeviceName()`: whether the app is still connected to a
+  device after `connect` (BLE link up, or phone still on the device access point), and its name.
+
 ## 1.0.2 - 2026-12-03
 
 - `OlliDeviceErrorCode`: public constants for every firmware error code returned in

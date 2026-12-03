@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.2`
+- Artifact: `ai.olli:olli-device-setup:1.0.3`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Closed source. API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.2")
+    implementation("ai.olli:olli-device-setup:1.0.3")
 }
 ```
 
@@ -231,6 +231,10 @@ Default timeouts:
 | 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
 - Cancelling your coroutine cancels the operation and releases its resources.
 - `disconnect()` cancels the running operation (it returns `CANCELLED`) and closes the connection.
+- `isConnected()` tells whether the app is still connected to the device (BLE link up, or phone still on
+  the device access point); `connectedDeviceName()` returns its name. Check it before steps 3 and 4 to
+  send the user back to step 2 when the device was lost. It is `false` after a successful `setupDevice`
+  (the SDK disconnects by itself).
 
 ### Java
 
@@ -247,8 +251,15 @@ Override `onFailure(int errorCode, String message, Integer deviceCode)` to get t
 
 ## 5. Error codes
 
-`OlliResult.Failure(errorCode, message, deviceCode)` — `errorCode` is one of `OlliErrorCode`;
-`message` is English for logs; `deviceCode` is the raw firmware code when the device reported the error.
+`OlliResult.Failure(errorCode, message, deviceCode, step)` — `errorCode` is one of `OlliErrorCode`;
+`deviceCode` is the raw firmware code when the device reported the error; `step` is the operation that
+failed. `message` (English, for logs and bug reports) says where and why it failed:
+
+```
+[GET_WIFI_LIST] AUTH_FAILED (4000): Device authentication failed: the device answer does not match OlliBleConfig.authPass (read 3/3) | last stage: Authentication answer not valid (read 3/3) | after 4210 ms
+[SETUP_DEVICE] DEVICE_WIFI_CONNECT_FAILED (5002): The device could not connect to the Wifi network: Wrong Wifi password (device code 10002) | last stage: Device reported error code 10002 | after 8120 ms
+[GET_WIFI_LIST] WIFI_LIST_FAILED (4002): Could not get the Wifi list from the device: Connection refused (failed 2 attempts) | last stage: Wifi list request: IOException Connection refused after 3 ms | after 2105 ms
+```
 
 | Code | Name | Meaning |
 |---|---|---|

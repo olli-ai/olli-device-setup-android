@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.2`
+- Artifact: `ai.olli:olli-device-setup:1.0.3`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Mã nguồn đóng. Tài liệu API: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.2")
+    implementation("ai.olli:olli-device-setup:1.0.3")
 }
 ```
 
@@ -220,6 +220,9 @@ Quy tắc:
   Với `scanDevices`, lần quét không tìm thấy thiết bị nào cũng được thử lại.
 - Huỷ coroutine của bạn sẽ huỷ thao tác và giải phóng tài nguyên.
 - `disconnect()` huỷ thao tác đang chạy (trả về `CANCELLED`) và đóng kết nối.
+- `isConnected()` cho biết app còn kết nối với thiết bị không (liên kết BLE còn mở, hoặc điện thoại vẫn ở
+  trên AP của thiết bị); `connectedDeviceName()` trả về tên thiết bị. Kiểm tra trước bước 3 và 4 để đưa
+  người dùng về bước 2 khi mất thiết bị. Sau khi `setupDevice` thành công giá trị là `false` (SDK tự ngắt kết nối).
 
 Timeout mặc định (ms):
 
@@ -245,8 +248,16 @@ Override `onFailure(int errorCode, String message, Integer deviceCode)` để nh
 
 ## 5. Mã lỗi
 
-`OlliResult.Failure(errorCode, message, deviceCode)` — `errorCode` là một giá trị trong `OlliErrorCode`;
-`message` bằng tiếng Anh để ghi log; `deviceCode` là mã lỗi gốc của firmware khi lỗi do thiết bị báo về.
+`OlliResult.Failure(errorCode, message, deviceCode, step)` — `errorCode` là một giá trị trong `OlliErrorCode`;
+`deviceCode` là mã lỗi gốc của firmware khi lỗi do thiết bị báo về; `step` là bước bị lỗi. `message` (tiếng
+Anh, để ghi log và báo lỗi) cho biết lỗi ở đâu và vì sao: bước, tên mã lỗi, chi tiết (mã firmware, số lần
+thử), nguyên nhân gốc, giai đoạn cuối cùng và thời gian:
+
+```
+[GET_WIFI_LIST] AUTH_FAILED (4000): Device authentication failed: the device answer does not match OlliBleConfig.authPass (read 3/3) | last stage: Authentication answer not valid (read 3/3) | after 4210 ms
+[SETUP_DEVICE] DEVICE_WIFI_CONNECT_FAILED (5002): The device could not connect to the Wifi network: Wrong Wifi password (device code 10002) | last stage: Device reported error code 10002 | after 8120 ms
+[GET_WIFI_LIST] WIFI_LIST_FAILED (4002): Could not get the Wifi list from the device: Connection refused (failed 2 attempts) | last stage: Wifi list request: IOException Connection refused after 3 ms | after 2105 ms
+```
 
 | Mã | Tên | Ý nghĩa |
 |---|---|---|

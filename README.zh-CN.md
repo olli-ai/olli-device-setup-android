@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.2`
+- Artifact：`ai.olli:olli-device-setup:1.0.3`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 闭源。API 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)，公开 API 列表：[`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.2")
+    implementation("ai.olli:olli-device-setup:1.0.3")
 }
 ```
 
@@ -211,6 +211,8 @@ override fun onDestroy() {
   对于 `scanDevices`，未找到任何设备的扫描也会重试。
 - 取消您的协程会取消该操作并释放资源。
 - `disconnect()` 会取消正在运行的操作（返回 `CANCELLED`）并关闭连接。
+- `isConnected()` 表示应用是否仍连接着设备（BLE 连接仍在，或手机仍连接设备 AP）；`connectedDeviceName()`
+  返回设备名称。可在第 3、4 步之前检查，设备断开时引导用户回到第 2 步。`setupDevice` 成功后为 `false`（SDK 会自动断开）。
 
 默认超时（毫秒）：
 
@@ -236,8 +238,15 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 
 ## 5. 错误码
 
-`OlliResult.Failure(errorCode, message, deviceCode)` — `errorCode` 为 `OlliErrorCode` 中的值；
-`message` 为英文，用于日志；当错误由设备上报时，`deviceCode` 为固件原始错误码。
+`OlliResult.Failure(errorCode, message, deviceCode, step)` — `errorCode` 为 `OlliErrorCode` 中的值；
+当错误由设备上报时，`deviceCode` 为固件原始错误码；`step` 为失败的步骤。`message`（英文，用于日志和问题反馈）
+说明错误发生的位置和原因：步骤、错误名称、详情（固件错误码、尝试次数）、根本原因、最后阶段和耗时：
+
+```
+[GET_WIFI_LIST] AUTH_FAILED (4000): Device authentication failed: the device answer does not match OlliBleConfig.authPass (read 3/3) | last stage: Authentication answer not valid (read 3/3) | after 4210 ms
+[SETUP_DEVICE] DEVICE_WIFI_CONNECT_FAILED (5002): The device could not connect to the Wifi network: Wrong Wifi password (device code 10002) | last stage: Device reported error code 10002 | after 8120 ms
+[GET_WIFI_LIST] WIFI_LIST_FAILED (4002): Could not get the Wifi list from the device: Connection refused (failed 2 attempts) | last stage: Wifi list request: IOException Connection refused after 3 ms | after 2105 ms
+```
 
 | 代码 | 名称 | 含义 |
 |---|---|---|

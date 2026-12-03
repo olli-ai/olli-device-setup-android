@@ -113,6 +113,8 @@ public final class ai.olli.devicesetup.OlliDeviceSetup {
   public static final ai.olli.devicesetup.OlliCancellable setupDevice(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<ai.olli.devicesetup.model.OlliSetupResult>);
   public static java.lang.Object changeWifi$default(ai.olli.devicesetup.OlliDeviceSetup, ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation, int, java.lang.Object);
   public static final ai.olli.devicesetup.OlliCancellable changeWifi(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<kotlin.Unit>);
+  public static final boolean isConnected();
+  public static final java.lang.String connectedDeviceName();
   public static final void disconnect();
   public static final void init(android.content.Context);
   public final java.lang.Object scanDevices(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<? extends java.util.List<ai.olli.devicesetup.model.OlliDevice>>>);
@@ -178,16 +180,20 @@ public interface ai.olli.devicesetup.OlliLogListener {
 }
 
 public final class ai.olli.devicesetup.OlliResult$Failure extends ai.olli.devicesetup.OlliResult {
+  public ai.olli.devicesetup.OlliResult$Failure(int, java.lang.String, java.lang.Integer, ai.olli.devicesetup.OlliStep);
   public ai.olli.devicesetup.OlliResult$Failure(int, java.lang.String, java.lang.Integer);
   public ai.olli.devicesetup.OlliResult$Failure(int, java.lang.String, java.lang.Integer, int, kotlin.jvm.internal.DefaultConstructorMarker);
-  public static ai.olli.devicesetup.OlliResult$Failure copy$default(ai.olli.devicesetup.OlliResult$Failure, int, java.lang.String, java.lang.Integer, int, java.lang.Object);
+  public static ai.olli.devicesetup.OlliResult$Failure copy$default(ai.olli.devicesetup.OlliResult$Failure, int, java.lang.String, java.lang.Integer, ai.olli.devicesetup.OlliStep, int, java.lang.Object);
+  public ai.olli.devicesetup.OlliResult$Failure(int, java.lang.String);
   public final int getErrorCode();
   public final java.lang.String getMessage();
   public final java.lang.Integer getDeviceCode();
+  public final ai.olli.devicesetup.OlliStep getStep();
   public final int component1();
   public final java.lang.String component2();
   public final java.lang.Integer component3();
-  public final ai.olli.devicesetup.OlliResult$Failure copy(int, java.lang.String, java.lang.Integer);
+  public final ai.olli.devicesetup.OlliStep component4();
+  public final ai.olli.devicesetup.OlliResult$Failure copy(int, java.lang.String, java.lang.Integer, ai.olli.devicesetup.OlliStep);
   public java.lang.String toString();
   public int hashCode();
   public boolean equals(java.lang.Object);
