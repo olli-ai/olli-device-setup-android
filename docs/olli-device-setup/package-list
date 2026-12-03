@@ -1,6 +1,9 @@
 $dokka.format:html-v1
 $dokka.linkExtension:html
 $dokka.location:ai.olli.devicesetup.model////PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/index.html
+$dokka.location:ai.olli.devicesetup.model/OlliBleConfig.Companion///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-companion/index.html
+$dokka.location:ai.olli.devicesetup.model/OlliBleConfig.Companion/DEFAULT_MTU_SIZE/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-companion/-d-e-f-a-u-l-t_-m-t-u_-s-i-z-e.html
+$dokka.location:ai.olli.devicesetup.model/OlliBleConfig.Companion/DEFAULT_PACKAGE_LENGTH/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-companion/-d-e-f-a-u-l-t_-p-a-c-k-a-g-e_-l-e-n-g-t-h.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/index.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig/OlliBleConfig/#kotlin.Int#kotlin.String#kotlin.String#kotlin.String#kotlin.Int#kotlin.String/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-olli-ble-config.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig/authPass/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/auth-pass.html

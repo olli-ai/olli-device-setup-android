@@ -13,8 +13,6 @@ plugins {
 //   sample.ble.authUuid=...
 //   sample.ble.scanWifiUuid=...
 //   sample.ble.connectWifiUuid=...
-//   sample.ble.mtuSize=...
-//   sample.ble.packageLength=...
 //   sample.mqttUrl=...                step 4 defaults
 //   sample.accessToken=...
 //   sample.mqttToken=...
@@ -23,7 +21,6 @@ val localProps = Properties().apply {
 }
 fun localString(key: String, default: String = ""): String =
     "\"" + localProps.getProperty(key, default).replace("\\", "\\\\").replace("\"", "\\\"") + "\""
-fun localInt(key: String, default: Int): String = (localProps.getProperty(key)?.toIntOrNull() ?: default).toString()
 
 android {
     namespace = "ai.olli.devicesetup.sample"
@@ -42,8 +39,6 @@ android {
         buildConfigField("String", "BLE_AUTH_UUID", localString("sample.ble.authUuid", "00000000-0000-0000-0000-000000000002"))
         buildConfigField("String", "BLE_SCAN_WIFI_UUID", localString("sample.ble.scanWifiUuid", "00000000-0000-0000-0000-000000000003"))
         buildConfigField("String", "BLE_CONNECT_WIFI_UUID", localString("sample.ble.connectWifiUuid", "00000000-0000-0000-0000-000000000004"))
-        buildConfigField("int", "BLE_MTU_SIZE", localInt("sample.ble.mtuSize", 512))
-        buildConfigField("int", "BLE_PACKAGE_LENGTH", localInt("sample.ble.packageLength", 180))
         buildConfigField("String", "DEFAULT_MQTT_URL", localString("sample.mqttUrl", "mqtts://mqtt.example.com:8883"))
         buildConfigField("String", "DEFAULT_ACCESS_TOKEN", localString("sample.accessToken"))
         buildConfigField("String", "DEFAULT_MQTT_TOKEN", localString("sample.mqttToken"))
@@ -70,7 +65,7 @@ android {
 }
 
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.4")
+    implementation("ai.olli:olli-device-setup:1.0.5")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")

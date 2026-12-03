@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.4`
+- Artifact: `ai.olli:olli-device-setup:1.0.5`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Closed source. API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.4")
+    implementation("ai.olli:olli-device-setup:1.0.5")
 }
 ```
 
@@ -177,6 +177,14 @@ The SDK declares `BLUETOOTH_SCAN` with `neverForLocation`.
 ## 4. The 4 steps (Kotlin)
 
 ```kotlin
+// BLE firmware values provided by Olli (BLUETOOTH only). mtuSize (517) and packageLength (200) are optional.
+val bleConfig = OlliBleConfig(
+    authPass = "<from Olli>",
+    serviceUuid = "<from Olli>",
+    authUuid = "<from Olli>",
+    scanWifiUuid = "<from Olli>",
+)
+
 lifecycleScope.launch {
     // 1. Find devices named "<PREFIX>-<serial>". Skip this step if the user types the device name.
     val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
@@ -410,8 +418,6 @@ sample.ble.serviceUuid=<from Olli>
 sample.ble.authUuid=<from Olli>
 sample.ble.scanWifiUuid=<from Olli>
 sample.ble.connectWifiUuid=<from Olli>
-sample.ble.mtuSize=<from Olli>
-sample.ble.packageLength=<from Olli>
 sample.mqttUrl=<your MQTT url>
 sample.accessToken=<test access token>
 sample.mqttToken=<test MQTT token>

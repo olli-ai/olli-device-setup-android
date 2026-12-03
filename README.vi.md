@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.4`
+- Artifact: `ai.olli:olli-device-setup:1.0.5`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Mã nguồn đóng. Tài liệu API: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.4")
+    implementation("ai.olli:olli-device-setup:1.0.5")
 }
 ```
 
@@ -176,6 +176,14 @@ SDK khai báo `BLUETOOTH_SCAN` với `neverForLocation`.
 ## 4. Bốn bước cài đặt (Kotlin)
 
 ```kotlin
+// Thông số BLE của firmware do Olli cung cấp (chỉ cho BLUETOOTH). mtuSize (517) và packageLength (200) không bắt buộc.
+val bleConfig = OlliBleConfig(
+    authPass = "<from Olli>",
+    serviceUuid = "<from Olli>",
+    authUuid = "<from Olli>",
+    scanWifiUuid = "<from Olli>",
+)
+
 lifecycleScope.launch {
     // 1. Tìm thiết bị tên "<PREFIX>-<serial>". Bỏ qua bước này nếu người dùng tự nhập tên thiết bị.
     val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
@@ -406,8 +414,6 @@ sample.ble.serviceUuid=<do Olli cung cấp>
 sample.ble.authUuid=<do Olli cung cấp>
 sample.ble.scanWifiUuid=<do Olli cung cấp>
 sample.ble.connectWifiUuid=<do Olli cung cấp>
-sample.ble.mtuSize=<do Olli cung cấp>
-sample.ble.packageLength=<do Olli cung cấp>
 sample.mqttUrl=<MQTT url của bạn>
 sample.accessToken=<access token để test>
 sample.mqttToken=<MQTT token để test>

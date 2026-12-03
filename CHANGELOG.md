@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 - 2026-12-03
+
+- `OlliBleConfig.mtuSize` and `packageLength` are optional: they default to `517` and `200`
+  (`OlliBleConfig.DEFAULT_MTU_SIZE`, `DEFAULT_PACKAGE_LENGTH`). Java: `new OlliBleConfig(authPass,
+  serviceUuid, authUuid, scanWifiUuid)`. The 1.0.x constructor with every value is kept.
+
 ## 1.0.4 - 2026-12-03
 
 - `OlliConnectionListener` (`OlliDeviceSetup.addConnectionListener` / `removeConnectionListener`):

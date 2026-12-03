@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.4`
+- Artifact：`ai.olli:olli-device-setup:1.0.5`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 闭源。API 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)，公开 API 列表：[`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.4")
+    implementation("ai.olli:olli-device-setup:1.0.5")
 }
 ```
 
@@ -168,6 +168,14 @@ SDK 声明的 `BLUETOOTH_SCAN` 带有 `neverForLocation`。
 ## 4. 四个步骤（Kotlin）
 
 ```kotlin
+// 由 Olli 提供的 BLE 固件参数（仅 BLUETOOTH）。mtuSize（517）和 packageLength（200）可选。
+val bleConfig = OlliBleConfig(
+    authPass = "<from Olli>",
+    serviceUuid = "<from Olli>",
+    authUuid = "<from Olli>",
+    scanWifiUuid = "<from Olli>",
+)
+
 lifecycleScope.launch {
     // 1. 查找名称为 "<PREFIX>-<serial>" 的设备。如果用户手动输入设备名，可跳过此步。
     val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
@@ -390,8 +398,6 @@ sample.ble.serviceUuid=<由 Olli 提供>
 sample.ble.authUuid=<由 Olli 提供>
 sample.ble.scanWifiUuid=<由 Olli 提供>
 sample.ble.connectWifiUuid=<由 Olli 提供>
-sample.ble.mtuSize=<由 Olli 提供>
-sample.ble.packageLength=<由 Olli 提供>
 sample.mqttUrl=<您的 MQTT url>
 sample.accessToken=<测试用 access token>
 sample.mqttToken=<测试用 MQTT token>

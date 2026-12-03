@@ -239,9 +239,19 @@ public final class ai.olli.devicesetup.OlliStep extends java.lang.Enum<ai.olli.d
   public static kotlin.enums.EnumEntries<ai.olli.devicesetup.OlliStep> getEntries();
 }
 
+public final class ai.olli.devicesetup.model.OlliBleConfig$Companion {
+  public ai.olli.devicesetup.model.OlliBleConfig$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+
 public final class ai.olli.devicesetup.model.OlliBleConfig {
+  public static final ai.olli.devicesetup.model.OlliBleConfig$Companion Companion;
+  public static final int DEFAULT_MTU_SIZE;
+  public static final int DEFAULT_PACKAGE_LENGTH;
   public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String);
+  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, int, kotlin.jvm.internal.DefaultConstructorMarker);
   public static ai.olli.devicesetup.model.OlliBleConfig copy$default(ai.olli.devicesetup.model.OlliBleConfig, int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, int, java.lang.Object);
+  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliBleConfig(java.lang.String, java.lang.String, java.lang.String, java.lang.String);
   public final int getMtuSize();
   public final java.lang.String getAuthPass();
   public final java.lang.String getServiceUuid();

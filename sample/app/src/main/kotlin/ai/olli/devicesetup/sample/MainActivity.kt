@@ -58,12 +58,11 @@ import java.util.TimeZone
  */
 class MainActivity : ComponentActivity() {
 
+    // mtuSize (517) and packageLength (200) keep the SDK defaults.
     private val bleConfig = OlliBleConfig(
-        mtuSize = BuildConfig.BLE_MTU_SIZE,
         authPass = BuildConfig.BLE_AUTH_PASS,
         serviceUuid = BuildConfig.BLE_SERVICE_UUID,
         authUuid = BuildConfig.BLE_AUTH_UUID,
-        packageLength = BuildConfig.BLE_PACKAGE_LENGTH,
         scanWifiUuid = BuildConfig.BLE_SCAN_WIFI_UUID,
     )
     private val connectWifiUuid = BuildConfig.BLE_CONNECT_WIFI_UUID
