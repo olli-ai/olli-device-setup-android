@@ -133,7 +133,22 @@
       </div>
       <div data-togglable="FUNCTION">
         <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="-371012%2FFunctions%2F1486323857" anchor-label="changeWifi" id="-371012%2FFunctions%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+        <div class="table"><a data-name="-491543199%2FFunctions%2F1486323857" anchor-label="addConnectionListener" id="-491543199%2FFunctions%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-connection-listener.html"><span>add</span><wbr></wbr><span>Connection</span><wbr></wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-491543199%2FFunctions%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="add-connection-listener.html"><span class="token function">addConnectionListener</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">listener<span class="token operator">: </span><a href="../-olli-connection-listener/index.html">OlliConnectionListener</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Listens to the connection with the device: <a href="../-olli-connection-listener/on-connected.html">OlliConnectionListener.onConnected</a> after a successful <a href="connect.html">connect</a>, and <a href="../-olli-connection-listener/on-connection-lost.html">OlliConnectionListener.onConnectionLost</a> when the device or the network ends the connection before the setup completed (never when the app calls <a href="disconnect.html">disconnect</a> or after a successful <a href="setup-device.html">setupDevice</a> / <a href="change-wifi.html">changeWifi</a>). Callbacks run on the main thread. <a href="disconnect.html">disconnect</a> removes all listeners; otherwise remove it with <a href="remove-connection-listener.html">removeConnectionListener</a> (for example in <code class="lang-kotlin">onDestroy</code>). Adding the same listener twice has no effect, so you can add it before every <a href="connect.html">connect</a>. Can be called before <a href="init.html">init</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-371012%2FFunctions%2F1486323857" anchor-label="changeWifi" id="-371012%2FFunctions%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -188,7 +203,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="disconnect.html"><span class="token function">disconnect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Cancels the running operation (it returns <a href="../-olli-error-code/-c-a-n-c-e-l-l-e-d.html">OlliErrorCode.CANCELLED</a>) and closes any connection to the device. Call it when the user leaves the setup screen.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="disconnect.html"><span class="token function">disconnect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Cancels the running operation (it returns <a href="../-olli-error-code/-c-a-n-c-e-l-l-e-d.html">OlliErrorCode.CANCELLED</a>), closes any connection to the device and removes every <a href="../-olli-connection-listener/index.html">OlliConnectionListener</a> (see <a href="add-connection-listener.html">addConnectionListener</a>). Call it when the user leaves the setup screen.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -234,6 +249,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="is-connected.html"><span class="token function">isConnected</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether the app is connected to a device: <a href="connect.html">connect</a> succeeded and the connection is still alive (BLUETOOTH: the BLE link is up; WIFI: the phone is still on the device access point).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1373587282%2FFunctions%2F1486323857" anchor-label="removeConnectionListener" id="-1373587282%2FFunctions%2F1486323857" data-filterable-set=":olli-device-setup/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":olli-device-setup/release" data-filterable-set=":olli-device-setup/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remove-connection-listener.html"><span>remove</span><wbr></wbr><span>Connection</span><wbr></wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1373587282%2FFunctions%2F1486323857"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":olli-device-setup/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword">fun </span><a href="remove-connection-listener.html"><span class="token function">removeConnectionListener</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">listener<span class="token operator">: </span><a href="../-olli-connection-listener/index.html">OlliConnectionListener</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stops <a href="remove-connection-listener.html">listener</a> from receiving connection events.</p></div></div></div>
                 </div>
               </div>
             </div>

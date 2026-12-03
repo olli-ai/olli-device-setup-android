@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4 - 2026-12-03
+
+- `OlliConnectionListener` (`OlliDeviceSetup.addConnectionListener` / `removeConnectionListener`):
+  `onConnected` after a successful `connect`, and `onConnectionLost` when the device or the network
+  ends the connection before the setup completed, also between two steps (BLE link dropped, device
+  access point lost). Not called when the app disconnects / connects again, nor after a successful
+  `setupDevice` / `changeWifi`. Main thread. The SDK closes a lost connection: `isConnected()` is false.
+  `OlliDeviceSetup.disconnect()` also removes all connection listeners: add yours again before a new `connect`.
+
 ## 1.0.3 - 2026-12-03
 
 - Explicit failure messages: `OlliResult.Failure.message` (and the `message` of `OlliCallback.onFailure`)

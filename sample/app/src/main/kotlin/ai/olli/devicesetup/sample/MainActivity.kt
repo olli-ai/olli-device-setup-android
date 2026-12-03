@@ -1,5 +1,6 @@
 package ai.olli.devicesetup.sample
 
+import ai.olli.devicesetup.OlliConnectionListener
 import ai.olli.devicesetup.OlliConnectionType
 import ai.olli.devicesetup.OlliDeviceErrorCode
 import ai.olli.devicesetup.OlliDeviceSetup
@@ -128,7 +129,28 @@ class MainActivity : ComponentActivity() {
         outState.putString(KEY_TYPE, type.name)
     }
 
+    /**
+     * Connection events from the SDK. A loss while a step runs is already reported by that step
+     * (DEVICE_DISCONNECTED); here we handle the loss between steps (user choosing a Wifi...).
+     */
+    private val connectionListener = object : OlliConnectionListener {
+        override fun onConnected(deviceName: String, type: OlliConnectionType) {
+            print("Connected to $deviceName (${label(type)})")
+        }
+
+        override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
+            print("Connection to $deviceName lost: $reason")
+            if (runningAction == null) {
+                onConnectionLost(
+                    getString(R.string.step_idle),
+                    OlliResult.Failure(OlliErrorCode.DEVICE_DISCONNECTED, reason)
+                )
+            }
+        }
+    }
+
     override fun onDestroy() {
+        OlliDeviceSetup.removeConnectionListener(connectionListener)
         val app = application as SampleApp
         if (app.sdkLogSink == ::printSdkLog) app.sdkLogSink = null
         if (isFinishing) OlliDeviceSetup.disconnect()
@@ -269,6 +291,8 @@ class MainActivity : ComponentActivity() {
         runStep(
             action = binding.actionConnect, stepName = getString(R.string.step2), loading = R.string.loading_connect,
             call = {
+                // disconnect() removes the connection listeners: add ours before every connection.
+                OlliDeviceSetup.addConnectionListener(connectionListener)
                 OlliDeviceSetup.connect(name = name, type = type, password = apPassword, timeout = opts.timeout, retryCount = opts.retry)
             },
         ) { getString(R.string.result_connect, name) }

@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.3`
+- Artifact: `ai.olli:olli-device-setup:1.0.4`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Mã nguồn đóng. Tài liệu API: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.3")
+    implementation("ai.olli:olli-device-setup:1.0.4")
 }
 ```
 
@@ -223,6 +223,21 @@ Quy tắc:
 - `isConnected()` cho biết app còn kết nối với thiết bị không (liên kết BLE còn mở, hoặc điện thoại vẫn ở
   trên AP của thiết bị); `connectedDeviceName()` trả về tên thiết bị. Kiểm tra trước bước 3 và 4 để đưa
   người dùng về bước 2 khi mất thiết bị. Sau khi `setupDevice` thành công giá trị là `false` (SDK tự ngắt kết nối).
+- `addConnectionListener(OlliConnectionListener)` báo `onConnected` sau khi `connect` thành công và
+  `onConnectionLost(deviceName, type, reason)` khi thiết bị hoặc mạng làm mất kết nối trước khi cài đặt
+  xong, kể cả lúc giữa hai bước (không báo khi app gọi `disconnect()` hay sau khi cài đặt thành công).
+  Chạy trên main thread. `disconnect()` gỡ toàn bộ listener (ngoài ra có thể gỡ bằng `removeConnectionListener`):
+  nếu kết nối lại thì đăng ký listener lại trước khi gọi `connect`.
+
+  ```kotlin
+  private val listener = object : OlliConnectionListener {
+      override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
+          showReconnect(deviceName) // quay về bước 2
+      }
+  }
+  OlliDeviceSetup.addConnectionListener(listener)    // before each connect()
+  OlliDeviceSetup.disconnect()                       // also removes the listener
+  ```
 
 Timeout mặc định (ms):
 

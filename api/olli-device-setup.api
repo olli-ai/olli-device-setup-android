@@ -29,6 +29,18 @@ public final class ai.olli.devicesetup.OlliConfig {
   public final ai.olli.devicesetup.OlliLogListener getLogListener();
 }
 
+public final class ai.olli.devicesetup.OlliConnectionListener$DefaultImpls {
+  public static void onConnected(ai.olli.devicesetup.OlliConnectionListener, java.lang.String, ai.olli.devicesetup.OlliConnectionType);
+  public static void onConnectionLost(ai.olli.devicesetup.OlliConnectionListener, java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.String);
+}
+
+public interface ai.olli.devicesetup.OlliConnectionListener {
+  public static void access$onConnected$jd(ai.olli.devicesetup.OlliConnectionListener, java.lang.String, ai.olli.devicesetup.OlliConnectionType);
+  public static void access$onConnectionLost$jd(ai.olli.devicesetup.OlliConnectionListener, java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.String);
+  public default void onConnected(java.lang.String, ai.olli.devicesetup.OlliConnectionType);
+  public default void onConnectionLost(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.String);
+}
+
 public final class ai.olli.devicesetup.OlliConnectionType extends java.lang.Enum<ai.olli.devicesetup.OlliConnectionType> {
   public static final ai.olli.devicesetup.OlliConnectionType BLUETOOTH;
   public static final ai.olli.devicesetup.OlliConnectionType WIFI;
@@ -113,6 +125,8 @@ public final class ai.olli.devicesetup.OlliDeviceSetup {
   public static final ai.olli.devicesetup.OlliCancellable setupDevice(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<ai.olli.devicesetup.model.OlliSetupResult>);
   public static java.lang.Object changeWifi$default(ai.olli.devicesetup.OlliDeviceSetup, ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation, int, java.lang.Object);
   public static final ai.olli.devicesetup.OlliCancellable changeWifi(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<kotlin.Unit>);
+  public static final void addConnectionListener(ai.olli.devicesetup.OlliConnectionListener);
+  public static final void removeConnectionListener(ai.olli.devicesetup.OlliConnectionListener);
   public static final boolean isConnected();
   public static final java.lang.String connectedDeviceName();
   public static final void disconnect();

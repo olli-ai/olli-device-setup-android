@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.3`
+- Artifact: `ai.olli:olli-device-setup:1.0.4`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Closed source. API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.3")
+    implementation("ai.olli:olli-device-setup:1.0.4")
 }
 ```
 
@@ -235,6 +235,21 @@ Default timeouts:
   the device access point); `connectedDeviceName()` returns its name. Check it before steps 3 and 4 to
   send the user back to step 2 when the device was lost. It is `false` after a successful `setupDevice`
   (the SDK disconnects by itself).
+- `addConnectionListener(OlliConnectionListener)` reports `onConnected` after `connect` and
+  `onConnectionLost(deviceName, type, reason)` when the device or the network ends the connection before
+  the setup completed, also between two steps (not after `disconnect()` nor after a successful setup).
+  Main thread. `disconnect()` removes all connection listeners (otherwise use `removeConnectionListener`):
+  add yours again before connecting again.
+
+  ```kotlin
+  private val listener = object : OlliConnectionListener {
+      override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
+          showReconnect(deviceName) // back to step 2
+      }
+  }
+  OlliDeviceSetup.addConnectionListener(listener)    // before each connect()
+  OlliDeviceSetup.disconnect()                       // also removes the listener
+  ```
 
 ### Java
 

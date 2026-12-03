@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.3`
+- Artifact：`ai.olli:olli-device-setup:1.0.4`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 闭源。API 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)，公开 API 列表：[`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.3")
+    implementation("ai.olli:olli-device-setup:1.0.4")
 }
 ```
 
@@ -213,6 +213,20 @@ override fun onDestroy() {
 - `disconnect()` 会取消正在运行的操作（返回 `CANCELLED`）并关闭连接。
 - `isConnected()` 表示应用是否仍连接着设备（BLE 连接仍在，或手机仍连接设备 AP）；`connectedDeviceName()`
   返回设备名称。可在第 3、4 步之前检查，设备断开时引导用户回到第 2 步。`setupDevice` 成功后为 `false`（SDK 会自动断开）。
+- `addConnectionListener(OlliConnectionListener)`：`connect` 成功后回调 `onConnected`；在配置完成前，
+  设备或网络导致连接断开时（包括两个步骤之间）回调 `onConnectionLost(deviceName, type, reason)`
+  （调用 `disconnect()` 或配置成功后不会回调）。在主线程回调。`disconnect()` 会移除所有连接监听器
+  （也可用 `removeConnectionListener` 单独移除）：重新连接前请再次添加监听器。
+
+  ```kotlin
+  private val listener = object : OlliConnectionListener {
+      override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
+          showReconnect(deviceName) // 回到第 2 步
+      }
+  }
+  OlliDeviceSetup.addConnectionListener(listener)    // before each connect()
+  OlliDeviceSetup.disconnect()                       // also removes the listener
+  ```
 
 默认超时（毫秒）：
 
