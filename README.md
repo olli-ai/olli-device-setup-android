@@ -28,6 +28,12 @@ The SDK is hosted on GitHub Packages and needs authentication.
 4. Add the repository in `settings.gradle.kts`:
 
    ```kotlin
+   val olliUser = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).orNull
+   val olliToken = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).orNull
+   if (olliUser.isNullOrBlank() || olliToken.isNullOrBlank()) {
+       throw GradleException("Set olli.user / olli.token in ~/.gradle/gradle.properties (or OLLI_USER / OLLI_TOKEN)")
+   }
+
    dependencyResolutionManagement {
        repositories {
            google()
@@ -35,8 +41,8 @@ The SDK is hosted on GitHub Packages and needs authentication.
            maven {
                url = uri("https://maven.pkg.github.com/olli-ai/olli-device-setup-internal")
                credentials {
-                   username = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).get()
-                   password = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).get()
+                   username = olliUser
+                   password = olliToken
                }
            }
        }
