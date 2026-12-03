@@ -213,20 +213,7 @@ override fun onDestroy() {
 - `disconnect()` 会取消正在运行的操作（返回 `CANCELLED`）并关闭连接。
 - `isConnected()` 表示应用是否仍连接着设备（BLE 连接仍在，或手机仍连接设备 AP）；`connectedDeviceName()`
   返回设备名称。可在第 3、4 步之前检查，设备断开时引导用户回到第 2 步。`setupDevice` 成功后为 `false`（SDK 会自动断开）。
-- `addConnectionListener(OlliConnectionListener)`：`connect` 成功后回调 `onConnected`；在配置完成前，
-  设备或网络导致连接断开时（包括两个步骤之间）回调 `onConnectionLost(deviceName, type, reason)`
-  （调用 `disconnect()` 或配置成功后不会回调）。在主线程回调。`disconnect()` 会移除所有连接监听器
-  （也可用 `removeConnectionListener` 单独移除）：重新连接前请再次添加监听器。
-
-  ```kotlin
-  private val listener = object : OlliConnectionListener {
-      override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
-          showReconnect(deviceName) // 回到第 2 步
-      }
-  }
-  OlliDeviceSetup.addConnectionListener(listener)    // before each connect()
-  OlliDeviceSetup.disconnect()                       // also removes the listener
-  ```
+- 连接 / 断开事件：见[连接监听器](#连接监听器)。
 
 默认超时（毫秒）：
 
@@ -236,6 +223,87 @@ override fun onDestroy() {
 | 2. `connect` | 10000 | 10000（Android 11+），50000（Android 10 及以下） |
 | 3. `getWifiList` | 10000 | 10000 |
 | 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+
+### 连接监听器
+
+`OlliConnectionListener` 在与设备建立连接和连接断开时通知应用，使应用能立即引导用户回到第 2 步
+（例如用户正在选择 Wi-Fi 网络时），而不是等到第 4 步才失败。
+
+| 回调 | 何时调用 |
+|---|---|
+| `onConnected(deviceName, type)` | `connect` 成功。 |
+| `onConnectionLost(deviceName, type, reason)` | 在**配置完成之前**，设备或网络导致连接断开：设备超出范围、重启或关机，手机关闭蓝牙 / Wi-Fi，手机离开设备 AP。包括两个步骤之间、没有操作运行时。 |
+
+应用主动断开连接（`disconnect()`、新的 `connect`）或 `setupDevice` / `changeWifi` 成功后 SDK
+自动关闭连接时，**不会**回调 `onConnectionLost`。每个连接最多回调一次。
+
+- 两个方法都有空的默认实现：只需重写需要的方法（Kotlin 和 Java 均可）。
+- 在主线程回调。
+- 回调 `onConnectionLost` 时 SDK 已关闭连接：`isConnected()` 为 `false`，请重新调用 `connect`。
+  `reason` 是用于日志的英文说明，不要直接展示给用户。
+- 如果有步骤正在运行，该步骤也会以 `DEVICE_DISCONNECTED` 失败。两者顺序不固定：断开只需处理一次。
+- 第 4 步中设备可能因切换到新的 Wi-Fi 网络而断开连接：在告诉用户配置失败之前，请先在服务器上检查设备是否已注册。
+- `disconnect()` 会移除**所有**监听器：每次 `connect` 之前都要添加监听器（重复添加同一个监听器不会生效）。
+  页面销毁时用 `removeConnectionListener` 移除。
+
+```kotlin
+class SetupActivity : AppCompatActivity() {
+    private var lostShown = false // the loss of the current connection was already shown
+
+    private val connectionListener = object : OlliConnectionListener {
+        override fun onConnected(deviceName: String, type: OlliConnectionType) {
+            Log.d(TAG, "Connected to $deviceName ($type)")
+        }
+
+        override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
+            Log.w(TAG, "Connection to $deviceName lost: $reason")
+            showConnectionLost()
+        }
+    }
+
+    private fun connect(name: String) = lifecycleScope.launch {
+        OlliDeviceSetup.addConnectionListener(connectionListener) // before EVERY connect()
+        lostShown = false
+        when (val r = OlliDeviceSetup.connect(name)) {
+            is OlliResult.Success -> loadWifiList()
+            is OlliResult.Failure -> showError(r)
+        }
+    }
+
+    // Steps 3 and 4: a failure with DEVICE_DISCONNECTED is the same loss.
+    private fun onStepFailed(r: OlliResult.Failure) {
+        if (r.errorCode == OlliErrorCode.DEVICE_DISCONNECTED) showConnectionLost() else showError(r)
+    }
+
+    private fun showConnectionLost() {
+        if (lostShown) return // reported by the listener AND by the running step
+        lostShown = true
+        // tell the user, then go back to step 2 (the Wifi list of this connection is no longer valid)
+    }
+
+    override fun onDestroy() {
+        OlliDeviceSetup.removeConnectionListener(connectionListener)
+        if (isFinishing) OlliDeviceSetup.disconnect() // also removes all listeners
+        super.onDestroy()
+    }
+}
+```
+
+Java：
+
+```java
+private final OlliConnectionListener connectionListener = new OlliConnectionListener() {
+    @Override
+    public void onConnectionLost(String deviceName, OlliConnectionType type, String reason) {
+        showConnectionLost();
+    }
+};
+
+OlliDeviceSetup.addConnectionListener(connectionListener);    // before each connect
+OlliDeviceSetup.removeConnectionListener(connectionListener); // when the screen goes away
+```
+
+[示例应用](#6-示例应用)会显示连接断开对话框并引导用户回到第 2 步。
 
 ### Java
 

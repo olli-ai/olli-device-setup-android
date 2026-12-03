@@ -229,27 +229,99 @@ Default timeouts:
 | 2. `connect` | 10000 | 10000 (Android 11+), 50000 (Android 10 and lower) |
 | 3. `getWifiList` | 10000 | 10000 |
 | 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+
 - Cancelling your coroutine cancels the operation and releases its resources.
 - `disconnect()` cancels the running operation (it returns `CANCELLED`) and closes the connection.
 - `isConnected()` tells whether the app is still connected to the device (BLE link up, or phone still on
   the device access point); `connectedDeviceName()` returns its name. Check it before steps 3 and 4 to
   send the user back to step 2 when the device was lost. It is `false` after a successful `setupDevice`
   (the SDK disconnects by itself).
-- `addConnectionListener(OlliConnectionListener)` reports `onConnected` after `connect` and
-  `onConnectionLost(deviceName, type, reason)` when the device or the network ends the connection before
-  the setup completed, also between two steps (not after `disconnect()` nor after a successful setup).
-  Main thread. `disconnect()` removes all connection listeners (otherwise use `removeConnectionListener`):
-  add yours again before connecting again.
+- Connection events (connected / lost): see [Connection listener](#connection-listener).
 
-  ```kotlin
-  private val listener = object : OlliConnectionListener {
-      override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
-          showReconnect(deviceName) // back to step 2
-      }
-  }
-  OlliDeviceSetup.addConnectionListener(listener)    // before each connect()
-  OlliDeviceSetup.disconnect()                       // also removes the listener
-  ```
+### Connection listener
+
+`OlliConnectionListener` tells the app when the connection with the device starts and when it is
+lost, so the app can send the user back to step 2 right away (for example while the user is choosing
+a Wifi network) instead of failing later at step 4.
+
+| Callback | When |
+|---|---|
+| `onConnected(deviceName, type)` | `connect` succeeded. |
+| `onConnectionLost(deviceName, type, reason)` | The device or the network ended the connection **before the setup completed**: device out of range, restarted or turned off, Bluetooth / Wifi turned off on the phone, phone left the device access point. Also between two steps, while no operation runs. |
+
+`onConnectionLost` is **not** called when the app ends the connection (`disconnect()`, a new
+`connect`) or when the SDK closes it after a successful `setupDevice` / `changeWifi`. It is called at
+most once per connection.
+
+- Both methods have an empty default implementation: override only what you need (Kotlin and Java).
+- Called on the main thread.
+- When `onConnectionLost` is called, the SDK has already closed the connection: `isConnected()` is
+  `false`; call `connect` again. `reason` is an English description for logs, not for users.
+- If a step is running, it also fails with `DEVICE_DISCONNECTED`. The order of the two is not fixed:
+  handle the loss only once.
+- During step 4 the device may drop the connection because it is switching to the new Wifi network:
+  check the registration on your server before telling the user the setup failed.
+- `disconnect()` removes **all** listeners: add yours before every `connect` (adding the same listener
+  again has no effect). Remove it with `removeConnectionListener` when your screen is destroyed.
+
+```kotlin
+class SetupActivity : AppCompatActivity() {
+    private var lostShown = false // the loss of the current connection was already shown
+
+    private val connectionListener = object : OlliConnectionListener {
+        override fun onConnected(deviceName: String, type: OlliConnectionType) {
+            Log.d(TAG, "Connected to $deviceName ($type)")
+        }
+
+        override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
+            Log.w(TAG, "Connection to $deviceName lost: $reason")
+            showConnectionLost()
+        }
+    }
+
+    private fun connect(name: String) = lifecycleScope.launch {
+        OlliDeviceSetup.addConnectionListener(connectionListener) // before EVERY connect()
+        lostShown = false
+        when (val r = OlliDeviceSetup.connect(name)) {
+            is OlliResult.Success -> loadWifiList()
+            is OlliResult.Failure -> showError(r)
+        }
+    }
+
+    // Steps 3 and 4: a failure with DEVICE_DISCONNECTED is the same loss.
+    private fun onStepFailed(r: OlliResult.Failure) {
+        if (r.errorCode == OlliErrorCode.DEVICE_DISCONNECTED) showConnectionLost() else showError(r)
+    }
+
+    private fun showConnectionLost() {
+        if (lostShown) return // reported by the listener AND by the running step
+        lostShown = true
+        // tell the user, then go back to step 2 (the Wifi list of this connection is no longer valid)
+    }
+
+    override fun onDestroy() {
+        OlliDeviceSetup.removeConnectionListener(connectionListener)
+        if (isFinishing) OlliDeviceSetup.disconnect() // also removes all listeners
+        super.onDestroy()
+    }
+}
+```
+
+Java:
+
+```java
+private final OlliConnectionListener connectionListener = new OlliConnectionListener() {
+    @Override
+    public void onConnectionLost(String deviceName, OlliConnectionType type, String reason) {
+        showConnectionLost();
+    }
+};
+
+OlliDeviceSetup.addConnectionListener(connectionListener);    // before each connect
+OlliDeviceSetup.removeConnectionListener(connectionListener); // when the screen goes away
+```
+
+The [sample](#6-sample) app shows the connection lost dialog and brings the user back to step 2.
 
 ### Java
 

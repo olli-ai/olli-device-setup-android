@@ -130,8 +130,14 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Connection events from the SDK. A loss while a step runs is already reported by that step
-     * (DEVICE_DISCONNECTED); here we handle the loss between steps (user choosing a Wifi...).
+     * The loss of the current connection was already shown. A loss is reported twice when a step is
+     * running: by its result (DEVICE_DISCONNECTED) and by the connection listener. Reset by every connect.
+     */
+    private var connectionLostShown = false
+
+    /**
+     * Connection events from the SDK (main thread). A loss while a step runs is already reported by
+     * that step (DEVICE_DISCONNECTED); here we handle the loss between steps (user choosing a Wifi...).
      */
     private val connectionListener = object : OlliConnectionListener {
         override fun onConnected(deviceName: String, type: OlliConnectionType) {
@@ -293,6 +299,7 @@ class MainActivity : ComponentActivity() {
             call = {
                 // disconnect() removes the connection listeners: add ours before every connection.
                 OlliDeviceSetup.addConnectionListener(connectionListener)
+                connectionLostShown = false
                 OlliDeviceSetup.connect(name = name, type = type, password = apPassword, timeout = opts.timeout, retryCount = opts.retry)
             },
         ) { getString(R.string.result_connect, name) }
@@ -391,6 +398,8 @@ class MainActivity : ComponentActivity() {
      * explain it, then bring the user back to step 2. Results of steps 3-4 are no longer valid.
      */
     private fun onConnectionLost(stepName: String, f: OlliResult.Failure) {
+        if (connectionLostShown) return
+        connectionLostShown = true
         print("Connection lost during $stepName: back to step 2")
         binding.wifiList.removeAllViews() // listed by a connection that no longer exists
         showStatus(binding.actionConnect, success = false, message = getString(R.string.status_connection_lost, stepName))

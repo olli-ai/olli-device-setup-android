@@ -223,21 +223,7 @@ Quy tắc:
 - `isConnected()` cho biết app còn kết nối với thiết bị không (liên kết BLE còn mở, hoặc điện thoại vẫn ở
   trên AP của thiết bị); `connectedDeviceName()` trả về tên thiết bị. Kiểm tra trước bước 3 và 4 để đưa
   người dùng về bước 2 khi mất thiết bị. Sau khi `setupDevice` thành công giá trị là `false` (SDK tự ngắt kết nối).
-- `addConnectionListener(OlliConnectionListener)` báo `onConnected` sau khi `connect` thành công và
-  `onConnectionLost(deviceName, type, reason)` khi thiết bị hoặc mạng làm mất kết nối trước khi cài đặt
-  xong, kể cả lúc giữa hai bước (không báo khi app gọi `disconnect()` hay sau khi cài đặt thành công).
-  Chạy trên main thread. `disconnect()` gỡ toàn bộ listener (ngoài ra có thể gỡ bằng `removeConnectionListener`):
-  nếu kết nối lại thì đăng ký listener lại trước khi gọi `connect`.
-
-  ```kotlin
-  private val listener = object : OlliConnectionListener {
-      override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
-          showReconnect(deviceName) // quay về bước 2
-      }
-  }
-  OlliDeviceSetup.addConnectionListener(listener)    // before each connect()
-  OlliDeviceSetup.disconnect()                       // also removes the listener
-  ```
+- Sự kiện kết nối / mất kết nối: xem [Lắng nghe kết nối](#lắng-nghe-kết-nối).
 
 Timeout mặc định (ms):
 
@@ -247,6 +233,90 @@ Timeout mặc định (ms):
 | 2. `connect` | 10000 | 10000 (Android 11+), 50000 (Android 10 trở xuống) |
 | 3. `getWifiList` | 10000 | 10000 |
 | 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+
+### Lắng nghe kết nối
+
+`OlliConnectionListener` báo cho app khi kết nối với thiết bị bắt đầu và khi bị mất, để app đưa người
+dùng về bước 2 ngay (ví dụ lúc người dùng đang chọn mạng Wifi) thay vì đến bước 4 mới báo lỗi.
+
+| Callback | Khi nào |
+|---|---|
+| `onConnected(deviceName, type)` | `connect` thành công. |
+| `onConnectionLost(deviceName, type, reason)` | Thiết bị hoặc mạng làm mất kết nối **trước khi cài đặt xong**: thiết bị ra ngoài tầm, khởi động lại hoặc tắt, điện thoại tắt Bluetooth / Wifi, điện thoại rời AP của thiết bị. Kể cả lúc giữa hai bước, khi không có thao tác nào đang chạy. |
+
+`onConnectionLost` **không** được gọi khi app chủ động ngắt kết nối (`disconnect()`, gọi `connect`
+mới) hoặc khi SDK tự đóng kết nối sau khi `setupDevice` / `changeWifi` thành công. Mỗi kết nối chỉ
+báo tối đa một lần.
+
+- Cả hai hàm đều có cài đặt mặc định rỗng: chỉ override hàm cần dùng (Kotlin và Java).
+- Gọi trên main thread.
+- Khi `onConnectionLost` được gọi, SDK đã đóng kết nối: `isConnected()` là `false`; gọi lại `connect`.
+  `reason` là mô tả tiếng Anh dùng cho log, không hiển thị cho người dùng.
+- Nếu một bước đang chạy, bước đó cũng thất bại với `DEVICE_DISCONNECTED`. Thứ tự hai sự kiện không cố
+  định: chỉ xử lý việc mất kết nối một lần.
+- Ở bước 4 thiết bị có thể ngắt kết nối vì đang chuyển sang mạng Wifi mới: kiểm tra trên server xem
+  thiết bị đã đăng ký chưa trước khi báo người dùng là cài đặt thất bại.
+- `disconnect()` gỡ **toàn bộ** listener: đăng ký listener trước mỗi lần `connect` (đăng ký trùng
+  listener không có tác dụng). Gỡ bằng `removeConnectionListener` khi màn hình bị huỷ.
+
+```kotlin
+class SetupActivity : AppCompatActivity() {
+    private var lostShown = false // the loss of the current connection was already shown
+
+    private val connectionListener = object : OlliConnectionListener {
+        override fun onConnected(deviceName: String, type: OlliConnectionType) {
+            Log.d(TAG, "Connected to $deviceName ($type)")
+        }
+
+        override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
+            Log.w(TAG, "Connection to $deviceName lost: $reason")
+            showConnectionLost()
+        }
+    }
+
+    private fun connect(name: String) = lifecycleScope.launch {
+        OlliDeviceSetup.addConnectionListener(connectionListener) // before EVERY connect()
+        lostShown = false
+        when (val r = OlliDeviceSetup.connect(name)) {
+            is OlliResult.Success -> loadWifiList()
+            is OlliResult.Failure -> showError(r)
+        }
+    }
+
+    // Steps 3 and 4: a failure with DEVICE_DISCONNECTED is the same loss.
+    private fun onStepFailed(r: OlliResult.Failure) {
+        if (r.errorCode == OlliErrorCode.DEVICE_DISCONNECTED) showConnectionLost() else showError(r)
+    }
+
+    private fun showConnectionLost() {
+        if (lostShown) return // reported by the listener AND by the running step
+        lostShown = true
+        // tell the user, then go back to step 2 (the Wifi list of this connection is no longer valid)
+    }
+
+    override fun onDestroy() {
+        OlliDeviceSetup.removeConnectionListener(connectionListener)
+        if (isFinishing) OlliDeviceSetup.disconnect() // also removes all listeners
+        super.onDestroy()
+    }
+}
+```
+
+Java:
+
+```java
+private final OlliConnectionListener connectionListener = new OlliConnectionListener() {
+    @Override
+    public void onConnectionLost(String deviceName, OlliConnectionType type, String reason) {
+        showConnectionLost();
+    }
+};
+
+OlliDeviceSetup.addConnectionListener(connectionListener);    // before each connect
+OlliDeviceSetup.removeConnectionListener(connectionListener); // when the screen goes away
+```
+
+App [sample](#6-sample) hiển thị hộp thoại mất kết nối và đưa người dùng về bước 2.
 
 ### Java
 
