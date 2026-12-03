@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.1`
+- Artifact：`ai.olli:olli-device-setup:1.0.2`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 闭源。API 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)，公开 API 列表：[`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.1")
+    implementation("ai.olli:olli-device-setup:1.0.2")
 }
 ```
 
@@ -269,9 +269,19 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 | 5003 | `DEVICE_SERVER_REGISTER_FAILED` | 设备无法在服务器注册 |
 | 9000 | `UNKNOWN` | 未知错误 |
 
-`deviceCode` 中的固件错误码：`10001` 缺少 SSID，`10002` Wi-Fi 密码错误，`10004` 找不到 SSID，
-`10006` Wi-Fi 无法上网，`10003` 缺少 access token，`10005` 服务器拒绝注册，`10008` 无法连接服务器，
-`10009` 注册超时。
+`deviceCode` 中的固件错误码，常量定义在 `OlliDeviceErrorCode` 中（`OlliDeviceErrorCode.message(code)` 返回英文说明）：
+
+| 代码 | `OlliDeviceErrorCode` | 含义 | `errorCode` |
+|---|---|---|---|
+| 10001 | `WIFI_MISSED_SSID` | 缺少 Wi-Fi SSID | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10002 | `WIFI_WRONG_PASSWORD` | Wi-Fi 密码错误 | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10003 | `SERVER_MISSED_ACCESS_TOKEN` | 缺少 access token | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10004 | `WIFI_NOT_FOUND` | 找不到 Wi-Fi 网络（SSID） | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10005 | `SERVER_REGISTER_DEVICE_FAILED` | 服务器拒绝注册 | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10006 | `WIFI_CONNECT_INTERNET_FAILED` | Wi-Fi 无法上网 | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10007 | `ERROR_DEFAULT` | 设备通用错误 | `SETUP_FAILED` |
+| 10008 | `SERVER_UNREACHABLE` | 设备无法连接服务器 | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10009 | `SERVER_REGISTER_DEVICE_TIMEOUT` | 服务器注册超时 | `DEVICE_SERVER_REGISTER_FAILED` |
 
 ## 6. 示例应用
 

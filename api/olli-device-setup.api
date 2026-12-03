@@ -37,6 +37,22 @@ public final class ai.olli.devicesetup.OlliConnectionType extends java.lang.Enum
   public static kotlin.enums.EnumEntries<ai.olli.devicesetup.OlliConnectionType> getEntries();
 }
 
+public final class ai.olli.devicesetup.OlliDeviceErrorCode {
+  public static final ai.olli.devicesetup.OlliDeviceErrorCode INSTANCE;
+  public static final int WIFI_MISSED_SSID;
+  public static final int WIFI_WRONG_PASSWORD;
+  public static final int SERVER_MISSED_ACCESS_TOKEN;
+  public static final int WIFI_NOT_FOUND;
+  public static final int SERVER_REGISTER_DEVICE_FAILED;
+  public static final int WIFI_CONNECT_INTERNET_FAILED;
+  public static final int ERROR_DEFAULT;
+  public static final int SERVER_UNREACHABLE;
+  public static final int SERVER_REGISTER_DEVICE_TIMEOUT;
+  public static final java.util.List<java.lang.Integer> all;
+  public static final java.lang.String message(int);
+  public static final int toErrorCode(int);
+}
+
 public final class ai.olli.devicesetup.OlliDeviceSetup$a extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
   public ai.olli.devicesetup.OlliDeviceSetup$a(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$a>);
   public final java.lang.Object invokeSuspend(java.lang.Object);

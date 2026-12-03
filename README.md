@@ -5,8 +5,8 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.1`
-- minSdk 21, compileSdk 37 (Android 17)
+- Artifact: `ai.olli:olli-device-setup:1.0.2`
+- minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Closed source. API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.1")
+    implementation("ai.olli:olli-device-setup:1.0.2")
 }
 ```
 
@@ -280,9 +280,19 @@ Override `onFailure(int errorCode, String message, Integer deviceCode)` to get t
 | 5003 | `DEVICE_SERVER_REGISTER_FAILED` | Device could not register with the server |
 | 9000 | `UNKNOWN` | Unexpected error |
 
-Firmware codes in `deviceCode`: `10001` missing SSID, `10002` wrong Wifi password, `10004` SSID not
-found, `10006` Wifi without internet, `10003` missing access token, `10005` registration rejected,
-`10008` server unreachable, `10009` registration timeout.
+Firmware codes in `deviceCode`, constants in `OlliDeviceErrorCode` (`OlliDeviceErrorCode.message(code)` gives an English text):
+
+| Code | `OlliDeviceErrorCode` | Meaning | `errorCode` |
+|---|---|---|---|
+| 10001 | `WIFI_MISSED_SSID` | Missing Wifi SSID | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10002 | `WIFI_WRONG_PASSWORD` | Wrong Wifi password | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10003 | `SERVER_MISSED_ACCESS_TOKEN` | Missing access token | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10004 | `WIFI_NOT_FOUND` | Wifi network (SSID) not found | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10005 | `SERVER_REGISTER_DEVICE_FAILED` | Server rejected the registration | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10006 | `WIFI_CONNECT_INTERNET_FAILED` | Wifi network without internet | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10007 | `ERROR_DEFAULT` | Generic device error | `SETUP_FAILED` |
+| 10008 | `SERVER_UNREACHABLE` | Device cannot reach the server | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10009 | `SERVER_REGISTER_DEVICE_TIMEOUT` | Server registration timed out | `DEVICE_SERVER_REGISTER_FAILED` |
 
 ## 6. Sample
 

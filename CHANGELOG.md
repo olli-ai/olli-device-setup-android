@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 - 2026-12-03
+
+- `OlliDeviceErrorCode`: public constants for every firmware error code returned in
+  `OlliResult.Failure.deviceCode` (10001-10009), with `message(code)` and `toErrorCode(code)`.
+  `10007` (generic device error) is now named explicitly.
+- Fixed: apps compiling with Kotlin older than 2.3 could not use the SDK ("Module was compiled with an
+  incompatible version of Kotlin. The binary version of its metadata is 2.4.0"). The SDK now emits
+  Kotlin 2.0 metadata and depends on kotlin-stdlib 2.0.21 and kotlinx-coroutines-android 1.8.1
+  (minimum versions; your app keeps its own newer versions). Works with Kotlin 1.9.20+ and Java apps.
+
 ## 1.0.1 - 2026-12-03
 
 - Public Maven repository, no account or token needed:

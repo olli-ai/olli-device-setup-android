@@ -1,6 +1,7 @@
 package ai.olli.devicesetup.sample
 
 import ai.olli.devicesetup.OlliConnectionType
+import ai.olli.devicesetup.OlliDeviceErrorCode
 import ai.olli.devicesetup.OlliDeviceSetup
 import ai.olli.devicesetup.OlliErrorCode
 import ai.olli.devicesetup.OlliLogEntry
@@ -484,16 +485,16 @@ class MainActivity : ComponentActivity() {
         OlliErrorCode.CONNECT_TIMEOUT, OlliErrorCode.WIFI_LIST_TIMEOUT, OlliErrorCode.SETUP_TIMEOUT -> "Timed out"
         OlliErrorCode.AUTH_FAILED -> "BLE authentication with the device failed"
         OlliErrorCode.DEVICE_WIFI_CONNECT_FAILED -> when (f.deviceCode) {
-            10002 -> "Wrong Wifi password"
-            10004 -> "The device cannot find the Wifi network"
-            10006 -> "The Wifi network has no internet"
-            else -> "The device could not join the Wifi network"
+            OlliDeviceErrorCode.WIFI_WRONG_PASSWORD -> "Wrong Wifi password"
+            OlliDeviceErrorCode.WIFI_NOT_FOUND -> "The device cannot find the Wifi network"
+            OlliDeviceErrorCode.WIFI_CONNECT_INTERNET_FAILED -> "The Wifi network has no internet"
+            else -> f.deviceCode?.let(OlliDeviceErrorCode::message) ?: "The device could not join the Wifi network"
         }
         OlliErrorCode.DEVICE_SERVER_REGISTER_FAILED -> when (f.deviceCode) {
-            10003 -> "Missing access token"
-            10008 -> "The device cannot reach the server"
-            10009 -> "Server registration timed out"
-            else -> "The device could not register with the server"
+            OlliDeviceErrorCode.SERVER_MISSED_ACCESS_TOKEN -> "Missing access token"
+            OlliDeviceErrorCode.SERVER_UNREACHABLE -> "The device cannot reach the server"
+            OlliDeviceErrorCode.SERVER_REGISTER_DEVICE_TIMEOUT -> "Server registration timed out"
+            else -> f.deviceCode?.let(OlliDeviceErrorCode::message) ?: "The device could not register with the server"
         }
         else -> f.message
     }

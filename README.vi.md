@@ -5,8 +5,8 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.1`
-- minSdk 21, compileSdk 37 (Android 17)
+- Artifact: `ai.olli:olli-device-setup:1.0.2`
+- minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Mã nguồn đóng. Tài liệu API: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.1")
+    implementation("ai.olli:olli-device-setup:1.0.2")
 }
 ```
 
@@ -278,9 +278,19 @@ Override `onFailure(int errorCode, String message, Integer deviceCode)` để nh
 | 5003 | `DEVICE_SERVER_REGISTER_FAILED` | Thiết bị không đăng ký được với server |
 | 9000 | `UNKNOWN` | Lỗi không xác định |
 
-Mã firmware trong `deviceCode`: `10001` thiếu SSID, `10002` sai mật khẩu Wifi, `10004` không tìm thấy SSID,
-`10006` Wifi không có internet, `10003` thiếu access token, `10005` server từ chối đăng ký,
-`10008` không kết nối được server, `10009` đăng ký quá thời gian.
+Mã firmware trong `deviceCode`, hằng số trong `OlliDeviceErrorCode` (`OlliDeviceErrorCode.message(code)` trả về mô tả tiếng Anh):
+
+| Mã | `OlliDeviceErrorCode` | Ý nghĩa | `errorCode` |
+|---|---|---|---|
+| 10001 | `WIFI_MISSED_SSID` | Thiếu SSID Wifi | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10002 | `WIFI_WRONG_PASSWORD` | Sai mật khẩu Wifi | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10003 | `SERVER_MISSED_ACCESS_TOKEN` | Thiếu access token | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10004 | `WIFI_NOT_FOUND` | Không tìm thấy mạng Wifi (SSID) | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10005 | `SERVER_REGISTER_DEVICE_FAILED` | Server từ chối đăng ký | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10006 | `WIFI_CONNECT_INTERNET_FAILED` | Wifi không có internet | `DEVICE_WIFI_CONNECT_FAILED` |
+| 10007 | `ERROR_DEFAULT` | Lỗi chung của thiết bị | `SETUP_FAILED` |
+| 10008 | `SERVER_UNREACHABLE` | Thiết bị không kết nối được server | `DEVICE_SERVER_REGISTER_FAILED` |
+| 10009 | `SERVER_REGISTER_DEVICE_TIMEOUT` | Đăng ký với server quá thời gian | `DEVICE_SERVER_REGISTER_FAILED` |
 
 ## 6. Sample
 
