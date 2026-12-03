@@ -5,57 +5,37 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.0`
+- Artifact：`ai.olli:olli-device-setup:1.0.1`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 闭源。API 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)，公开 API 列表：[`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
-## 1. 访问 Maven 仓库
+## 1. 添加依赖
 
-SDK 托管在 GitHub Packages 上，需要身份验证。
+SDK 发布在公开的 Maven 仓库：**无需 GitHub 账号或 token**。仅发布已编译并混淆的库（不包含源代码）。
 
-1. 请联系 Olli，为您的 GitHub 账号（或组织）开通该 package 的访问权限。
-2. 在 GitHub 创建 **Personal Access Token (classic)**，只勾选 `read:packages` 权限。
-3. 将凭据写入 `~/.gradle/gradle.properties`（切勿提交到代码仓库）：
+1. 在 `settings.gradle.kts` 中添加仓库：
 
-   ```properties
-   olli.user=<GitHub 用户名>
-   olli.token=<您的 token>
-   ```
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://olli-ai.github.io/olli-device-setup-android/maven")
+            content { includeGroup("ai.olli") }
+        }
+    }
+}
+```
 
-   在 CI 上请改用环境变量 `OLLI_USER` / `OLLI_TOKEN`。
+2. 添加依赖：
 
-4. 在 `settings.gradle.kts` 中添加仓库：
-
-   ```kotlin
-   val olliUser = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).orNull
-   val olliToken = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).orNull
-   if (olliUser.isNullOrBlank() || olliToken.isNullOrBlank()) {
-       throw GradleException("Set olli.user / olli.token in ~/.gradle/gradle.properties (or OLLI_USER / OLLI_TOKEN)")
-   }
-
-   dependencyResolutionManagement {
-       repositories {
-           google()
-           mavenCentral()
-           maven {
-               url = uri("https://maven.pkg.github.com/olli-ai/olli-device-setup-internal")
-               credentials {
-                   username = olliUser
-                   password = olliToken
-               }
-           }
-       }
-   }
-   ```
-
-5. 添加依赖：
-
-   ```kotlin
-   dependencies {
-       implementation("ai.olli:olli-device-setup:1.0.0")
-   }
-   ```
+```kotlin
+dependencies {
+    implementation("ai.olli:olli-device-setup:1.0.1")
+}
+```
 
 无需添加 ProGuard/R8 规则：规则已包含在 AAR 中。
 
@@ -298,8 +278,7 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 [`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) 是一个单页面应用，通过 Maven 引入 SDK 并运行这 4 个步骤：可选择蓝牙或 Wi-Fi（AP），
 为每个步骤设置超时和重试次数，查看分步日志，并可在 debug 版本中通过 Chucker（“HTTP inspector”）查看发往设备的请求。
 
-1. 设置 `olli.user` / `olli.token`（参见[访问 Maven 仓库](#1-访问-maven-仓库)）。
-2. 将 Olli 提供的参数和您的测试数据写入 `sample/local.properties`（已被 git 忽略，切勿提交）。所有键都是可选的；
+1. 将 Olli 提供的参数和您的测试数据写入 `sample/local.properties`（已被 git 忽略，切勿提交）。所有键都是可选的；
    默认值为虚拟占位数据，因此在填入正确的固件参数之前，BLUETOOTH 流程会失败。
 
 ```properties
@@ -317,7 +296,7 @@ sample.accessToken=<测试用 access token>
 sample.mqttToken=<测试用 MQTT token>
 ```
 
-3. 编译并安装：
+2. 编译并安装：
 
 ```bash
 cd sample && ./gradlew :app:installDebug

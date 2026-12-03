@@ -5,57 +5,38 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.0`
+- Artifact: `ai.olli:olli-device-setup:1.0.1`
 - minSdk 21, compileSdk 37 (Android 17)
 - Kotlin coroutines API + Java callback API
 - Closed source. API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
-## 1. Access the Maven repository
+## 1. Add the dependency
 
-The SDK is hosted on GitHub Packages and needs authentication.
+The SDK is published to a public Maven repository: **no GitHub account or token is needed**.
+Only the compiled, obfuscated library is published (no source code).
 
-1. Ask Olli to grant your GitHub account (or organization) access to the package.
-2. Create a GitHub **Personal Access Token (classic)** with only the `read:packages` scope.
-3. Put the credentials in `~/.gradle/gradle.properties` (never in your repository):
+1. Add the repository in `settings.gradle.kts`:
 
-   ```properties
-   olli.user=<your GitHub user name>
-   olli.token=<your token>
-   ```
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://olli-ai.github.io/olli-device-setup-android/maven")
+            content { includeGroup("ai.olli") }
+        }
+    }
+}
+```
 
-   On CI, use the environment variables `OLLI_USER` / `OLLI_TOKEN` instead.
+2. Add the dependency:
 
-4. Add the repository in `settings.gradle.kts`:
-
-   ```kotlin
-   val olliUser = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).orNull
-   val olliToken = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).orNull
-   if (olliUser.isNullOrBlank() || olliToken.isNullOrBlank()) {
-       throw GradleException("Set olli.user / olli.token in ~/.gradle/gradle.properties (or OLLI_USER / OLLI_TOKEN)")
-   }
-
-   dependencyResolutionManagement {
-       repositories {
-           google()
-           mavenCentral()
-           maven {
-               url = uri("https://maven.pkg.github.com/olli-ai/olli-device-setup-internal")
-               credentials {
-                   username = olliUser
-                   password = olliToken
-               }
-           }
-       }
-   }
-   ```
-
-5. Add the dependency:
-
-   ```kotlin
-   dependencies {
-       implementation("ai.olli:olli-device-setup:1.0.0")
-   }
-   ```
+```kotlin
+dependencies {
+    implementation("ai.olli:olli-device-setup:1.0.1")
+}
+```
 
 No ProGuard/R8 rules are needed: they ship inside the AAR.
 
@@ -309,8 +290,7 @@ found, `10006` Wifi without internet, `10003` missing access token, `10005` regi
 Bluetooth or Wifi (AP), set the timeout and retries of each step, follow the step-by-step log, and
 (debug build) inspect the device requests with Chucker ("HTTP inspector").
 
-1. Set `olli.user` / `olli.token` (see [Access the Maven repository](#1-access-the-maven-repository)).
-2. Put the values provided by Olli and your test data in `sample/local.properties` (git-ignored,
+1. Put the values provided by Olli and your test data in `sample/local.properties` (git-ignored,
    never commit it). Every key is optional; the defaults are fake placeholders, so the BLUETOOTH
    flow fails until the firmware values are set.
 
@@ -329,7 +309,7 @@ sample.accessToken=<test access token>
 sample.mqttToken=<test MQTT token>
 ```
 
-3. Build and install:
+2. Build and install:
 
 ```bash
 cd sample && ./gradlew :app:installDebug

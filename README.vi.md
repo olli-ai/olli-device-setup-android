@@ -5,57 +5,38 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.0`
+- Artifact: `ai.olli:olli-device-setup:1.0.1`
 - minSdk 21, compileSdk 37 (Android 17)
 - API Kotlin coroutines + API callback cho Java
 - Mã nguồn đóng. Tài liệu API: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
-## 1. Truy cập Maven repository
+## 1. Thêm dependency
 
-SDK được lưu trên GitHub Packages và cần xác thực.
+SDK được phát hành trên Maven repository public: **không cần tài khoản GitHub hay token**.
+Chỉ thư viện đã biên dịch và obfuscate được phát hành (không có mã nguồn).
 
-1. Liên hệ Olli để cấp quyền truy cập package cho tài khoản (hoặc organization) GitHub của bạn.
-2. Tạo **Personal Access Token (classic)** trên GitHub, chỉ chọn quyền `read:packages`.
-3. Đặt thông tin đăng nhập trong `~/.gradle/gradle.properties` (không bao giờ đặt trong repository):
+1. Thêm repository trong `settings.gradle.kts`:
 
-   ```properties
-   olli.user=<tên người dùng GitHub>
-   olli.token=<token của bạn>
-   ```
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://olli-ai.github.io/olli-device-setup-android/maven")
+            content { includeGroup("ai.olli") }
+        }
+    }
+}
+```
 
-   Trên CI, dùng biến môi trường `OLLI_USER` / `OLLI_TOKEN`.
+2. Thêm dependency:
 
-4. Thêm repository trong `settings.gradle.kts`:
-
-   ```kotlin
-   val olliUser = providers.gradleProperty("olli.user").orElse(providers.environmentVariable("OLLI_USER")).orNull
-   val olliToken = providers.gradleProperty("olli.token").orElse(providers.environmentVariable("OLLI_TOKEN")).orNull
-   if (olliUser.isNullOrBlank() || olliToken.isNullOrBlank()) {
-       throw GradleException("Set olli.user / olli.token in ~/.gradle/gradle.properties (or OLLI_USER / OLLI_TOKEN)")
-   }
-
-   dependencyResolutionManagement {
-       repositories {
-           google()
-           mavenCentral()
-           maven {
-               url = uri("https://maven.pkg.github.com/olli-ai/olli-device-setup-internal")
-               credentials {
-                   username = olliUser
-                   password = olliToken
-               }
-           }
-       }
-   }
-   ```
-
-5. Thêm dependency:
-
-   ```kotlin
-   dependencies {
-       implementation("ai.olli:olli-device-setup:1.0.0")
-   }
-   ```
+```kotlin
+dependencies {
+    implementation("ai.olli:olli-device-setup:1.0.1")
+}
+```
 
 Không cần thêm rule ProGuard/R8: các rule đã nằm sẵn trong AAR.
 
@@ -307,8 +288,7 @@ Mã firmware trong `deviceCode`: `10001` thiếu SSID, `10002` sai mật khẩu 
 đặt timeout và số lần thử lại cho từng bước, theo dõi log từng bước, và (bản debug) xem request gửi tới
 thiết bị bằng Chucker ("HTTP inspector").
 
-1. Đặt `olli.user` / `olli.token` (xem [Truy cập Maven repository](#1-truy-cập-maven-repository)).
-2. Điền các giá trị do Olli cung cấp và dữ liệu test của bạn vào `sample/local.properties` (đã được
+1. Điền các giá trị do Olli cung cấp và dữ liệu test của bạn vào `sample/local.properties` (đã được
    git bỏ qua, không bao giờ commit file này). Mọi khoá đều không bắt buộc; giá trị mặc định là dữ liệu
    giả, nên luồng BLUETOOTH sẽ lỗi cho tới khi điền đúng giá trị firmware.
 
@@ -327,7 +307,7 @@ sample.accessToken=<access token để test>
 sample.mqttToken=<MQTT token để test>
 ```
 
-3. Build và cài đặt:
+2. Build và cài đặt:
 
 ```bash
 cd sample && ./gradlew :app:installDebug

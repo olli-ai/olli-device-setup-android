@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-03
+
+- Public Maven repository, no account or token needed:
+  `https://olli-ai.github.io/olli-device-setup-android/maven` (binary AAR only, obfuscated; no sources).
+- Fixed: with `OlliConfig.Builder.debug(true)`, the DEBUG / INFO lines were missing from Logcat
+  (only warnings and errors were printed). `logListener` was not affected.
+
 ## 1.0.0 - 2026-12-02
 
 First release.
