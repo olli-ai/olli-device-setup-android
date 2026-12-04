@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài liệu API – Olli Device Setup SDK cho Android</title>
+<meta name="description" content="Tài liệu API public của Olli Device Setup SDK cho Android: hàm, tham số, giá trị trả về, mã lỗi, ví dụ Kotlin và Java.">
+<style>
+:root {
+  --bg: #ffffff; --bg2: #f6f7f9; --bg3: #eef0f3; --fg: #1d2129; --fg2: #555e6b; --line: #e2e5ea;
+  --accent: #3367d6; --accent-bg: #eaf0fd; --code-bg: #f4f5f7; --kw: #a626a4; --ty: #0f7b6c; --str: #a3541b; --cm: #8a919c;
+  --ok: #1a7f37; --warn: #9a6700; --warn-bg: #fff8e1; --err: #c62828;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191d; --bg2: #1e2126; --bg3: #262a30; --fg: #e4e6ea; --fg2: #a2a9b4; --line: #31353c;
+    --accent: #7ea6ff; --accent-bg: #23304a; --code-bg: #1f2227; --kw: #d595d4; --ty: #5fc4b3; --str: #e0a46c; --cm: #7d8590;
+    --ok: #57c26f; --warn: #e3b341; --warn-bg: #2e2716; --err: #ff7b72;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--mono); font-size: 13px; }
+:not(pre) > code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; line-height: 1.55; margin: 12px 0; position: relative; }
+pre .copy { position: absolute; top: 6px; right: 6px; font: 12px var(--sans); background: var(--bg); color: var(--fg2); border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; cursor: pointer; opacity: 0; transition: opacity .15s; }
+pre:hover .copy { opacity: 1; }
+.k { color: var(--kw); } .t { color: var(--ty); } .s { color: var(--str); } .c { color: var(--cm); font-style: italic; }
+
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
+nav.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg2); padding: 20px 14px 40px; }
+nav.side .brand { font-weight: 600; font-size: 15px; margin: 0 6px 4px; }
+nav.side .ver { color: var(--fg2); font-size: 12px; margin: 0 6px 14px; }
+nav.side input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: 13px var(--sans); margin-bottom: 12px; }
+nav.side .grp { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg2); margin: 16px 6px 4px; font-weight: 600; }
+nav.side a { display: block; padding: 3px 8px; border-radius: 5px; color: var(--fg); font-size: 13.5px; }
+nav.side a.sub { padding-left: 20px; font-family: var(--mono); font-size: 12.5px; color: var(--fg2); }
+nav.side a:hover { background: var(--bg3); text-decoration: none; }
+nav.side a.active { background: var(--accent-bg); color: var(--accent); }
+
+main { padding: 32px 48px 120px; max-width: 980px; }
+h1 { font-size: 30px; margin: 0 0 6px; line-height: 1.25; }
+h2 { font-size: 23px; margin: 56px 0 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 36px 0 8px; font-family: var(--mono); font-weight: 600; }
+h3 .tag, h2 .tag { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .04em; border-radius: 4px; padding: 2px 7px; margin-left: 8px; vertical-align: 3px; }
+.tag.fn { background: var(--accent-bg); color: var(--accent); }
+.tag.cls { background: #e6f4ea; color: var(--ok); }
+.tag.en { background: #f3e8fd; color: #8e44ad; }
+.tag.it { background: #fff4e0; color: var(--warn); }
+@media (prefers-color-scheme: dark) { .tag.cls { background: #1d3325; } .tag.en { background: #33233f; color: #d2a8ff; } .tag.it { background: #3a2e17; } }
+.lead { color: var(--fg2); font-size: 16px; margin: 0 0 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.meta span, .meta a { background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--fg); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg2); font-weight: 600; }
+td code { white-space: nowrap; }
+.wrap code { white-space: normal; }
+.sig { margin: 10px 0; }
+.sig .lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--fg2); margin-bottom: -6px; }
+.note, .warn { border-left: 4px solid var(--accent); background: var(--accent-bg); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 14px; }
+.warn { border-color: var(--warn); background: var(--warn-bg); }
+.note p, .warn p { margin: 4px 0; }
+ul { padding-left: 22px; } li { margin: 3px 0; }
+.req { color: var(--err); font-weight: 600; font-size: 12px; white-space: nowrap; }
+.opt { color: var(--fg2); font-size: 12px; white-space: nowrap; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+.steps div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg2); font-size: 13.5px; }
+.steps b { display: block; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+.steps code { font-size: 12.5px; }
+.tabs { margin: 12px 0; }
+.tabs .bar { display: flex; gap: 4px; }
+.tabs button { font: 600 12.5px var(--sans); border: 1px solid var(--line); border-bottom: none; background: var(--bg2); color: var(--fg2); padding: 5px 14px; border-radius: 6px 6px 0 0; cursor: pointer; }
+.tabs button.on { background: var(--code-bg); color: var(--fg); }
+.tabs pre { margin-top: 0; border-top-left-radius: 0; }
+.tabs pre[hidden] { display: none; }
+footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.side { position: fixed; z-index: 10; width: 280px; transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 30px rgba(0,0,0,.25); }
+  nav.side.open { transform: none; }
+  main { padding: 64px 18px 80px; }
+  .menu-btn { display: block; position: fixed; top: 12px; left: 12px; z-index: 11; font: 600 13px var(--sans); background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ Mục lục</button>
+<div class="layout">
+<nav class="side">
+  <div class="brand">Olli Device Setup SDK</div>
+  <div class="ver">Tài liệu API · v1.0.5</div>
+  <input id="filter" type="search" placeholder="Tìm API… (vd. connect, BUSY)">
+  <div id="toc">
+    <div class="grp">Bắt đầu</div>
+    <a href="#tong-quan">Tổng quan</a>
+    <a href="#quy-tac">Quy tắc chung</a>
+    <a href="#bang-tom-tat">Bảng tóm tắt API</a>
+
+    <div class="grp">OlliDeviceSetup</div>
+    <a href="#OlliDeviceSetup">OlliDeviceSetup</a>
+    <a class="sub" href="#init">init</a>
+    <a class="sub" href="#version">version</a>
+    <a class="sub" href="#requiredPermissions">requiredPermissions</a>
+    <a class="sub" href="#scanDevices">scanDevices · bước 1</a>
+    <a class="sub" href="#connect">connect · bước 2</a>
+    <a class="sub" href="#getWifiList">getWifiList · bước 3</a>
+    <a class="sub" href="#setupDevice">setupDevice · bước 4</a>
+    <a class="sub" href="#changeWifi">changeWifi</a>
+    <a class="sub" href="#isConnected">isConnected</a>
+    <a class="sub" href="#connectedDeviceName">connectedDeviceName</a>
+    <a class="sub" href="#disconnect">disconnect</a>
+    <a class="sub" href="#addConnectionListener">addConnectionListener</a>
+    <a class="sub" href="#removeConnectionListener">removeConnectionListener</a>
+
+    <div class="grp">Cấu hình &amp; log</div>
+    <a href="#OlliConfig">OlliConfig</a>
+    <a href="#OlliConfig.Builder">OlliConfig.Builder</a>
+    <a href="#OlliLogListener">OlliLogListener</a>
+    <a href="#OlliLogEntry">OlliLogEntry</a>
+    <a href="#OlliLogLevel">OlliLogLevel</a>
+
+    <div class="grp">Kết quả &amp; callback</div>
+    <a href="#OlliResult">OlliResult</a>
+    <a href="#OlliCallback">OlliCallback</a>
+    <a href="#OlliCancellable">OlliCancellable</a>
+    <a href="#OlliConnectionListener">OlliConnectionListener</a>
+
+    <div class="grp">Model</div>
+    <a href="#OlliConnectionType">OlliConnectionType</a>
+    <a href="#OlliStep">OlliStep</a>
+    <a href="#OlliDevice">OlliDevice</a>
+    <a href="#OlliBleConfig">OlliBleConfig</a>
+    <a href="#OlliWifiNetwork">OlliWifiNetwork</a>
+    <a href="#OlliSetupInput">OlliSetupInput</a>
+    <a href="#OlliSetupResult">OlliSetupResult</a>
+
+    <div class="grp">Mã lỗi</div>
+    <a href="#OlliErrorCode">OlliErrorCode</a>
+    <a href="#OlliDeviceErrorCode">OlliDeviceErrorCode</a>
+
+    <div class="grp">Phụ lục</div>
+    <a href="#khong-phai-api">Mục không phải API</a>
+    <a href="#lien-ket">Liên kết</a>
+  </div>
+</nav>
+
+<main>
+<h1>Tài liệu API – Olli Device Setup SDK cho Android</h1>
+<p class="lead">Toàn bộ API public của SDK, viết lại cho dễ đọc: mỗi hàm có chữ ký Kotlin và Java, bảng tham số (kiểu, mặc định, bắt buộc hay không), giá trị trả về, lỗi có thể gặp và ví dụ.</p>
+<div class="meta">
+  <span><code>ai.olli:olli-device-setup:1.0.5</code></span>
+  <span>minSdk 21 · compileSdk 37</span>
+  <span>Kotlin 1.9.20+ hoặc Java</span>
+  <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.vi.md">Hướng dẫn tích hợp (README)</a>
+  <a href="index.html">Tham chiếu Dokka</a>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="tong-quan">Tổng quan</h2>
+<p>SDK cài đặt thiết bị Olli qua <b>Bluetooth Low Energy</b> (<code>BLUETOOTH</code>) hoặc <b>Wifi do thiết bị phát ra</b> (<code>WIFI</code>, access point). Mọi thao tác đều nằm trong object <a href="#OlliDeviceSetup"><code>OlliDeviceSetup</code></a> và đi theo 4 bước:</p>
+<div class="steps">
+  <div><b>Bước 1</b><code>scanDevices</code><br>Tìm thiết bị tên <code>&lt;PREFIX&gt;-&lt;serial&gt;</code>. Có thể bỏ qua nếu người dùng tự nhập tên.</div>
+  <div><b>Bước 2</b><code>connect</code><br>Kết nối tới thiết bị. SDK giữ kết nối cho bước 3 và 4.</div>
+  <div><b>Bước 3</b><code>getWifiList</code><br>Lấy danh sách mạng Wifi thiết bị nhìn thấy để người dùng chọn.</div>
+  <div><b>Bước 4</b><code>setupDevice</code><br>Gửi Wifi + thông tin server. Thành công thì SDK tự ngắt kết nối.</div>
+</div>
+<p>Hai package:</p>
+<table>
+  <tr><th>Package</th><th>Nội dung</th></tr>
+  <tr><td><code>ai.olli.devicesetup</code></td><td><code>OlliDeviceSetup</code>, cấu hình, kết quả, callback, listener, enum, mã lỗi</td></tr>
+  <tr><td><code>ai.olli.devicesetup.model</code></td><td>Dữ liệu vào/ra: <code>OlliDevice</code>, <code>OlliBleConfig</code>, <code>OlliWifiNetwork</code>, <code>OlliSetupInput</code>, <code>OlliSetupResult</code></td></tr>
+</table>
+<p>Mỗi hàm của bước 1–4 có <b>hai dạng</b>:</p>
+<ul>
+  <li><b>Kotlin coroutine</b>: hàm <code>suspend</code> trả về <a href="#OlliResult"><code>OlliResult&lt;T&gt;</code></a>; mọi tham số trừ tham số đầu đều có giá trị mặc định.</li>
+  <li><b>Java / callback</b>: hàm thường (<code>@JvmStatic</code>) nhận <a href="#OlliCallback"><code>OlliCallback&lt;T&gt;</code></a> ở cuối, trả về <a href="#OlliCancellable"><code>OlliCancellable</code></a> để huỷ. Java phải truyền đủ mọi tham số (truyền <code>null</code> cho timeout để dùng mặc định).</li>
+</ul>
+
+<h2 id="quy-tac">Quy tắc chung</h2>
+<ul>
+  <li><b>Gọi <code>init</code> trước</b> trong <code>Application.onCreate</code>. Chưa init thì mọi hàm trả về <code>NOT_INITIALIZED</code>.</li>
+  <li><b>Xin quyền runtime trước</b>: SDK không tự xin quyền. Dùng <a href="#requiredPermissions"><code>requiredPermissions(type)</code></a>. Thiếu quyền → <code>PERMISSION_DENIED</code>.</li>
+  <li><b>Mỗi lúc chỉ một thao tác.</b> Gọi thao tác khác khi đang chạy → <code>BUSY</code>.</li>
+  <li><b><code>timeout</code></b> tính bằng mili giây, áp dụng <b>cho từng lần thử</b>. <code>null</code> = mặc định của bước (xem bảng dưới).</li>
+  <li><b><code>retryCount</code></b> = số lần thử <b>thêm</b> sau khi lỗi (mặc định 0 → chỉ thử 1 lần). Tổng số lần thử = <code>retryCount + 1</code>.</li>
+  <li><b><code>type</code></b> phải giống nhau ở bước 2, 3, 4 (mặc định <code>BLUETOOTH</code>).</li>
+  <li><b>Thread</b>: mọi callback, listener và log đều được gọi trên <b>main thread</b>. Hàm <code>suspend</code> an toàn khi gọi từ main thread.</li>
+  <li><b>Huỷ</b>: huỷ coroutine (hoặc gọi <code>OlliCancellable.cancel()</code>) sẽ huỷ thao tác và giải phóng tài nguyên.</li>
+  <li><b>Khi rời màn hình cài đặt</b>, gọi <a href="#disconnect"><code>disconnect()</code></a>.</li>
+</ul>
+<table>
+  <tr><th>Bước</th><th>Timeout mặc định BLUETOOTH</th><th>Timeout mặc định WIFI</th></tr>
+  <tr><td>1. <code>scanDevices</code></td><td>5 000 ms</td><td>15 000 ms</td></tr>
+  <tr><td>2. <code>connect</code></td><td>10 000 ms</td><td>10 000 ms (Android 11+) · 50 000 ms (Android 10 trở xuống)</td></tr>
+  <tr><td>3. <code>getWifiList</code></td><td>10 000 ms</td><td>10 000 ms</td></tr>
+  <tr><td>4. <code>setupDevice</code> / <code>changeWifi</code></td><td>60 000 ms</td><td>60 000 ms</td></tr>
+</table>
+
+<h2 id="bang-tom-tat">Bảng tóm tắt API</h2>
+<table>
+  <tr><th>API</th><th>Dùng để</th><th>Trả về (Kotlin)</th></tr>
+  <tr><td><a href="#init"><code>init(context, config)</code></a></td><td>Khởi tạo SDK</td><td>—</td></tr>
+  <tr><td><a href="#version"><code>version</code></a></td><td>Phiên bản SDK</td><td><code>String</code></td></tr>
+  <tr><td><a href="#requiredPermissions"><code>requiredPermissions(type)</code></a></td><td>Danh sách quyền runtime cần xin</td><td><code>Array&lt;String&gt;</code></td></tr>
+  <tr><td><a href="#scanDevices"><code>scanDevices(prefix, …)</code></a></td><td>Bước 1: tìm thiết bị</td><td><code>OlliResult&lt;List&lt;OlliDevice&gt;&gt;</code></td></tr>
+  <tr><td><a href="#connect"><code>connect(name, …)</code></a></td><td>Bước 2: kết nối</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
+  <tr><td><a href="#getWifiList"><code>getWifiList(…)</code></a></td><td>Bước 3: lấy danh sách Wifi</td><td><code>OlliResult&lt;List&lt;OlliWifiNetwork&gt;&gt;</code></td></tr>
+  <tr><td><a href="#setupDevice"><code>setupDevice(input, …)</code></a></td><td>Bước 4: cài Wifi + đăng ký server</td><td><code>OlliResult&lt;OlliSetupResult&gt;</code></td></tr>
+  <tr><td><a href="#changeWifi"><code>changeWifi(input, …)</code></a></td><td>Đổi Wifi cho thiết bị đã đăng ký</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
+  <tr><td><a href="#isConnected"><code>isConnected()</code></a></td><td>Còn kết nối với thiết bị không</td><td><code>Boolean</code></td></tr>
+  <tr><td><a href="#connectedDeviceName"><code>connectedDeviceName()</code></a></td><td>Tên thiết bị đang kết nối</td><td><code>String?</code></td></tr>
+  <tr><td><a href="#disconnect"><code>disconnect()</code></a></td><td>Huỷ thao tác, đóng kết nối, gỡ listener</td><td>—</td></tr>
+  <tr><td><a href="#addConnectionListener"><code>addConnectionListener(l)</code></a></td><td>Nghe sự kiện kết nối / mất kết nối</td><td>—</td></tr>
+  <tr><td><a href="#removeConnectionListener"><code>removeConnectionListener(l)</code></a></td><td>Ngừng nghe</td><td>—</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="OlliDeviceSetup">OlliDeviceSetup <span class="tag cls">object</span></h2>
+<p><code>ai.olli.devicesetup.OlliDeviceSetup</code> — điểm vào duy nhất của SDK. Kotlin gọi <code>OlliDeviceSetup.xxx(...)</code>; Java gọi như hàm static <code>OlliDeviceSetup.xxx(...)</code>.</p>
+
+<!-- init -->
+<h3 id="init">init <span class="tag fn">hàm</span></h3>
+<p>Khởi tạo SDK. Gọi trong <code>Application.onCreate</code> (SDK theo dõi activity để nhận biết hộp thoại Wifi của hệ thống). Gọi nhiều lần vẫn an toàn: cấu hình mới nhất được dùng và kết nối hiện tại bị đóng. SDK chỉ giữ <code>context.applicationContext</code>.</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">fun</span> init(context: <span class="t">Context</span>, config: <span class="t">OlliConfig</span> = OlliConfig.Builder().build())</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static void</span> init(<span class="t">Context</span> context)
+<span class="k">static void</span> init(<span class="t">Context</span> context, <span class="t">OlliConfig</span> config)</pre></div>
+<table>
+  <tr><th>Tham số</th><th>Kiểu</th><th></th><th>Mô tả</th></tr>
+  <tr><td><code>context</code></td><td><code>Context</code></td><td><span class="req">bắt buộc</span></td><td>Context bất kỳ; SDK lấy <code>applicationContext</code>.</td></tr>
+  <tr><td><code>config</code></td><td><a href="#OlliConfig"><code>OlliConfig</code></a></td><td><span class="opt">mặc định: cấu hình rỗng</span></td><td>Bật log, log listener, OkHttpClient.</td></tr>
+</table>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">class</span> <span class="t">MyApp</span> : <span class="t">Application</span>() {
+    <span class="k">override fun</span> onCreate() {
+        <span class="k">super</span>.onCreate()
+        OlliDeviceSetup.init(<span class="k">this</span>, OlliConfig.Builder().debug(BuildConfig.DEBUG).build())
+    }
+}</pre>
+<pre hidden><span class="k">public class</span> <span class="t">MyApp</span> <span class="k">extends</span> <span class="t">Application</span> {
+    <span class="k">@Override public void</span> onCreate() {
+        <span class="k">super</span>.onCreate();
+        OlliDeviceSetup.init(<span class="k">this</span>, <span class="k">new</span> OlliConfig.Builder().debug(BuildConfig.DEBUG).build());
+    }
+}</pre></div>
+
+<!-- version -->
+<h3 id="version">version <span class="tag fn">thuộc tính</span></h3>
+<p>Phiên bản SDK, ví dụ <code>"1.0.5"</code>. Hữu ích để ghi vào log / báo lỗi.</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
+<span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
+
+<!-- requiredPermissions -->
+<h3 id="requiredPermissions">requiredPermissions <span class="tag fn">hàm</span></h3>
+<p>Trả về các quyền runtime app phải có để dùng <code>type</code> trên phiên bản Android hiện tại. <b>Gọi sau <code>init</code></b> để SDK biết <code>targetSdk</code> của app (quyền <code>ACCESS_LOCAL_NETWORK</code> của Android 17 chỉ cần khi app target 37+).</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> requiredPermissions(type: <span class="t">OlliConnectionType</span>): <span class="t">Array</span>&lt;<span class="t">String</span>&gt;
+<span class="k">static</span> <span class="t">String</span>[] requiredPermissions(<span class="t">OlliConnectionType</span> type)</pre></div>
+<table>
+  <tr><th>Loại</th><th>Android</th><th>Quyền trả về</th></tr>
+  <tr><td>BLUETOOTH</td><td>12+</td><td><code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code></td></tr>
+  <tr><td>BLUETOOTH</td><td>≤ 11</td><td><code>ACCESS_FINE_LOCATION</code> (người dùng cũng phải bật Vị trí)</td></tr>
+  <tr><td>WIFI</td><td>tất cả</td><td><code>ACCESS_FINE_LOCATION</code> (bật Vị trí để quét)</td></tr>
+  <tr><td>WIFI</td><td>13+</td><td>+ <code>NEARBY_WIFI_DEVICES</code></td></tr>
+  <tr><td>WIFI</td><td>17+ và <code>targetSdk</code> ≥ 37</td><td>+ <code>ACCESS_LOCAL_NETWORK</code></td></tr>
+</table>
+<pre><span class="k">val</span> launcher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted <span class="k">-&gt;</span> <span class="c">/* ... */</span> }
+launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH))</pre>
+
+<!-- scanDevices -->
+<h3 id="scanDevices">scanDevices <span class="tag fn">bước 1</span></h3>
+<p>Tìm các thiết bị có tên BLE hoặc SSID bắt đầu bằng <code>"$prefix-"</code>. Kết quả sắp xếp theo <b>tín hiệu mạnh nhất trước</b>. <b>Danh sách rỗng là thành công</b> (không tìm thấy), không phải lỗi. Bỏ qua bước này nếu người dùng tự nhập tên thiết bị.</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> scanDevices(
+    prefix: <span class="t">String</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliDevice</span>&gt;&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> scanDevices(<span class="t">String</span> prefix, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout,
+                                   <span class="t">OlliCallback</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliDevice</span>&gt;&gt; callback)
+<span class="k">static</span> <span class="t">OlliCancellable</span> scanDevices(<span class="t">String</span> prefix, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                   <span class="t">OlliCallback</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliDevice</span>&gt;&gt; callback)</pre></div>
+<table>
+  <tr><th>Tham số</th><th>Kiểu</th><th></th><th>Mô tả</th></tr>
+  <tr><td><code>prefix</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>Tiền tố tên thiết bị, ví dụ <code>"HMT"</code> (không gồm dấu <code>-</code>).</td></tr>
+  <tr><td><code>type</code></td><td><a href="#OlliConnectionType"><code>OlliConnectionType</code></a></td><td><span class="opt">mặc định BLUETOOTH</span></td><td>Quét BLE hay quét Wifi AP.</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code> (ms)</td><td><span class="opt">mặc định null</span></td><td>Thời gian quét mỗi lần. <code>null</code> = 5 000 (BLUETOOTH) / 15 000 (WIFI).</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">mặc định 0</span></td><td>Số lần quét thêm khi quét lỗi <b>hoặc không tìm thấy thiết bị nào</b>.</td></tr>
+  <tr><td><code>callback</code></td><td><a href="#OlliCallback"><code>OlliCallback</code></a></td><td>Java</td><td>Nhận kết quả trên main thread.</td></tr>
+</table>
+<p><b>Trả về:</b> <code>Success(List&lt;OlliDevice&gt;)</code>. <b>Lỗi thường gặp:</b> <code>PERMISSION_DENIED</code>, <code>BLUETOOTH_DISABLED</code>, <code>WIFI_DISABLED</code>, <code>LOCATION_DISABLED</code>, <code>BLUETOOTH_NOT_SUPPORTED</code>, <code>SCAN_FAILED</code>, <code>SCAN_TIMEOUT</code>, <code>BUSY</code>.</p>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.scanDevices(prefix = <span class="s">"HMT"</span>, retryCount = <span class="s">1</span>)) {
+    <span class="k">is</span> OlliResult.Success -&gt; showDevices(r.data)   <span class="c">// rỗng = không tìm thấy</span>
+    <span class="k">is</span> OlliResult.Failure -&gt; showError(r)
+}</pre>
+<pre hidden><span class="t">OlliCancellable</span> task = OlliDeviceSetup.scanDevices(<span class="s">"HMT"</span>, OlliConnectionType.BLUETOOTH, <span class="k">null</span>, <span class="s">1</span>,
+    <span class="k">new</span> OlliCallback&lt;List&lt;OlliDevice&gt;&gt;() {
+        <span class="k">@Override public void</span> onSuccess(List&lt;OlliDevice&gt; devices) { showDevices(devices); }
+        <span class="k">@Override public void</span> onFailure(<span class="k">int</span> errorCode, <span class="t">String</span> message) { showError(errorCode, message); }
+    });
+<span class="c">// task.cancel();  // callback sẽ không được gọi nữa</span></pre></div>
+
+<!-- connect -->
+<h3 id="connect">connect <span class="tag fn">bước 2</span></h3>
+<p>Kết nối tới thiết bị tên <code>name</code> và <b>giữ kết nối</b> cho bước 3 và 4. Kết nối cũ (nếu có) bị đóng trước. Thành công thì <a href="#OlliConnectionListener"><code>onConnected</code></a> được gọi.</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> connect(
+    name: <span class="t">String</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    password: <span class="t">String</span> = <span class="s">"password"</span>,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">Unit</span>&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> connect(<span class="t">String</span> name, <span class="t">OlliConnectionType</span> type, <span class="t">String</span> password, <span class="t">Long</span> timeout,
+                               <span class="k">int</span> retryCount, <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
+<table>
+  <tr><th>Tham số</th><th>Kiểu</th><th></th><th>Mô tả</th></tr>
+  <tr><td><code>name</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>Tên BLE hoặc SSID đầy đủ, ví dụ <code>"HMT-123456ABC"</code> (lấy từ <code>OlliDevice.name</code> hoặc người dùng nhập).</td></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td><span class="opt">mặc định BLUETOOTH</span></td><td>Cách kết nối.</td></tr>
+  <tr><td><code>password</code></td><td><code>String</code></td><td><span class="opt">mặc định "password"</span></td><td>Chỉ dùng cho WIFI: mật khẩu AP của thiết bị. Java truyền <code>"password"</code> nếu dùng mặc định.</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code> (ms)</td><td><span class="opt">mặc định null</span></td><td>Mỗi lần thử. <code>null</code> = 10 000 (BLUETOOTH; WIFI Android 11+), 50 000 (WIFI Android ≤ 10).</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">mặc định 0</span></td><td>Số lần thử thêm khi lỗi.</td></tr>
+</table>
+<p><b>Lỗi thường gặp:</b> <code>CONNECT_FAILED</code>, <code>CONNECT_TIMEOUT</code>, <code>DEVICE_NOT_FOUND</code>, <code>GATEWAY_NOT_FOUND</code>, <code>CONNECT_REJECTED</code>, cùng các lỗi quyền / Bluetooth / Wifi tắt.</p>
+<div class="note"><p><b>WIFI trên Android 10+:</b> SDK hiện hộp thoại hệ thống để kết nối vào AP của thiết bị. Thời gian người dùng ở trong hộp thoại <b>không</b> tính vào <code>timeout</code>. Nếu người dùng đóng hộp thoại (hoặc đóng thông báo lỗi của nó) → <code>CONNECT_REJECTED</code> sau vài giây, <b>không tự thử lại</b>. Nên để timeout ≥ 10 000 ms.</p></div>
+
+<!-- getWifiList -->
+<h3 id="getWifiList">getWifiList <span class="tag fn">bước 3</span></h3>
+<p>Hỏi thiết bị đang kết nối danh sách mạng Wifi xung quanh nó, để người dùng chọn mạng. Với BLUETOOTH, bước này thực hiện MTU + xác thực nên <b>bắt buộc có <code>bleConfig</code></b>; SDK giữ <code>bleConfig</code> trong phiên để bước 4 dùng lại.</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> getWifiList(
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+    bleConfig: <span class="t">OlliBleConfig</span>? = <span class="k">null</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliWifiNetwork</span>&gt;&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> getWifiList(<span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                   <span class="t">OlliBleConfig</span> bleConfig, <span class="t">OlliCallback</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliWifiNetwork</span>&gt;&gt; callback)</pre></div>
+<table>
+  <tr><th>Tham số</th><th>Kiểu</th><th></th><th>Mô tả</th></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td><span class="opt">mặc định BLUETOOTH</span></td><td>Phải giống <code>type</code> đã dùng ở <code>connect</code>.</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code> (ms)</td><td><span class="opt">mặc định null</span></td><td>Mỗi lần thử. <code>null</code> = 10 000.</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">mặc định 0</span></td><td>Số lần thử thêm khi lỗi.</td></tr>
+  <tr><td><code>bleConfig</code></td><td><a href="#OlliBleConfig"><code>OlliBleConfig?</code></a></td><td><span class="req">bắt buộc với BLUETOOTH</span></td><td>Thông số BLE của firmware do Olli cung cấp. WIFI: truyền <code>null</code>.</td></tr>
+</table>
+<p><b>Lỗi thường gặp:</b> <code>NOT_CONNECTED</code> (chưa gọi <code>connect</code>), <code>INVALID_ARGUMENT</code> (thiếu <code>bleConfig</code>), <code>AUTH_FAILED</code>, <code>MTU_FAILED</code>, <code>WIFI_LIST_FAILED</code>, <code>WIFI_LIST_TIMEOUT</code>, <code>DEVICE_DISCONNECTED</code>.</p>
+<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;Olli&gt;"</span>, serviceUuid = <span class="s">"&lt;Olli&gt;"</span>, authUuid = <span class="s">"&lt;Olli&gt;"</span>, scanWifiUuid = <span class="s">"&lt;Olli&gt;"</span>)
+<span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = <span class="s">2</span>)) {
+    <span class="k">is</span> OlliResult.Success -&gt; showWifiPicker(r.data)
+    <span class="k">is</span> OlliResult.Failure -&gt; showError(r)
+}</pre>
+
+<!-- setupDevice -->
+<h3 id="setupDevice">setupDevice <span class="tag fn">bước 4</span></h3>
+<p>Gửi <code>input</code> (Wifi + thông tin server) tới thiết bị, chờ tới khi thiết bị vào được Wifi và đăng ký với server.</p>
+<ul>
+  <li><b>Thành công:</b> SDK tự ngắt BLE, hoặc tắt AP của thiết bị, chờ 2 giây và trả lại mạng (WIFI) rồi mới trả kết quả. Sau đó <code>isConnected()</code> = <code>false</code>.</li>
+  <li><b>Thất bại:</b> kết nối <b>vẫn được giữ</b>, app có thể gọi lại <code>setupDevice</code> (ví dụ sau khi người dùng sửa mật khẩu Wifi) hoặc gọi <code>disconnect()</code>.</li>
+</ul>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> setupDevice(
+    input: <span class="t">OlliSetupInput</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+    connectWifiUuid: <span class="t">String</span>? = <span class="k">null</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">OlliSetupResult</span>&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> setupDevice(<span class="t">OlliSetupInput</span> input, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                   <span class="t">String</span> connectWifiUuid, <span class="t">OlliCallback</span>&lt;<span class="t">OlliSetupResult</span>&gt; callback)</pre></div>
+<table>
+  <tr><th>Tham số</th><th>Kiểu</th><th></th><th>Mô tả</th></tr>
+  <tr><td><code>input</code></td><td><a href="#OlliSetupInput"><code>OlliSetupInput</code></a></td><td><span class="req">bắt buộc</span></td><td>Thông tin Wifi và server.</td></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td><span class="opt">mặc định BLUETOOTH</span></td><td>Phải giống <code>type</code> ở <code>connect</code>.</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code> (ms)</td><td><span class="opt">mặc định null</span></td><td>Mỗi lần thử. <code>null</code> = 60 000.</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">mặc định 0</span></td><td>Số lần thử thêm khi lỗi.</td></tr>
+  <tr><td><code>connectWifiUuid</code></td><td><code>String?</code></td><td><span class="req">bắt buộc với BLUETOOTH</span></td><td>UUID characteristic nhận dữ liệu cài đặt (<code>CONNECT_WIFI_UUID</code>, do Olli cung cấp). WIFI: <code>null</code>.</td></tr>
+</table>
+<p><b>Trả về:</b> <code>Success(</code><a href="#OlliSetupResult"><code>OlliSetupResult</code></a><code>)</code> với <code>deviceId</code> và <code>serialNumber</code>.<br>
+<b>Lỗi thường gặp:</b> <code>NOT_CONNECTED</code>, <code>INVALID_ARGUMENT</code>, <code>SETUP_FAILED</code>, <code>SETUP_TIMEOUT</code>, <code>DEVICE_WIFI_CONNECT_FAILED</code>, <code>DEVICE_SERVER_REGISTER_FAILED</code>, <code>DEVICE_DISCONNECTED</code>. Khi lỗi do thiết bị báo, xem thêm <code>deviceCode</code> (<a href="#OlliDeviceErrorCode"><code>OlliDeviceErrorCode</code></a>).</p>
+<pre><span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
+    <span class="k">is</span> OlliResult.Success -&gt; showDone(r.data.deviceId, r.data.serialNumber)
+    <span class="k">is</span> OlliResult.Failure -&gt; <span class="k">when</span> (r.deviceCode) {
+        OlliDeviceErrorCode.WIFI_WRONG_PASSWORD -&gt; askPasswordAgain()   <span class="c">// vẫn còn kết nối: gọi lại setupDevice</span>
+        <span class="k">else</span> -&gt; showError(r)
+    }
+}</pre>
+<div class="warn"><p>Ở bước 4 thiết bị có thể tự ngắt kết nối vì đang chuyển sang Wifi mới (→ <code>DEVICE_DISCONNECTED</code>). Hãy kiểm tra trên server xem thiết bị đã đăng ký chưa trước khi báo người dùng là thất bại.</p></div>
+
+<!-- changeWifi -->
+<h3 id="changeWifi">changeWifi <span class="tag fn">hàm</span></h3>
+<p>Biến thể của bước 4 cho thiết bị <b>đã đăng ký</b>: chỉ chuyển thiết bị sang mạng Wifi khác. Thành công ngay khi thiết bị báo đã vào được mạng; dọn dẹp kết nối giống <code>setupDevice</code>. Tham số giống hệt <a href="#setupDevice"><code>setupDevice</code></a>; vẫn cần gọi <code>connect</code> (và <code>getWifiList</code> với BLUETOOTH) trước.</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> changeWifi(
+    input: <span class="t">OlliSetupInput</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+    connectWifiUuid: <span class="t">String</span>? = <span class="k">null</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">Unit</span>&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> changeWifi(<span class="t">OlliSetupInput</span> input, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                  <span class="t">String</span> connectWifiUuid, <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
+
+<!-- isConnected -->
+<h3 id="isConnected">isConnected <span class="tag fn">hàm</span></h3>
+<p>App còn kết nối với thiết bị không: <code>connect</code> đã thành công và kết nối vẫn sống (BLUETOOTH: liên kết BLE còn mở; WIFI: điện thoại vẫn ở trên AP của thiết bị). Rẻ và thread-safe — gọi được từ UI, ví dụ trước bước 3 và 4 để đưa người dùng về bước 2.</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> isConnected(): <span class="t">Boolean</span>
+<span class="k">static boolean</span> isConnected()</pre></div>
+<p>Trả về <code>false</code>: trước <code>init</code>, trước hoặc trong lúc <code>connect</code> chạy, sau <code>disconnect()</code>, sau khi <code>setupDevice</code> / <code>changeWifi</code> thành công, và ngay khi thiết bị làm mất kết nối.</p>
+
+<!-- connectedDeviceName -->
+<h3 id="connectedDeviceName">connectedDeviceName <span class="tag fn">hàm</span></h3>
+<p>Tên BLE hoặc SSID của thiết bị đang kết nối (chính là <code>name</code> đã truyền cho <code>connect</code>), hoặc <code>null</code> khi <code>isConnected()</code> là <code>false</code>.</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> connectedDeviceName(): <span class="t">String</span>?
+<span class="k">static</span> <span class="t">String</span> connectedDeviceName()   <span class="c">// @Nullable</span></pre></div>
+
+<!-- disconnect -->
+<h3 id="disconnect">disconnect <span class="tag fn">hàm</span></h3>
+<p>Huỷ thao tác đang chạy (thao tác đó trả về <code>CANCELLED</code>), đóng mọi kết nối tới thiết bị và <b>gỡ toàn bộ</b> <code>OlliConnectionListener</code>. Gọi khi người dùng rời màn hình cài đặt.</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> disconnect()
+<span class="k">static void</span> disconnect()</pre></div>
+<div class="note"><p>Nếu kết nối lại sau <code>disconnect()</code> (ví dụ nút "Thử lại"), hãy <code>addConnectionListener</code> lại trước khi gọi <code>connect</code>.</p></div>
+
+<!-- addConnectionListener -->
+<h3 id="addConnectionListener">addConnectionListener <span class="tag fn">hàm</span></h3>
+<p>Đăng ký <a href="#OlliConnectionListener"><code>OlliConnectionListener</code></a> để nhận <code>onConnected</code> / <code>onConnectionLost</code>. Thêm cùng một listener hai lần không có tác dụng, nên có thể gọi trước <b>mỗi</b> lần <code>connect</code>. Gọi được cả trước <code>init</code>.</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> addConnectionListener(listener: <span class="t">OlliConnectionListener</span>)
+<span class="k">static void</span> addConnectionListener(<span class="t">OlliConnectionListener</span> listener)</pre></div>
+
+<!-- removeConnectionListener -->
+<h3 id="removeConnectionListener">removeConnectionListener <span class="tag fn">hàm</span></h3>
+<p>Ngừng gửi sự kiện kết nối cho <code>listener</code>. Gọi trong <code>onDestroy</code> của màn hình.</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> removeConnectionListener(listener: <span class="t">OlliConnectionListener</span>)
+<span class="k">static void</span> removeConnectionListener(<span class="t">OlliConnectionListener</span> listener)</pre></div>
+
+<!-- ============================================================ -->
+<h2 id="OlliConfig">OlliConfig <span class="tag cls">class</span></h2>
+<p>Cấu hình truyền vào <a href="#init"><code>init</code></a>. Không tạo trực tiếp — dùng <a href="#OlliConfig.Builder"><code>OlliConfig.Builder</code></a>.</p>
+<table>
+  <tr><th>Thuộc tính</th><th>Kiểu</th><th>Mặc định</th><th>Mô tả</th></tr>
+  <tr><td><code>debug</code></td><td><code>Boolean</code></td><td><code>false</code></td><td>In log SDK ra Logcat (tag <code>OlliDeviceSetup</code>). Không bật ở bản production.</td></tr>
+  <tr><td><code>logListener</code></td><td><code>OlliLogListener?</code></td><td><code>null</code></td><td>Nhận log từng bước trong app.</td></tr>
+  <tr><td><code>okHttpClient</code></td><td><code>OkHttpClient?</code></td><td><code>null</code></td><td>Client cho request của luồng WIFI; <code>null</code> = client có sẵn của SDK.</td></tr>
+</table>
+
+<h3 id="OlliConfig.Builder">OlliConfig.Builder <span class="tag cls">class</span></h3>
+<table>
+  <tr><th>Hàm</th><th>Mô tả</th></tr>
+  <tr><td><code>Builder()</code></td><td>Tạo builder.</td></tr>
+  <tr><td><code>debug(enabled: Boolean): Builder</code></td><td>Bật log ra Logcat. Mật khẩu và token không bao giờ bị ghi log. Mặc định <code>false</code>.</td></tr>
+  <tr class="wrap"><td><code>logListener(listener: OlliLogListener?): Builder</code></td><td>Nhận một <a href="#OlliLogEntry"><code>OlliLogEntry</code></a> cho mọi giai đoạn của mọi bước (quét, GATT, MTU, xác thực, xin mạng Wifi, gateway, từng request, thử lại, trạng thái thiết bị, lỗi kèm mã). Độc lập với <code>debug</code>: chạy được ở bản release. Gọi trên main thread.</td></tr>
+  <tr><td><code>okHttpClient(client: OkHttpClient?): Builder</code></td><td>Gửi request luồng WIFI (<code>http://&lt;gateway thiết bị&gt;:8080</code>) qua client của bạn để interceptor (Chucker, OkHttp Profiler) thấy được. Bản debug cần cho phép cleartext.</td></tr>
+  <tr><td><code>build(): OlliConfig</code></td><td>Tạo <code>OlliConfig</code>.</td></tr>
+</table>
+<pre><span class="k">val</span> config = OlliConfig.Builder()
+    .debug(BuildConfig.DEBUG)
+    .logListener { entry -&gt; myLog.add(entry.toString()) }   <span class="c">// main thread</span>
+    .build()
+OlliDeviceSetup.init(context, config)</pre>
+
+<h3 id="OlliLogListener">OlliLogListener <span class="tag it">fun interface</span></h3>
+<pre><span class="k">fun interface</span> <span class="t">OlliLogListener</span> {
+    <span class="k">fun</span> onLog(entry: <span class="t">OlliLogEntry</span>)   <span class="c">// main thread, theo thứ tự; xử lý nhanh</span>
+}</pre>
+
+<h3 id="OlliLogEntry">OlliLogEntry <span class="tag cls">class</span></h3>
+<p>Một dòng log. Không bao giờ chứa mật khẩu, token, <code>authPass</code> hay nội dung request/response — có thể đính kèm vào báo lỗi.</p>
+<table>
+  <tr><th>Thuộc tính</th><th>Kiểu</th><th>Mô tả</th></tr>
+  <tr><td><code>timeMillis</code></td><td><code>Long</code></td><td><code>System.currentTimeMillis()</code> lúc tạo.</td></tr>
+  <tr><td><code>level</code></td><td><a href="#OlliLogLevel"><code>OlliLogLevel</code></a></td><td>Mức độ.</td></tr>
+  <tr><td><code>step</code></td><td><a href="#OlliStep"><code>OlliStep?</code></a></td><td>Bước đang chạy; <code>null</code> nếu ngoài thao tác (init, disconnect).</td></tr>
+  <tr><td><code>message</code></td><td><code>String</code></td><td>Nội dung tiếng Anh cho developer.</td></tr>
+  <tr><td><code>toString()</code></td><td><code>String</code></td><td><code>LEVEL [STEP] message</code>, ví dụ <code>INFO [CONNECT] Connected to HMT-123 in 2310 ms</code>.</td></tr>
+</table>
+
+<h3 id="OlliLogLevel">OlliLogLevel <span class="tag en">enum</span></h3>
+<table>
+  <tr><th>Giá trị</th><th>Ý nghĩa</th></tr>
+  <tr><td><code>DEBUG</code></td><td>Chi tiết của bước (sự kiện GATT, gói tin, gateway, lần thử…).</td></tr>
+  <tr><td><code>INFO</code></td><td>Bắt đầu / kết thúc bước và các mốc (đã kết nối, đã xác thực, thiết bị đã vào Wifi…).</td></tr>
+  <tr><td><code>WARN</code></td><td>Có vấn đề nhưng SDK vẫn tiếp tục (thử lại, lỗi bỏ qua, đổi mạng).</td></tr>
+  <tr><td><code>ERROR</code></td><td>Một bước thất bại; message có mã lỗi trả về cho app.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="OlliResult">OlliResult&lt;T&gt; <span class="tag cls">sealed class</span></h2>
+<p>Kết quả của mọi hàm <code>suspend</code>: hoặc <code>Success</code> chứa dữ liệu, hoặc <code>Failure</code> chứa mã lỗi. Dùng <code>when</code> để xử lý hết cả hai trường hợp.</p>
+<pre><span class="k">sealed class</span> <span class="t">OlliResult</span>&lt;<span class="k">out</span> T&gt; {
+    <span class="k">data class</span> <span class="t">Success</span>&lt;T&gt;(<span class="k">val</span> data: T) : <span class="t">OlliResult</span>&lt;T&gt;()
+    <span class="k">data class</span> <span class="t">Failure</span>(
+        <span class="k">val</span> errorCode: <span class="t">Int</span>,
+        <span class="k">val</span> message: <span class="t">String</span>,
+        <span class="k">val</span> deviceCode: <span class="t">Int</span>?,
+        <span class="k">val</span> step: <span class="t">OlliStep</span>?,
+    ) : <span class="t">OlliResult</span>&lt;<span class="t">Nothing</span>&gt;()
+}</pre>
+<h3 id="OlliResult.Failure">OlliResult.Failure</h3>
+<table>
+  <tr><th>Thuộc tính</th><th>Kiểu</th><th>Mô tả</th></tr>
+  <tr><td><code>errorCode</code></td><td><code>Int</code></td><td>Một hằng trong <a href="#OlliErrorCode"><code>OlliErrorCode</code></a>. <b>Dùng giá trị này để rẽ nhánh xử lý.</b></td></tr>
+  <tr><td><code>message</code></td><td><code>String</code></td><td>Mô tả tiếng Anh để ghi log / báo lỗi — <b>không hiển thị nguyên văn cho người dùng</b>. Định dạng: <code>[STEP] ERROR_NAME (code): chi tiết | cause: … | last stage: … | after N ms</code>.</td></tr>
+  <tr><td><code>deviceCode</code></td><td><code>Int?</code></td><td>Mã lỗi gốc do firmware báo (<a href="#OlliDeviceErrorCode"><code>OlliDeviceErrorCode</code></a>), hoặc <code>null</code> nếu lỗi không đến từ thiết bị.</td></tr>
+  <tr><td><code>step</code></td><td><code>OlliStep?</code></td><td>Bước bị lỗi; <code>null</code> nếu không xác định.</td></tr>
+</table>
+<p>Ví dụ <code>message</code>:</p>
+<pre>[GET_WIFI_LIST] AUTH_FAILED (4000): Device authentication failed: the device answer does not match OlliBleConfig.authPass (read 3/3) | last stage: Authentication answer not valid (read 3/3) | after 4210 ms
+[SETUP_DEVICE] DEVICE_WIFI_CONNECT_FAILED (5002): The device could not connect to the Wifi network: Wrong Wifi password (device code 10002) | last stage: Device reported error code 10002 | after 8120 ms</pre>
+<p>Constructor phụ <code>Failure(errorCode, message, deviceCode = null)</code> (không có <code>step</code>) được giữ cho app build với 1.0.x.</p>
+
+<h2 id="OlliCallback">OlliCallback&lt;T&gt; <span class="tag it">interface</span></h2>
+<p>Callback cho Java (hoặc Kotlin không dùng coroutine). Mọi hàm được gọi trên <b>main thread</b>.</p>
+<table>
+  <tr><th>Hàm</th><th></th><th>Mô tả</th></tr>
+  <tr><td><code>onSuccess(data: T)</code></td><td><span class="req">bắt buộc</span></td><td>Thao tác thành công.</td></tr>
+  <tr><td><code>onFailure(errorCode: Int, message: String)</code></td><td><span class="req">bắt buộc</span></td><td>Thao tác lỗi; <code>errorCode</code> là một <code>OlliErrorCode</code>.</td></tr>
+  <tr><td><code>onFailure(errorCode: Int, message: String, deviceCode: Int?)</code></td><td><span class="opt">tuỳ chọn (default)</span></td><td>Có thêm mã lỗi firmware. Mặc định chuyển tiếp sang <code>onFailure(errorCode, message)</code>. Override khi cần xử lý mã firmware cụ thể (vd. sai mật khẩu Wifi).</td></tr>
+</table>
+<pre><span class="k">new</span> OlliCallback&lt;OlliSetupResult&gt;() {
+    <span class="k">@Override public void</span> onSuccess(<span class="t">OlliSetupResult</span> r) { showDone(r.getDeviceId()); }
+    <span class="k">@Override public void</span> onFailure(<span class="k">int</span> errorCode, <span class="t">String</span> message) { showError(errorCode, message); }
+    <span class="k">@Override public void</span> onFailure(<span class="k">int</span> errorCode, <span class="t">String</span> message, <span class="t">Integer</span> deviceCode) {
+        <span class="k">if</span> (deviceCode != <span class="k">null</span> &amp;&amp; deviceCode == OlliDeviceErrorCode.WIFI_WRONG_PASSWORD) askPasswordAgain();
+        <span class="k">else</span> onFailure(errorCode, message);
+    }
+}</pre>
+
+<h2 id="OlliCancellable">OlliCancellable <span class="tag it">fun interface</span></h2>
+<p>Được trả về từ các hàm dạng callback.</p>
+<table>
+  <tr><th>Hàm</th><th>Mô tả</th></tr>
+  <tr><td><code>cancel()</code></td><td>Huỷ thao tác và giải phóng tài nguyên (quét, lần kết nối…). Callback <b>không</b> được gọi sau khi huỷ.</td></tr>
+</table>
+
+<h2 id="OlliConnectionListener">OlliConnectionListener <span class="tag it">interface</span></h2>
+<p>Sự kiện kết nối giữa app và thiết bị. Cả hai hàm có cài đặt mặc định rỗng — chỉ override hàm cần dùng. Gọi trên main thread. Đăng ký bằng <a href="#addConnectionListener"><code>addConnectionListener</code></a>.</p>
+<table>
+  <tr><th>Hàm</th><th>Khi nào</th></tr>
+  <tr><td><code>onConnected(deviceName: String, type: OlliConnectionType)</code></td><td><code>connect</code> thành công.</td></tr>
+  <tr class="wrap"><td><code>onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String)</code></td><td>Thiết bị hoặc mạng làm mất kết nối <b>trước khi cài đặt xong</b> (ra ngoài tầm, khởi động lại/tắt, tắt Bluetooth/Wifi, điện thoại rời AP), kể cả giữa hai bước. SDK đã đóng kết nối: <code>isConnected()</code> = <code>false</code>, hãy gọi lại <code>connect</code>. <code>reason</code> là mô tả tiếng Anh cho log.</td></tr>
+</table>
+<ul>
+  <li><b>Không</b> gọi <code>onConnectionLost</code> khi app chủ động ngắt (<code>disconnect()</code>, gọi <code>connect</code> mới) hoặc khi SDK đóng kết nối sau khi <code>setupDevice</code> / <code>changeWifi</code> thành công. Mỗi kết nối báo tối đa một lần.</li>
+  <li>Nếu một bước đang chạy, bước đó cũng lỗi <code>DEVICE_DISCONNECTED</code>. Thứ tự hai sự kiện không cố định → chỉ xử lý mất kết nối một lần.</li>
+</ul>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">private val</span> connectionListener = <span class="k">object</span> : <span class="t">OlliConnectionListener</span> {
+    <span class="k">override fun</span> onConnectionLost(deviceName: <span class="t">String</span>, type: <span class="t">OlliConnectionType</span>, reason: <span class="t">String</span>) {
+        showConnectionLost()   <span class="c">// đưa người dùng về bước 2</span>
+    }
+}
+
+OlliDeviceSetup.addConnectionListener(connectionListener)     <span class="c">// trước MỖI lần connect()</span>
+OlliDeviceSetup.removeConnectionListener(connectionListener)  <span class="c">// trong onDestroy()</span></pre>
+<pre hidden><span class="k">private final</span> <span class="t">OlliConnectionListener</span> connectionListener = <span class="k">new</span> OlliConnectionListener() {
+    <span class="k">@Override public void</span> onConnectionLost(<span class="t">String</span> deviceName, <span class="t">OlliConnectionType</span> type, <span class="t">String</span> reason) {
+        showConnectionLost();
+    }
+};
+
+OlliDeviceSetup.addConnectionListener(connectionListener);     <span class="c">// trước mỗi lần connect</span>
+OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">// khi màn hình bị huỷ</span></pre></div>
+
+<!-- ============================================================ -->
+<h2 id="OlliConnectionType">OlliConnectionType <span class="tag en">enum</span></h2>
+<p>Cách SDK giao tiếp với thiết bị.</p>
+<table>
+  <tr><th>Giá trị</th><th>Ý nghĩa</th></tr>
+  <tr><td><code>BLUETOOTH</code></td><td>Bluetooth Low Energy. Thiết bị phát tên BLE <code>&lt;PREFIX&gt;-&lt;serial&gt;</code>. Cần <code>bleConfig</code> (bước 3) và <code>connectWifiUuid</code> (bước 4).</td></tr>
+  <tr><td><code>WIFI</code></td><td>Thiết bị phát access point riêng với SSID <code>&lt;PREFIX&gt;-&lt;serial&gt;</code>. SDK giao tiếp qua <code>http://&lt;gateway&gt;:8080</code>.</td></tr>
+</table>
+
+<h2 id="OlliStep">OlliStep <span class="tag en">enum</span></h2>
+<p>Thao tác mà một log hoặc lỗi thuộc về (<code>OlliLogEntry.step</code>, <code>OlliResult.Failure.step</code>).</p>
+<table>
+  <tr><th>Giá trị</th><th>Thao tác</th></tr>
+  <tr><td><code>SCAN_DEVICES</code></td><td>Bước 1 · <code>scanDevices</code></td></tr>
+  <tr><td><code>CONNECT</code></td><td>Bước 2 · <code>connect</code></td></tr>
+  <tr><td><code>GET_WIFI_LIST</code></td><td>Bước 3 · <code>getWifiList</code></td></tr>
+  <tr><td><code>SETUP_DEVICE</code></td><td>Bước 4 · <code>setupDevice</code></td></tr>
+  <tr><td><code>CHANGE_WIFI</code></td><td><code>changeWifi</code></td></tr>
+</table>
+
+<h2 id="OlliDevice">OlliDevice <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — một thiết bị tìm được bởi <code>scanDevices</code>.</p>
+<table>
+  <tr><th>Thuộc tính</th><th>Kiểu</th><th>Mô tả</th></tr>
+  <tr><td><code>name</code></td><td><code>String</code></td><td>Tên BLE hoặc SSID đầy đủ, ví dụ <code>HMT-123456ABC</code>. <b>Truyền giá trị này cho <code>connect</code>.</b></td></tr>
+  <tr><td><code>serial</code></td><td><code>String</code></td><td>Phần sau <code>&lt;PREFIX&gt;-</code>, ví dụ <code>123456ABC</code>.</td></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td>Tìm thấy qua BLE hay Wifi.</td></tr>
+  <tr><td><code>rssi</code></td><td><code>Int</code></td><td>Cường độ tín hiệu (dBm), giá trị mạnh nhất trong lúc quét.</td></tr>
+  <tr><td><code>address</code></td><td><code>String?</code></td><td>Địa chỉ MAC (BLE) hoặc BSSID (Wifi), nếu có.</td></tr>
+</table>
+
+<h2 id="OlliBleConfig">OlliBleConfig <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — thông số BLE của firmware, <b>do Olli cung cấp</b>. Chỉ cần cho <code>BLUETOOTH</code>, truyền vào <code>getWifiList</code>; SDK giữ lại cho <code>setupDevice</code>.</p>
+<table>
+  <tr><th>Thuộc tính</th><th>Kiểu</th><th></th><th>Mô tả</th></tr>
+  <tr><td><code>authPass</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>Mật khẩu bắt tay xác thực BLE (<code>ARG_AUTH_PASS</code>). Sai → <code>AUTH_FAILED</code>.</td></tr>
+  <tr><td><code>serviceUuid</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>GATT service chứa các characteristic (<code>SERVICE_UUID</code>).</td></tr>
+  <tr><td><code>authUuid</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>Characteristic xác thực (<code>AUTH_UUID</code>).</td></tr>
+  <tr><td><code>scanWifiUuid</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>Characteristic để hỏi danh sách Wifi (<code>SCAN_WIFI_UUID</code>).</td></tr>
+  <tr><td><code>mtuSize</code></td><td><code>Int</code></td><td><span class="opt">mặc định 517</span></td><td>MTU cần xin (<code>DEFAULT_MTU_SIZE</code>).</td></tr>
+  <tr><td><code>packageLength</code></td><td><code>Int</code></td><td><span class="opt">mặc định 200</span></td><td>Số byte tối đa mỗi lần ghi BLE; dữ liệu dài hơn được chia nhỏ (<code>DEFAULT_PACKAGE_LENGTH</code>).</td></tr>
+</table>
+<p>Hằng số: <code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>, <code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>. <code>toString()</code> ẩn <code>authPass</code>.</p>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">val</span> bleConfig = OlliBleConfig(
+    authPass = <span class="s">"&lt;Olli&gt;"</span>,
+    serviceUuid = <span class="s">"&lt;Olli&gt;"</span>,
+    authUuid = <span class="s">"&lt;Olli&gt;"</span>,
+    scanWifiUuid = <span class="s">"&lt;Olli&gt;"</span>,
+    <span class="c">// mtuSize = 517, packageLength = 200  (không bắt buộc)</span>
+)</pre>
+<pre hidden><span class="c">// 4 tham số bắt buộc (mtuSize = 517, packageLength = 200)</span>
+<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid);
+<span class="c">// tự đặt mtuSize</span>
+<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid);
+<span class="c">// đầy đủ: mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid</span>
+<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid);</pre></div>
+
+<h2 id="OlliWifiNetwork">OlliWifiNetwork <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — một mạng Wifi thiết bị nhìn thấy (kết quả bước 3).</p>
+<table>
+  <tr><th>Thuộc tính</th><th>Kiểu</th><th>Mô tả</th></tr>
+  <tr><td><code>ssid</code></td><td><code>String</code></td><td>Tên mạng. Truyền vào <code>OlliSetupInput.ssid</code>.</td></tr>
+  <tr><td><code>rssi</code></td><td><code>Int?</code></td><td>Tín hiệu do firmware báo, hoặc <code>null</code>. Firmware Olli báo <b>phần trăm chất lượng 0..100</b> (càng cao càng tốt), <b>không phải dBm</b>.</td></tr>
+  <tr><td><code>security</code></td><td><code>String?</code></td><td><code>SECURITY_OPEN</code>, <code>SECURITY_SECURED</code> hoặc <code>null</code> nếu thiết bị không báo.</td></tr>
+  <tr><td><code>isSecured</code></td><td><code>Boolean</code></td><td><code>true</code> khi mạng cần mật khẩu → hiện ô nhập mật khẩu.</td></tr>
+</table>
+<p>Hằng số: <code>OlliWifiNetwork.SECURITY_OPEN</code> (mạng không mật khẩu), <code>OlliWifiNetwork.SECURITY_SECURED</code> (mạng cần mật khẩu).</p>
+
+<h2 id="OlliSetupInput">OlliSetupInput <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — dữ liệu gửi cho thiết bị ở bước 4 để thiết bị vào Wifi và đăng ký với server. Tất cả đều là <code>String</code> và bắt buộc. <code>toString()</code> ẩn các giá trị bí mật nên an toàn khi ghi log.</p>
+<table>
+  <tr><th>Thuộc tính</th><th>Mô tả</th><th>Ví dụ</th></tr>
+  <tr><td><code>mqttUrl</code></td><td>URL server MQTT/stream mà thiết bị kết nối tới.</td><td>—</td></tr>
+  <tr><td><code>ssid</code></td><td>Mạng Wifi người dùng chọn (từ <code>OlliWifiNetwork.ssid</code>).</td><td><code>"MyHome"</code></td></tr>
+  <tr><td><code>password</code></td><td>Mật khẩu của <code>ssid</code>; chuỗi rỗng nếu mạng mở.</td><td><code>""</code></td></tr>
+  <tr><td><code>accessToken</code></td><td>Access token của người dùng, thiết bị dùng để đăng ký.</td><td>—</td></tr>
+  <tr><td><code>timezone</code></td><td>Múi giờ IANA.</td><td><code>"Asia/Ho_Chi_Minh"</code></td></tr>
+  <tr><td><code>language</code></td><td>Language tag.</td><td><code>"vi-VN"</code></td></tr>
+  <tr><td><code>mqttToken</code></td><td>MQTT token cho thiết bị.</td><td>—</td></tr>
+  <tr><td><code>environment</code></td><td>Tên môi trường server.</td><td>—</td></tr>
+  <tr><td><code>dateTime</code></td><td>Ngày giờ hiện tại để đặt đồng hồ thiết bị, định dạng <code>yyyy.MM.dd-HH:mm:ss</code>.</td><td><code>"2026.12.02-10:30:00"</code></td></tr>
+</table>
+<pre><span class="k">val</span> input = OlliSetupInput(
+    mqttUrl = MQTT_URL,
+    ssid = wifi.ssid,
+    password = wifiPassword,              <span class="c">// "" nếu !wifi.isSecured</span>
+    accessToken = userAccessToken,
+    timezone = TimeZone.getDefault().id,
+    language = <span class="s">"vi-VN"</span>,
+    mqttToken = mqttToken,
+    environment = ENVIRONMENT,
+    dateTime = SimpleDateFormat(<span class="s">"yyyy.MM.dd-HH:mm:ss"</span>, Locale.US).format(Date()),
+)</pre>
+<p class="opt">Java: <code>new OlliSetupInput(mqttUrl, ssid, password, accessToken, timezone, language, mqttToken, environment, dateTime)</code> — đúng thứ tự này.</p>
+
+<h2 id="OlliSetupResult">OlliSetupResult <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — kết quả khi <code>setupDevice</code> thành công.</p>
+<table>
+  <tr><th>Thuộc tính</th><th>Kiểu</th><th>Mô tả</th></tr>
+  <tr><td><code>deviceId</code></td><td><code>String</code></td><td>Id của thiết bị trên server (trường <code>id</code> của firmware).</td></tr>
+  <tr><td><code>serialNumber</code></td><td><code>String</code></td><td>Số serial thiết bị báo về (trường <code>device_id</code> của firmware).</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="OlliErrorCode">OlliErrorCode <span class="tag cls">object</span></h2>
+<p>Mã lỗi trong <code>OlliResult.Failure.errorCode</code> và <code>OlliCallback.onFailure</code>. Tất cả là <code>const val Int</code> (Java: <code>OlliErrorCode.BUSY</code>…). <code>OlliErrorCode.message(code): String</code> trả về mô tả tiếng Anh mặc định.</p>
+<table>
+  <tr><th>Mã</th><th>Hằng số</th><th>Ý nghĩa</th><th>App nên làm gì</th></tr>
+  <tr><td>1000</td><td><code>NOT_INITIALIZED</code></td><td>Chưa gọi <code>init()</code></td><td>Gọi <code>init</code> trong <code>Application.onCreate</code></td></tr>
+  <tr><td>1001</td><td><code>BUSY</code></td><td>Đang có thao tác khác chạy</td><td>Chờ thao tác trước xong hoặc huỷ nó</td></tr>
+  <tr><td>1002</td><td><code>INVALID_ARGUMENT</code></td><td>Thiếu / sai tham số (vd. thiếu <code>bleConfig</code> cho BLUETOOTH)</td><td>Sửa tham số</td></tr>
+  <tr><td>1003</td><td><code>NOT_CONNECTED</code></td><td>Gọi bước 3/4 khi chưa kết nối</td><td>Gọi <code>connect</code> trước</td></tr>
+  <tr><td>1004</td><td><code>CANCELLED</code></td><td>Bị huỷ (vd. bởi <code>disconnect()</code>)</td><td>Thường bỏ qua</td></tr>
+  <tr><td>1100</td><td><code>PERMISSION_DENIED</code></td><td>Thiếu quyền runtime (liệt kê trong <code>message</code>)</td><td>Xin <code>requiredPermissions(type)</code></td></tr>
+  <tr><td>1101</td><td><code>BLUETOOTH_DISABLED</code></td><td>Bluetooth đang tắt</td><td>Mở màn hình bật Bluetooth</td></tr>
+  <tr><td>1102</td><td><code>WIFI_DISABLED</code></td><td>Wifi đang tắt</td><td>Mở cài đặt Wifi</td></tr>
+  <tr><td>1103</td><td><code>LOCATION_DISABLED</code></td><td>Vị trí đang tắt</td><td>Mở cài đặt Vị trí</td></tr>
+  <tr><td>1104</td><td><code>BLUETOOTH_NOT_SUPPORTED</code></td><td>Điện thoại không hỗ trợ BLE</td><td>Dùng luồng WIFI</td></tr>
+  <tr><td>2000</td><td><code>SCAN_FAILED</code></td><td>Bước 1 lỗi</td><td>Thử lại</td></tr>
+  <tr><td>2001</td><td><code>SCAN_TIMEOUT</code></td><td>Bước 1 hết thời gian (API quét báo lỗi)</td><td>Thử lại</td></tr>
+  <tr><td>3000</td><td><code>CONNECT_FAILED</code></td><td>Bước 2 lỗi</td><td>Thử lại</td></tr>
+  <tr><td>3001</td><td><code>CONNECT_TIMEOUT</code></td><td>Bước 2 hết thời gian</td><td>Kiểm tra thiết bị ở gần, thử lại</td></tr>
+  <tr><td>3002</td><td><code>DEVICE_NOT_FOUND</code></td><td>Không có thiết bị với tên này</td><td>Kiểm tra tên / quét lại</td></tr>
+  <tr><td>3003</td><td><code>GATEWAY_NOT_FOUND</code></td><td>Đã vào AP của thiết bị nhưng không có địa chỉ gateway</td><td>Thử lại</td></tr>
+  <tr><td>3004</td><td><code>DEVICE_DISCONNECTED</code></td><td>Mất kết nối trong bước 3/4 trước khi cài xong. SDK đã đóng kết nối</td><td>Quay về bước 2, gọi lại <code>connect</code></td></tr>
+  <tr><td>3005</td><td><code>CONNECT_REJECTED</code></td><td>WIFI, Android 10+: người dùng từ chối / đóng hộp thoại Wifi hệ thống. Không tự thử lại</td><td>Hỏi người dùng rồi gọi lại <code>connect</code></td></tr>
+  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>Xác thực BLE thất bại (sai <code>authPass</code>)</td><td>Kiểm tra <code>OlliBleConfig</code></td></tr>
+  <tr><td>4001</td><td><code>MTU_FAILED</code></td><td>Yêu cầu MTU thất bại</td><td>Thử lại</td></tr>
+  <tr><td>4002</td><td><code>WIFI_LIST_FAILED</code></td><td>Bước 3 lỗi</td><td>Thử lại</td></tr>
+  <tr><td>4003</td><td><code>WIFI_LIST_TIMEOUT</code></td><td>Bước 3 hết thời gian</td><td>Thử lại</td></tr>
+  <tr><td>5000</td><td><code>SETUP_FAILED</code></td><td>Bước 4 lỗi</td><td>Xem <code>deviceCode</code>, thử lại</td></tr>
+  <tr><td>5001</td><td><code>SETUP_TIMEOUT</code></td><td>Bước 4 hết thời gian</td><td>Kiểm tra trên server, thử lại</td></tr>
+  <tr><td>5002</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td><td>Thiết bị không vào được Wifi (sai mật khẩu, không thấy SSID, không có internet)</td><td>Xem <code>deviceCode</code>; cho người dùng sửa Wifi rồi gọi lại <code>setupDevice</code></td></tr>
+  <tr><td>5003</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td><td>Thiết bị không đăng ký được với server</td><td>Xem <code>deviceCode</code></td></tr>
+  <tr><td>9000</td><td><code>UNKNOWN</code></td><td>Lỗi không xác định</td><td>Ghi log <code>message</code></td></tr>
+</table>
+
+<h2 id="OlliDeviceErrorCode">OlliDeviceErrorCode <span class="tag cls">object</span></h2>
+<p>Mã lỗi do <b>firmware thiết bị</b> báo trong bước 4 (<code>setupDevice</code> / <code>changeWifi</code>), nằm ở <code>OlliResult.Failure.deviceCode</code> (và tham số <code>deviceCode</code> của <code>OlliCallback.onFailure</code>), song song với <code>errorCode</code> của SDK.</p>
+<table>
+  <tr><th>Mã</th><th>Hằng số</th><th>Ý nghĩa</th><th><code>errorCode</code> đi kèm</th></tr>
+  <tr><td>10001</td><td><code>WIFI_MISSED_SSID</code></td><td>Dữ liệu cài đặt thiếu SSID</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10002</td><td><code>WIFI_WRONG_PASSWORD</code></td><td>Sai mật khẩu Wifi</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10003</td><td><code>SERVER_MISSED_ACCESS_TOKEN</code></td><td>Dữ liệu cài đặt thiếu access token</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+  <tr><td>10004</td><td><code>WIFI_NOT_FOUND</code></td><td>Không tìm thấy mạng Wifi (SSID)</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10005</td><td><code>SERVER_REGISTER_DEVICE_FAILED</code></td><td>Server từ chối đăng ký</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+  <tr><td>10006</td><td><code>WIFI_CONNECT_INTERNET_FAILED</code></td><td>Đã vào Wifi nhưng không có internet</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10007</td><td><code>ERROR_DEFAULT</code></td><td>Lỗi chung của thiết bị</td><td><code>SETUP_FAILED</code></td></tr>
+  <tr><td>10008</td><td><code>SERVER_UNREACHABLE</code></td><td>Thiết bị không kết nối được server</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+  <tr><td>10009</td><td><code>SERVER_REGISTER_DEVICE_TIMEOUT</code></td><td>Đăng ký với server quá thời gian</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+</table>
+<p>Mã không có trong bảng → <code>errorCode</code> = <code>SETUP_FAILED</code>.</p>
+<table>
+  <tr><th>Thành viên</th><th>Mô tả</th></tr>
+  <tr><td><code>all: List&lt;Int&gt;</code></td><td>Tất cả mã thiết bị mà phiên bản SDK này biết (Java: field <code>OlliDeviceErrorCode.all</code>).</td></tr>
+  <tr><td><code>message(code: Int): String</code></td><td>Mô tả tiếng Anh mặc định của mã (<code>"Device error &lt;code&gt;"</code> nếu không biết).</td></tr>
+  <tr><td><code>toErrorCode(code: Int): Int</code></td><td><code>OlliErrorCode</code> mà SDK trả về cho mã thiết bị này.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="khong-phai-api">Mục trong file <code>.api</code> không phải API</h2>
+<p>File <a href="olli-device-setup.api.txt"><code>olli-device-setup.api.txt</code></a> liệt kê mọi thứ public ở mức bytecode, gồm cả các phần do trình biên dịch Kotlin sinh ra. <b>Không gọi trực tiếp</b> những mục sau — chúng có thể đổi tên giữa các phiên bản:</p>
+<table>
+  <tr><th>Mục</th><th>Là gì</th></tr>
+  <tr><td><code>OlliDeviceSetup$a</code> … <code>OlliDeviceSetup$f</code></td><td>Lambda <code>suspend</code> nội bộ (do obfuscation).</td></tr>
+  <tr><td><code>OlliDeviceSetup.INSTANCE</code>, <code>OlliErrorCode.INSTANCE</code>, <code>OlliDeviceErrorCode.INSTANCE</code></td><td>Instance của <code>object</code>. Java gọi thẳng hàm static, không cần <code>INSTANCE</code>.</td></tr>
+  <tr><td><code>xxx$default(...)</code>, <code>copy$default</code>, <code>getVersion$annotations</code></td><td>Hàm hỗ trợ tham số mặc định / annotation của Kotlin.</td></tr>
+  <tr><td><code>OlliCallback$DefaultImpls</code>, <code>OlliConnectionListener$DefaultImpls</code>, <code>access$...$jd</code></td><td>Cài đặt hàm mặc định của interface cho Java.</td></tr>
+  <tr><td>Constructor có <code>DefaultConstructorMarker</code>, <code>Companion</code> constructor</td><td>Constructor tổng hợp của Kotlin.</td></tr>
+  <tr><td><code>component1()</code> … <code>componentN()</code></td><td>Destructuring của data class (dùng được trong Kotlin: <code>val (deviceId, serial) = result</code>).</td></tr>
+  <tr><td>Hàm <code>suspend</code> nhận <code>Continuation</code> ở Java</td><td>Bản biên dịch của hàm coroutine. Java dùng phiên bản callback.</td></tr>
+</table>
+
+<h2 id="lien-ket">Liên kết</h2>
+<ul>
+  <li><a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.vi.md">Hướng dẫn tích hợp đầy đủ (README tiếng Việt)</a> · <a href="https://github.com/olli-ai/olli-device-setup-android">English</a> · <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.zh-CN.md">简体中文</a></li>
+  <li><a href="index.html">Tham chiếu Dokka (sinh tự động, tiếng Anh)</a></li>
+  <li><a href="olli-device-setup.api.txt">Danh sách API public dạng thô (<code>olli-device-setup.api</code>)</a></li>
+  <li><a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/CHANGELOG.md">CHANGELOG</a></li>
+  <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">App sample</a></li>
+</ul>
+
+<footer>Olli Device Setup SDK cho Android · Tài liệu API v1.0.5 · Mã nguồn đóng, độc quyền.</footer>
+</main>
+</div>
+
+<script>
+// Tabs Kotlin / Java
+document.querySelectorAll('.tabs').forEach(function (t) {
+  var btns = t.querySelectorAll('.bar button'), pres = t.querySelectorAll(':scope > pre');
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x, j) { x.classList.toggle('on', i === j); pres[j].hidden = i !== j; });
+    });
+  });
+});
+// Copy buttons
+document.querySelectorAll('pre').forEach(function (p) {
+  var b = document.createElement('button');
+  b.className = 'copy'; b.textContent = 'Sao chép';
+  b.addEventListener('click', function () {
+    var txt = p.innerText.replace(/Sao chép$|Đã chép$/, '').trimEnd();
+    navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Sao chép'; }, 1200); });
+  });
+  p.appendChild(b);
+});
+// Sidebar filter
+var links = Array.from(document.querySelectorAll('#toc a')), groups = Array.from(document.querySelectorAll('#toc .grp'));
+document.getElementById('filter').addEventListener('input', function (e) {
+  var q = e.target.value.trim().toLowerCase();
+  if (!q) { links.forEach(function (a) { a.style.display = ''; }); groups.forEach(function (g) { g.style.display = ''; }); return; }
+  links.forEach(function (a) { a.style.display = a.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
+  groups.forEach(function (g) { g.style.display = 'none'; });
+  // Error constants: jump to the error tables
+  if (/^[a-z_]+$/.test(q) && q.indexOf('_') >= 0 || q === 'busy' || q === 'cancelled' || q === 'unknown') {
+    links.forEach(function (a) { if (a.hash === '#OlliErrorCode' || a.hash === '#OlliDeviceErrorCode') a.style.display = ''; });
+  }
+});
+// Active link on scroll
+var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+var spy = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (!en.isIntersecting) return;
+    links.forEach(function (a) { a.classList.toggle('active', a.hash.slice(1) === en.target.id); });
+  });
+}, { rootMargin: '0px 0px -75% 0px' });
+targets.forEach(function (t) { if (t) spy.observe(t); });
+// Close mobile menu after navigation
+links.forEach(function (a) { a.addEventListener('click', function () { document.querySelector('nav.side').classList.remove('open'); }); });
+</script>
+</body>
+</html>

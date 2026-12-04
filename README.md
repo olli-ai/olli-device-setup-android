@@ -8,7 +8,7 @@ find the device, connect, let the user pick a Wifi network, and register the dev
 - Artifact: `ai.olli:olli-device-setup:1.0.5`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
-- Closed source. API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
+- Closed source. API guide (Vietnamese): [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
 ## 1. Add the dependency
 

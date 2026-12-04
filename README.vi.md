@@ -8,7 +8,7 @@ Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low 
 - Artifact: `ai.olli:olli-device-setup:1.0.5`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
-- Mã nguồn đóng. Tài liệu API: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
+- Mã nguồn đóng. Tài liệu API (tiếng Việt, dễ đọc): [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
 
 ## 1. Thêm dependency
 
