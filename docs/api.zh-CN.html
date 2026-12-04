@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API 文档 – Olli Device Setup SDK（Android）</title>
+<meta name="description" content="Olli Device Setup SDK（Android）公开 API 文档：函数、参数、返回值、错误码，以及 Kotlin 和 Java 示例。">
+<style>
+:root {
+  --bg: #ffffff; --bg2: #f6f7f9; --bg3: #eef0f3; --fg: #1d2129; --fg2: #555e6b; --line: #e2e5ea;
+  --accent: #3367d6; --accent-bg: #eaf0fd; --code-bg: #f4f5f7; --kw: #a626a4; --ty: #0f7b6c; --str: #a3541b; --cm: #8a919c;
+  --ok: #1a7f37; --warn: #9a6700; --warn-bg: #fff8e1; --err: #c62828;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191d; --bg2: #1e2126; --bg3: #262a30; --fg: #e4e6ea; --fg2: #a2a9b4; --line: #31353c;
+    --accent: #7ea6ff; --accent-bg: #23304a; --code-bg: #1f2227; --kw: #d595d4; --ty: #5fc4b3; --str: #e0a46c; --cm: #7d8590;
+    --ok: #57c26f; --warn: #e3b341; --warn-bg: #2e2716; --err: #ff7b72;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--mono); font-size: 13px; }
+:not(pre) > code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; line-height: 1.55; margin: 12px 0; position: relative; }
+pre .copy { position: absolute; top: 6px; right: 6px; font: 12px var(--sans); background: var(--bg); color: var(--fg2); border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; cursor: pointer; opacity: 0; transition: opacity .15s; }
+pre:hover .copy { opacity: 1; }
+.k { color: var(--kw); } .t { color: var(--ty); } .s { color: var(--str); } .c { color: var(--cm); font-style: italic; }
+
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
+nav.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg2); padding: 20px 14px 40px; }
+nav.side .brand { font-weight: 600; font-size: 15px; margin: 0 6px 4px; }
+nav.side .ver { color: var(--fg2); font-size: 12px; margin: 0 6px 14px; }
+nav.side .lang { display: flex; gap: 4px; margin: 0 6px 12px; }
+nav.side .lang a { padding: 2px 8px; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg2); }
+nav.side .lang a.on { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
+nav.side input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: 13px var(--sans); margin-bottom: 12px; }
+nav.side .grp { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg2); margin: 16px 6px 4px; font-weight: 600; }
+nav.side a { display: block; padding: 3px 8px; border-radius: 5px; color: var(--fg); font-size: 13.5px; }
+nav.side a.sub { padding-left: 20px; font-family: var(--mono); font-size: 12.5px; color: var(--fg2); }
+nav.side a:hover { background: var(--bg3); text-decoration: none; }
+nav.side a.active { background: var(--accent-bg); color: var(--accent); }
+
+main { padding: 32px 48px 120px; max-width: 980px; }
+h1 { font-size: 30px; margin: 0 0 6px; line-height: 1.25; }
+h2 { font-size: 23px; margin: 56px 0 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 36px 0 8px; font-family: var(--mono); font-weight: 600; }
+h3 .tag, h2 .tag { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .04em; border-radius: 4px; padding: 2px 7px; margin-left: 8px; vertical-align: 3px; }
+.tag.fn { background: var(--accent-bg); color: var(--accent); }
+.tag.cls { background: #e6f4ea; color: var(--ok); }
+.tag.en { background: #f3e8fd; color: #8e44ad; }
+.tag.it { background: #fff4e0; color: var(--warn); }
+@media (prefers-color-scheme: dark) { .tag.cls { background: #1d3325; } .tag.en { background: #33233f; color: #d2a8ff; } .tag.it { background: #3a2e17; } }
+.lead { color: var(--fg2); font-size: 16px; margin: 0 0 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.meta span, .meta a { background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--fg); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg2); font-weight: 600; }
+td code { white-space: nowrap; }
+.wrap code { white-space: normal; }
+.sig { margin: 10px 0; }
+.sig .lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--fg2); margin-bottom: -6px; }
+.note, .warn { border-left: 4px solid var(--accent); background: var(--accent-bg); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 14px; }
+.warn { border-color: var(--warn); background: var(--warn-bg); }
+.note p, .warn p { margin: 4px 0; }
+ul { padding-left: 22px; } li { margin: 3px 0; }
+.req { color: var(--err); font-weight: 600; font-size: 12px; white-space: nowrap; }
+.opt { color: var(--fg2); font-size: 12px; white-space: nowrap; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+.steps div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg2); font-size: 13.5px; }
+.steps b { display: block; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+.steps code { font-size: 12.5px; }
+.tabs { margin: 12px 0; }
+.tabs .bar { display: flex; gap: 4px; }
+.tabs button { font: 600 12.5px var(--sans); border: 1px solid var(--line); border-bottom: none; background: var(--bg2); color: var(--fg2); padding: 5px 14px; border-radius: 6px 6px 0 0; cursor: pointer; }
+.tabs button.on { background: var(--code-bg); color: var(--fg); }
+.tabs pre { margin-top: 0; border-top-left-radius: 0; }
+.tabs pre[hidden] { display: none; }
+footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.side { position: fixed; z-index: 10; width: 280px; transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 30px rgba(0,0,0,.25); }
+  nav.side.open { transform: none; }
+  main { padding: 64px 18px 80px; }
+  .menu-btn { display: block; position: fixed; top: 12px; left: 12px; z-index: 11; font: 600 13px var(--sans); background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ 目录</button>
+<div class="layout">
+<nav class="side">
+  <div class="brand">Olli Device Setup SDK</div>
+  <div class="ver">API 文档 · v1.0.5</div>
+  <div class="lang"><a href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a class="on" href="api.zh-CN.html">简体中文</a></div>
+  <input id="filter" type="search" placeholder="搜索 API…（如 connect、BUSY）">
+  <div id="toc">
+    <div class="grp">入门</div>
+    <a href="#tong-quan">概览</a>
+    <a href="#quy-tac">通用规则</a>
+    <a href="#bang-tom-tat">API 速查表</a>
+
+    <div class="grp">OlliDeviceSetup</div>
+    <a href="#OlliDeviceSetup">OlliDeviceSetup</a>
+    <a class="sub" href="#init">init</a>
+    <a class="sub" href="#version">version</a>
+    <a class="sub" href="#requiredPermissions">requiredPermissions</a>
+    <a class="sub" href="#scanDevices">scanDevices · 第 1 步</a>
+    <a class="sub" href="#connect">connect · 第 2 步</a>
+    <a class="sub" href="#getWifiList">getWifiList · 第 3 步</a>
+    <a class="sub" href="#setupDevice">setupDevice · 第 4 步</a>
+    <a class="sub" href="#changeWifi">changeWifi</a>
+    <a class="sub" href="#isConnected">isConnected</a>
+    <a class="sub" href="#connectedDeviceName">connectedDeviceName</a>
+    <a class="sub" href="#disconnect">disconnect</a>
+    <a class="sub" href="#addConnectionListener">addConnectionListener</a>
+    <a class="sub" href="#removeConnectionListener">removeConnectionListener</a>
+
+    <div class="grp">配置与日志</div>
+    <a href="#OlliConfig">OlliConfig</a>
+    <a href="#OlliConfig.Builder">OlliConfig.Builder</a>
+    <a href="#OlliLogListener">OlliLogListener</a>
+    <a href="#OlliLogEntry">OlliLogEntry</a>
+    <a href="#OlliLogLevel">OlliLogLevel</a>
+
+    <div class="grp">结果与回调</div>
+    <a href="#OlliResult">OlliResult</a>
+    <a href="#OlliCallback">OlliCallback</a>
+    <a href="#OlliCancellable">OlliCancellable</a>
+    <a href="#OlliConnectionListener">OlliConnectionListener</a>
+
+    <div class="grp">模型</div>
+    <a href="#OlliConnectionType">OlliConnectionType</a>
+    <a href="#OlliStep">OlliStep</a>
+    <a href="#OlliDevice">OlliDevice</a>
+    <a href="#OlliBleConfig">OlliBleConfig</a>
+    <a href="#OlliWifiNetwork">OlliWifiNetwork</a>
+    <a href="#OlliSetupInput">OlliSetupInput</a>
+    <a href="#OlliSetupResult">OlliSetupResult</a>
+
+    <div class="grp">错误码</div>
+    <a href="#OlliErrorCode">OlliErrorCode</a>
+    <a href="#OlliDeviceErrorCode">OlliDeviceErrorCode</a>
+
+    <div class="grp">附录</div>
+    <a href="#khong-phai-api">非 API 条目</a>
+    <a href="#lien-ket">链接</a>
+  </div>
+</nav>
+
+<main>
+<h1>API 文档 – Olli Device Setup SDK（Android）</h1>
+<p class="lead">SDK 的全部公开 API，以易读的方式重新整理：每个函数都给出 Kotlin 和 Java 签名、参数表（类型、默认值、是否必填）、返回值、可能的错误以及示例。</p>
+<div class="meta">
+  <span><code>ai.olli:olli-device-setup:1.0.5</code></span>
+  <span>minSdk 21 · compileSdk 37</span>
+  <span>Kotlin 1.9.20+ 或 Java</span>
+  <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.zh-CN.md">集成指南（README）</a>
+  <a href="index.html">Dokka 参考</a>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="tong-quan">概览</h2>
+<p>SDK 通过 <b>低功耗蓝牙</b>（<code>BLUETOOTH</code>）或 <b>设备自身发出的 Wi-Fi</b>（<code>WIFI</code>，AP 热点）配置 Olli 设备。所有操作都在 object <a href="#OlliDeviceSetup"><code>OlliDeviceSetup</code></a> 中，分为 4 步：</p>
+<div class="steps">
+  <div><b>第 1 步</b><code>scanDevices</code><br>查找名称为 <code>&lt;PREFIX&gt;-&lt;serial&gt;</code> 的设备。如果用户手动输入设备名，可跳过。</div>
+  <div><b>第 2 步</b><code>connect</code><br>连接设备。SDK 会为第 3、4 步保持连接。</div>
+  <div><b>第 3 步</b><code>getWifiList</code><br>获取设备能看到的 Wi-Fi 网络列表，供用户选择。</div>
+  <div><b>第 4 步</b><code>setupDevice</code><br>发送 Wi-Fi 与服务器信息。成功后 SDK 自动断开连接。</div>
+</div>
+<p>两个包：</p>
+<table>
+  <tr><th>包</th><th>内容</th></tr>
+  <tr><td><code>ai.olli.devicesetup</code></td><td><code>OlliDeviceSetup</code>、配置、结果、回调、监听器、枚举、错误码</td></tr>
+  <tr><td><code>ai.olli.devicesetup.model</code></td><td>输入/输出数据：<code>OlliDevice</code>、<code>OlliBleConfig</code>、<code>OlliWifiNetwork</code>、<code>OlliSetupInput</code>、<code>OlliSetupResult</code></td></tr>
+</table>
+<p>第 1–4 步的每个函数都有<b>两种形式</b>：</p>
+<ul>
+  <li><b>Kotlin 协程</b>：<code>suspend</code> 函数，返回 <a href="#OlliResult"><code>OlliResult&lt;T&gt;</code></a>；除第一个参数外，所有参数都有默认值。</li>
+  <li><b>Java / 回调</b>：普通函数（<code>@JvmStatic</code>），最后一个参数为 <a href="#OlliCallback"><code>OlliCallback&lt;T&gt;</code></a>，返回 <a href="#OlliCancellable"><code>OlliCancellable</code></a> 用于取消。Java 必须传入全部参数（timeout 传 <code>null</code> 表示使用默认值）。</li>
+</ul>
+
+<h2 id="quy-tac">通用规则</h2>
+<ul>
+  <li><b>先调用 <code>init</code></b>，在 <code>Application.onCreate</code> 中。未初始化时所有函数返回 <code>NOT_INITIALIZED</code>。</li>
+  <li><b>先申请运行时权限</b>：SDK 不会自动申请权限。使用 <a href="#requiredPermissions"><code>requiredPermissions(type)</code></a>。缺少权限 → <code>PERMISSION_DENIED</code>。</li>
+  <li><b>同一时间只运行一个操作。</b>在操作运行时调用其他操作 → <code>BUSY</code>。</li>
+  <li><b><code>timeout</code></b> 单位为毫秒，作用于<b>每次尝试</b>。<code>null</code> = 该步骤的默认值（见下表）。</li>
+  <li><b><code>retryCount</code></b> = 失败后<b>额外</b>重试的次数（默认 0 → 只尝试 1 次）。总尝试次数 = <code>retryCount + 1</code>。</li>
+  <li><b><code>type</code></b> 在第 2、3、4 步中必须一致（默认 <code>BLUETOOTH</code>）。</li>
+  <li><b>线程</b>：所有回调、监听器和日志都在<b>主线程</b>调用。<code>suspend</code> 函数可安全地在主线程调用。</li>
+  <li><b>取消</b>：取消协程（或调用 <code>OlliCancellable.cancel()</code>）会取消操作并释放资源。</li>
+  <li><b>用户离开配置页面时</b>，调用 <a href="#disconnect"><code>disconnect()</code></a>。</li>
+</ul>
+<table>
+  <tr><th>步骤</th><th>BLUETOOTH 默认超时</th><th>WIFI 默认超时</th></tr>
+  <tr><td>1. <code>scanDevices</code></td><td>5 000 ms</td><td>15 000 ms</td></tr>
+  <tr><td>2. <code>connect</code></td><td>10 000 ms</td><td>10 000 ms（Android 11+）· 50 000 ms（Android 10 及以下）</td></tr>
+  <tr><td>3. <code>getWifiList</code></td><td>10 000 ms</td><td>10 000 ms</td></tr>
+  <tr><td>4. <code>setupDevice</code> / <code>changeWifi</code></td><td>60 000 ms</td><td>60 000 ms</td></tr>
+</table>
+
+<h2 id="bang-tom-tat">API 速查表</h2>
+<table>
+  <tr><th>API</th><th>用途</th><th>返回（Kotlin）</th></tr>
+  <tr><td><a href="#init"><code>init(context, config)</code></a></td><td>初始化 SDK</td><td>—</td></tr>
+  <tr><td><a href="#version"><code>version</code></a></td><td>SDK 版本</td><td><code>String</code></td></tr>
+  <tr><td><a href="#requiredPermissions"><code>requiredPermissions(type)</code></a></td><td>需要申请的运行时权限列表</td><td><code>Array&lt;String&gt;</code></td></tr>
+  <tr><td><a href="#scanDevices"><code>scanDevices(prefix, …)</code></a></td><td>第 1 步：查找设备</td><td><code>OlliResult&lt;List&lt;OlliDevice&gt;&gt;</code></td></tr>
+  <tr><td><a href="#connect"><code>connect(name, …)</code></a></td><td>第 2 步：连接</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
+  <tr><td><a href="#getWifiList"><code>getWifiList(…)</code></a></td><td>第 3 步：获取 Wi-Fi 列表</td><td><code>OlliResult&lt;List&lt;OlliWifiNetwork&gt;&gt;</code></td></tr>
+  <tr><td><a href="#setupDevice"><code>setupDevice(input, …)</code></a></td><td>第 4 步：配置 Wi-Fi 并注册到服务器</td><td><code>OlliResult&lt;OlliSetupResult&gt;</code></td></tr>
+  <tr><td><a href="#changeWifi"><code>changeWifi(input, …)</code></a></td><td>为已注册设备更换 Wi-Fi</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
+  <tr><td><a href="#isConnected"><code>isConnected()</code></a></td><td>是否仍与设备连接</td><td><code>Boolean</code></td></tr>
+  <tr><td><a href="#connectedDeviceName"><code>connectedDeviceName()</code></a></td><td>当前连接的设备名称</td><td><code>String?</code></td></tr>
+  <tr><td><a href="#disconnect"><code>disconnect()</code></a></td><td>取消操作、关闭连接、移除监听器</td><td>—</td></tr>
+  <tr><td><a href="#addConnectionListener"><code>addConnectionListener(l)</code></a></td><td>监听连接 / 断开事件</td><td>—</td></tr>
+  <tr><td><a href="#removeConnectionListener"><code>removeConnectionListener(l)</code></a></td><td>停止监听</td><td>—</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="OlliDeviceSetup">OlliDeviceSetup <span class="tag cls">object</span></h2>
+<p><code>ai.olli.devicesetup.OlliDeviceSetup</code> — SDK 的唯一入口。Kotlin 调用 <code>OlliDeviceSetup.xxx(...)</code>；Java 以静态方法 <code>OlliDeviceSetup.xxx(...)</code> 调用。</p>
+
+<!-- init -->
+<h3 id="init">init <span class="tag fn">函数</span></h3>
+<p>初始化 SDK。在 <code>Application.onCreate</code> 中调用（SDK 会跟踪 Activity 以识别系统 Wi-Fi 对话框）。多次调用是安全的：使用最新的配置，并关闭当前连接。SDK 只保留 <code>context.applicationContext</code>。</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">fun</span> init(context: <span class="t">Context</span>, config: <span class="t">OlliConfig</span> = OlliConfig.Builder().build())</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static void</span> init(<span class="t">Context</span> context)
+<span class="k">static void</span> init(<span class="t">Context</span> context, <span class="t">OlliConfig</span> config)</pre></div>
+<table>
+  <tr><th>参数</th><th>类型</th><th></th><th>说明</th></tr>
+  <tr><td><code>context</code></td><td><code>Context</code></td><td><span class="req">必填</span></td><td>任意 Context；SDK 取其 <code>applicationContext</code>。</td></tr>
+  <tr><td><code>config</code></td><td><a href="#OlliConfig"><code>OlliConfig</code></a></td><td><span class="opt">默认：空配置</span></td><td>开启日志、日志监听器、OkHttpClient。</td></tr>
+</table>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">class</span> <span class="t">MyApp</span> : <span class="t">Application</span>() {
+    <span class="k">override fun</span> onCreate() {
+        <span class="k">super</span>.onCreate()
+        OlliDeviceSetup.init(<span class="k">this</span>, OlliConfig.Builder().debug(BuildConfig.DEBUG).build())
+    }
+}</pre>
+<pre hidden><span class="k">public class</span> <span class="t">MyApp</span> <span class="k">extends</span> <span class="t">Application</span> {
+    <span class="k">@Override public void</span> onCreate() {
+        <span class="k">super</span>.onCreate();
+        OlliDeviceSetup.init(<span class="k">this</span>, <span class="k">new</span> OlliConfig.Builder().debug(BuildConfig.DEBUG).build());
+    }
+}</pre></div>
+
+<!-- version -->
+<h3 id="version">version <span class="tag fn">属性</span></h3>
+<p>SDK 版本，例如 <code>"1.0.5"</code>。可写入日志 / 错误报告。</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
+<span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
+
+<!-- requiredPermissions -->
+<h3 id="requiredPermissions">requiredPermissions <span class="tag fn">函数</span></h3>
+<p>返回在当前 Android 版本上使用 <code>type</code> 所需的运行时权限。<b>请在 <code>init</code> 之后调用</b>，以便 SDK 知道应用的 <code>targetSdk</code>（Android 17 的 <code>ACCESS_LOCAL_NETWORK</code> 仅在应用 target 37+ 时需要）。</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> requiredPermissions(type: <span class="t">OlliConnectionType</span>): <span class="t">Array</span>&lt;<span class="t">String</span>&gt;
+<span class="k">static</span> <span class="t">String</span>[] requiredPermissions(<span class="t">OlliConnectionType</span> type)</pre></div>
+<table>
+  <tr><th>类型</th><th>Android</th><th>返回的权限</th></tr>
+  <tr><td>BLUETOOTH</td><td>12+</td><td><code>BLUETOOTH_SCAN</code>、<code>BLUETOOTH_CONNECT</code></td></tr>
+  <tr><td>BLUETOOTH</td><td>≤ 11</td><td><code>ACCESS_FINE_LOCATION</code>（用户还需开启定位）</td></tr>
+  <tr><td>WIFI</td><td>全部</td><td><code>ACCESS_FINE_LOCATION</code>（扫描需开启定位）</td></tr>
+  <tr><td>WIFI</td><td>13+</td><td>+ <code>NEARBY_WIFI_DEVICES</code></td></tr>
+  <tr><td>WIFI</td><td>17+ 且 <code>targetSdk</code> ≥ 37</td><td>+ <code>ACCESS_LOCAL_NETWORK</code></td></tr>
+</table>
+<pre><span class="k">val</span> launcher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted <span class="k">-&gt;</span> <span class="c">/* ... */</span> }
+launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH))</pre>
+
+<!-- scanDevices -->
+<h3 id="scanDevices">scanDevices <span class="tag fn">第 1 步</span></h3>
+<p>查找 BLE 名称或 SSID 以 <code>"$prefix-"</code> 开头的设备。结果按<b>信号从强到弱</b>排序。<b>空列表表示成功</b>（未找到），不是错误。如果用户手动输入设备名，可跳过此步。</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> scanDevices(
+    prefix: <span class="t">String</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliDevice</span>&gt;&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> scanDevices(<span class="t">String</span> prefix, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout,
+                                   <span class="t">OlliCallback</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliDevice</span>&gt;&gt; callback)
+<span class="k">static</span> <span class="t">OlliCancellable</span> scanDevices(<span class="t">String</span> prefix, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                   <span class="t">OlliCallback</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliDevice</span>&gt;&gt; callback)</pre></div>
+<table>
+  <tr><th>参数</th><th>类型</th><th></th><th>说明</th></tr>
+  <tr><td><code>prefix</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>设备名称前缀，例如 <code>"HMT"</code>（不含 <code>-</code>）。即您在 OLLI BuddyOS 系统上注册的<b>组织代码（organization code）</b>。</td></tr>
+  <tr><td><code>type</code></td><td><a href="#OlliConnectionType"><code>OlliConnectionType</code></a></td><td><span class="opt">默认 BLUETOOTH</span></td><td>扫描 BLE 还是扫描 Wi-Fi AP。</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code>（ms）</td><td><span class="opt">默认 null</span></td><td>每次扫描时长。<code>null</code> = 5 000（BLUETOOTH）/ 15 000（WIFI）。</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">默认 0</span></td><td>扫描失败<b>或未找到任何设备</b>时额外扫描的次数。</td></tr>
+  <tr><td><code>callback</code></td><td><a href="#OlliCallback"><code>OlliCallback</code></a></td><td>Java</td><td>在主线程接收结果。</td></tr>
+</table>
+<p><b>返回：</b><code>Success(List&lt;OlliDevice&gt;)</code>。<b>常见错误：</b><code>PERMISSION_DENIED</code>、<code>BLUETOOTH_DISABLED</code>、<code>WIFI_DISABLED</code>、<code>LOCATION_DISABLED</code>、<code>BLUETOOTH_NOT_SUPPORTED</code>、<code>SCAN_FAILED</code>、<code>SCAN_TIMEOUT</code>、<code>BUSY</code>。</p>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.scanDevices(prefix = <span class="s">"HMT"</span>, retryCount = <span class="s">1</span>)) {
+    <span class="k">is</span> OlliResult.Success -&gt; showDevices(r.data)   <span class="c">// 空列表 = 未找到</span>
+    <span class="k">is</span> OlliResult.Failure -&gt; showError(r)
+}</pre>
+<pre hidden><span class="t">OlliCancellable</span> task = OlliDeviceSetup.scanDevices(<span class="s">"HMT"</span>, OlliConnectionType.BLUETOOTH, <span class="k">null</span>, <span class="s">1</span>,
+    <span class="k">new</span> OlliCallback&lt;List&lt;OlliDevice&gt;&gt;() {
+        <span class="k">@Override public void</span> onSuccess(List&lt;OlliDevice&gt; devices) { showDevices(devices); }
+        <span class="k">@Override public void</span> onFailure(<span class="k">int</span> errorCode, <span class="t">String</span> message) { showError(errorCode, message); }
+    });
+<span class="c">// task.cancel();  // 之后不会再调用回调</span></pre></div>
+
+<!-- connect -->
+<h3 id="connect">connect <span class="tag fn">第 2 步</span></h3>
+<p>连接名为 <code>name</code> 的设备，并为第 3、4 步<b>保持连接</b>。若已有旧连接，会先关闭。成功后调用 <a href="#OlliConnectionListener"><code>onConnected</code></a>。</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> connect(
+    name: <span class="t">String</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    password: <span class="t">String</span> = <span class="s">"password"</span>,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">Unit</span>&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> connect(<span class="t">String</span> name, <span class="t">OlliConnectionType</span> type, <span class="t">String</span> password, <span class="t">Long</span> timeout,
+                               <span class="k">int</span> retryCount, <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
+<table>
+  <tr><th>参数</th><th>类型</th><th></th><th>说明</th></tr>
+  <tr><td><code>name</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>完整的 BLE 名称或 SSID，例如 <code>"HMT-123456ABC"</code>（来自 <code>OlliDevice.name</code> 或用户输入）。</td></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td><span class="opt">默认 BLUETOOTH</span></td><td>连接方式。</td></tr>
+  <tr><td><code>password</code></td><td><code>String</code></td><td><span class="opt">默认 "password"</span></td><td>仅用于 WIFI：设备 AP 的密码。Java 使用默认值时传 <code>"password"</code>。</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code>（ms）</td><td><span class="opt">默认 null</span></td><td>每次尝试。<code>null</code> = 10 000（BLUETOOTH；WIFI Android 11+），50 000（WIFI Android ≤ 10）。</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">默认 0</span></td><td>失败后额外尝试的次数。</td></tr>
+</table>
+<p><b>常见错误：</b><code>CONNECT_FAILED</code>、<code>CONNECT_TIMEOUT</code>、<code>DEVICE_NOT_FOUND</code>、<code>GATEWAY_NOT_FOUND</code>、<code>CONNECT_REJECTED</code>，以及权限 / 蓝牙 / Wi-Fi 关闭相关错误。</p>
+<div class="note"><p><b>Android 10+ 上的 WIFI：</b>SDK 会弹出系统对话框以连接设备 AP。用户停留在对话框中的时间<b>不</b>计入 <code>timeout</code>。如果用户关闭对话框（或关闭其错误提示）→ 几秒内返回 <code>CONNECT_REJECTED</code>，<b>不会自动重试</b>。建议 timeout ≥ 10 000 ms。</p></div>
+
+<!-- getWifiList -->
+<h3 id="getWifiList">getWifiList <span class="tag fn">第 3 步</span></h3>
+<p>向已连接的设备获取其周围的 Wi-Fi 网络列表，供用户选择。对于 BLUETOOTH，此步执行 MTU + 认证，因此<b>必须提供 <code>bleConfig</code></b>；SDK 会在会话中保存 <code>bleConfig</code> 供第 4 步复用。</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> getWifiList(
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+    bleConfig: <span class="t">OlliBleConfig</span>? = <span class="k">null</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliWifiNetwork</span>&gt;&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> getWifiList(<span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                   <span class="t">OlliBleConfig</span> bleConfig, <span class="t">OlliCallback</span>&lt;<span class="t">List</span>&lt;<span class="t">OlliWifiNetwork</span>&gt;&gt; callback)</pre></div>
+<table>
+  <tr><th>参数</th><th>类型</th><th></th><th>说明</th></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td><span class="opt">默认 BLUETOOTH</span></td><td>必须与 <code>connect</code> 使用的 <code>type</code> 一致。</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code>（ms）</td><td><span class="opt">默认 null</span></td><td>每次尝试。<code>null</code> = 10 000。</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">默认 0</span></td><td>失败后额外尝试的次数。</td></tr>
+  <tr><td><code>bleConfig</code></td><td><a href="#OlliBleConfig"><code>OlliBleConfig?</code></a></td><td><span class="req">BLUETOOTH 必填</span></td><td>由 OLLI BuddyOS 提供的 BLE 固件参数。WIFI：传 <code>null</code>。</td></tr>
+</table>
+<p><b>常见错误：</b><code>NOT_CONNECTED</code>（未调用 <code>connect</code>）、<code>INVALID_ARGUMENT</code>（缺少 <code>bleConfig</code>）、<code>AUTH_FAILED</code>、<code>MTU_FAILED</code>、<code>WIFI_LIST_FAILED</code>、<code>WIFI_LIST_TIMEOUT</code>、<code>DEVICE_DISCONNECTED</code>。</p>
+<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>)
+<span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = <span class="s">2</span>)) {
+    <span class="k">is</span> OlliResult.Success -&gt; showWifiPicker(r.data)
+    <span class="k">is</span> OlliResult.Failure -&gt; showError(r)
+}</pre>
+
+<!-- setupDevice -->
+<h3 id="setupDevice">setupDevice <span class="tag fn">第 4 步</span></h3>
+<p>将 <code>input</code>（Wi-Fi + 服务器信息）发送给设备，等待设备连上 Wi-Fi 并注册到服务器。</p>
+<ul>
+  <li><b>成功：</b>SDK 自动断开 BLE，或关闭设备 AP、等待 2 秒并释放网络（WIFI），然后才返回结果。之后 <code>isConnected()</code> = <code>false</code>。</li>
+  <li><b>失败：</b>连接<b>仍然保持</b>，应用可再次调用 <code>setupDevice</code>（例如用户修改 Wi-Fi 密码后），或调用 <code>disconnect()</code>。</li>
+</ul>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> setupDevice(
+    input: <span class="t">OlliSetupInput</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+    connectWifiUuid: <span class="t">String</span>? = <span class="k">null</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">OlliSetupResult</span>&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> setupDevice(<span class="t">OlliSetupInput</span> input, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                   <span class="t">String</span> connectWifiUuid, <span class="t">OlliCallback</span>&lt;<span class="t">OlliSetupResult</span>&gt; callback)</pre></div>
+<table>
+  <tr><th>参数</th><th>类型</th><th></th><th>说明</th></tr>
+  <tr><td><code>input</code></td><td><a href="#OlliSetupInput"><code>OlliSetupInput</code></a></td><td><span class="req">必填</span></td><td>Wi-Fi 与服务器信息。</td></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td><span class="opt">默认 BLUETOOTH</span></td><td>必须与 <code>connect</code> 的 <code>type</code> 一致。</td></tr>
+  <tr><td><code>timeout</code></td><td><code>Long?</code>（ms）</td><td><span class="opt">默认 null</span></td><td>每次尝试。<code>null</code> = 60 000。</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">默认 0</span></td><td>失败后额外尝试的次数。</td></tr>
+  <tr><td><code>connectWifiUuid</code></td><td><code>String?</code></td><td><span class="req">BLUETOOTH 必填</span></td><td>接收配置数据的 characteristic UUID（<code>CONNECT_WIFI_UUID</code>，由 OLLI BuddyOS 提供）。WIFI：<code>null</code>。</td></tr>
+</table>
+<p><b>返回：</b><code>Success(</code><a href="#OlliSetupResult"><code>OlliSetupResult</code></a><code>)</code>，包含 <code>deviceId</code> 和 <code>serialNumber</code>。<br>
+<b>常见错误：</b><code>NOT_CONNECTED</code>、<code>INVALID_ARGUMENT</code>、<code>SETUP_FAILED</code>、<code>SETUP_TIMEOUT</code>、<code>DEVICE_WIFI_CONNECT_FAILED</code>、<code>DEVICE_SERVER_REGISTER_FAILED</code>、<code>DEVICE_DISCONNECTED</code>。错误由设备上报时，另见 <code>deviceCode</code>（<a href="#OlliDeviceErrorCode"><code>OlliDeviceErrorCode</code></a>）。</p>
+<pre><span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
+    <span class="k">is</span> OlliResult.Success -&gt; showDone(r.data.deviceId, r.data.serialNumber)
+    <span class="k">is</span> OlliResult.Failure -&gt; <span class="k">when</span> (r.deviceCode) {
+        OlliDeviceErrorCode.WIFI_WRONG_PASSWORD -&gt; askPasswordAgain()   <span class="c">// 仍保持连接：可再次调用 setupDevice</span>
+        <span class="k">else</span> -&gt; showError(r)
+    }
+}</pre>
+<div class="warn"><p>在第 4 步，设备可能因切换到新 Wi-Fi 而主动断开连接（→ <code>DEVICE_DISCONNECTED</code>）。在告诉用户配置失败之前，请先在服务器上确认设备是否已注册。</p></div>
+
+<!-- changeWifi -->
+<h3 id="changeWifi">changeWifi <span class="tag fn">函数</span></h3>
+<p>第 4 步的变体，用于<b>已注册</b>的设备：只把设备切换到另一个 Wi-Fi 网络。设备上报已连上网络即成功；连接清理方式与 <code>setupDevice</code> 相同。参数与 <a href="#setupDevice"><code>setupDevice</code></a> 完全相同；仍需先调用 <code>connect</code>（BLUETOOTH 还需 <code>getWifiList</code>）。</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> changeWifi(
+    input: <span class="t">OlliSetupInput</span>,
+    type: <span class="t">OlliConnectionType</span> = OlliConnectionType.BLUETOOTH,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+    connectWifiUuid: <span class="t">String</span>? = <span class="k">null</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">Unit</span>&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> changeWifi(<span class="t">OlliSetupInput</span> input, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                  <span class="t">String</span> connectWifiUuid, <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
+
+<!-- isConnected -->
+<h3 id="isConnected">isConnected <span class="tag fn">函数</span></h3>
+<p>应用是否仍与设备连接：<code>connect</code> 已成功且连接仍然有效（BLUETOOTH：BLE 链路仍开启；WIFI：手机仍在设备 AP 上）。开销小且线程安全——可在 UI 中调用，例如在第 3、4 步之前检查，以便把用户带回第 2 步。</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> isConnected(): <span class="t">Boolean</span>
+<span class="k">static boolean</span> isConnected()</pre></div>
+<p>以下情况返回 <code>false</code>：<code>init</code> 之前、<code>connect</code> 之前或运行期间、<code>disconnect()</code> 之后、<code>setupDevice</code> / <code>changeWifi</code> 成功之后，以及设备断开连接时。</p>
+
+<!-- connectedDeviceName -->
+<h3 id="connectedDeviceName">connectedDeviceName <span class="tag fn">函数</span></h3>
+<p>当前连接设备的 BLE 名称或 SSID（即传给 <code>connect</code> 的 <code>name</code>），当 <code>isConnected()</code> 为 <code>false</code> 时返回 <code>null</code>。</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> connectedDeviceName(): <span class="t">String</span>?
+<span class="k">static</span> <span class="t">String</span> connectedDeviceName()   <span class="c">// @Nullable</span></pre></div>
+
+<!-- disconnect -->
+<h3 id="disconnect">disconnect <span class="tag fn">函数</span></h3>
+<p>取消正在运行的操作（该操作返回 <code>CANCELLED</code>），关闭与设备的所有连接，并<b>移除全部</b> <code>OlliConnectionListener</code>。用户离开配置页面时调用。</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> disconnect()
+<span class="k">static void</span> disconnect()</pre></div>
+<div class="note"><p>如果在 <code>disconnect()</code> 之后重新连接（例如“重试”按钮），请在调用 <code>connect</code> 之前重新 <code>addConnectionListener</code>。</p></div>
+
+<!-- addConnectionListener -->
+<h3 id="addConnectionListener">addConnectionListener <span class="tag fn">函数</span></h3>
+<p>注册 <a href="#OlliConnectionListener"><code>OlliConnectionListener</code></a> 以接收 <code>onConnected</code> / <code>onConnectionLost</code>。重复添加同一监听器无效果，因此可以在<b>每次</b> <code>connect</code> 之前调用。可在 <code>init</code> 之前调用。</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> addConnectionListener(listener: <span class="t">OlliConnectionListener</span>)
+<span class="k">static void</span> addConnectionListener(<span class="t">OlliConnectionListener</span> listener)</pre></div>
+
+<!-- removeConnectionListener -->
+<h3 id="removeConnectionListener">removeConnectionListener <span class="tag fn">函数</span></h3>
+<p>停止向 <code>listener</code> 发送连接事件。在页面的 <code>onDestroy</code> 中调用。</p>
+<div class="sig"><div class="lbl">Kotlin · Java</div>
+<pre><span class="k">fun</span> removeConnectionListener(listener: <span class="t">OlliConnectionListener</span>)
+<span class="k">static void</span> removeConnectionListener(<span class="t">OlliConnectionListener</span> listener)</pre></div>
+
+<!-- ============================================================ -->
+<h2 id="OlliConfig">OlliConfig <span class="tag cls">class</span></h2>
+<p>传给 <a href="#init"><code>init</code></a> 的配置。不要直接创建——使用 <a href="#OlliConfig.Builder"><code>OlliConfig.Builder</code></a>。</p>
+<table>
+  <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
+  <tr><td><code>debug</code></td><td><code>Boolean</code></td><td><code>false</code></td><td>将 SDK 日志输出到 Logcat（tag <code>OlliDeviceSetup</code>）。生产版本不要开启。</td></tr>
+  <tr><td><code>logListener</code></td><td><code>OlliLogListener?</code></td><td><code>null</code></td><td>在应用内接收分步日志。</td></tr>
+  <tr><td><code>okHttpClient</code></td><td><code>OkHttpClient?</code></td><td><code>null</code></td><td>WIFI 流程请求使用的 client；<code>null</code> = SDK 内置 client。</td></tr>
+</table>
+
+<h3 id="OlliConfig.Builder">OlliConfig.Builder <span class="tag cls">class</span></h3>
+<table>
+  <tr><th>函数</th><th>说明</th></tr>
+  <tr><td><code>Builder()</code></td><td>创建 builder。</td></tr>
+  <tr><td><code>debug(enabled: Boolean): Builder</code></td><td>将日志输出到 Logcat。密码和 token 永远不会被记录。默认 <code>false</code>。</td></tr>
+  <tr class="wrap"><td><code>logListener(listener: OlliLogListener?): Builder</code></td><td>每个步骤的每个阶段（扫描、GATT、MTU、认证、请求 Wi-Fi 网络、网关、每个请求、重试、设备状态、带错误码的失败）都会收到一个 <a href="#OlliLogEntry"><code>OlliLogEntry</code></a>。与 <code>debug</code> 无关：release 版本也可用。在主线程调用。</td></tr>
+  <tr><td><code>okHttpClient(client: OkHttpClient?): Builder</code></td><td>将 WIFI 流程请求（<code>http://&lt;设备网关&gt;:8080</code>）经由您的 client 发送，使拦截器（Chucker、OkHttp Profiler）可见。debug 版本需允许明文（cleartext）。</td></tr>
+  <tr><td><code>build(): OlliConfig</code></td><td>创建 <code>OlliConfig</code>。</td></tr>
+</table>
+<pre><span class="k">val</span> config = OlliConfig.Builder()
+    .debug(BuildConfig.DEBUG)
+    .logListener { entry -&gt; myLog.add(entry.toString()) }   <span class="c">// 主线程</span>
+    .build()
+OlliDeviceSetup.init(context, config)</pre>
+
+<h3 id="OlliLogListener">OlliLogListener <span class="tag it">fun interface</span></h3>
+<pre><span class="k">fun interface</span> <span class="t">OlliLogListener</span> {
+    <span class="k">fun</span> onLog(entry: <span class="t">OlliLogEntry</span>)   <span class="c">// 主线程，按顺序调用；请快速处理</span>
+}</pre>
+
+<h3 id="OlliLogEntry">OlliLogEntry <span class="tag cls">class</span></h3>
+<p>一条日志。永远不包含密码、token、<code>authPass</code> 或请求/响应内容——可附加到错误报告中。</p>
+<table>
+  <tr><th>属性</th><th>类型</th><th>说明</th></tr>
+  <tr><td><code>timeMillis</code></td><td><code>Long</code></td><td>创建时的 <code>System.currentTimeMillis()</code>。</td></tr>
+  <tr><td><code>level</code></td><td><a href="#OlliLogLevel"><code>OlliLogLevel</code></a></td><td>级别。</td></tr>
+  <tr><td><code>step</code></td><td><a href="#OlliStep"><code>OlliStep?</code></a></td><td>正在运行的步骤；不在操作中时为 <code>null</code>（init、disconnect）。</td></tr>
+  <tr><td><code>message</code></td><td><code>String</code></td><td>面向开发者的英文内容。</td></tr>
+  <tr><td><code>toString()</code></td><td><code>String</code></td><td><code>LEVEL [STEP] message</code>，例如 <code>INFO [CONNECT] Connected to HMT-123 in 2310 ms</code>。</td></tr>
+</table>
+
+<h3 id="OlliLogLevel">OlliLogLevel <span class="tag en">enum</span></h3>
+<table>
+  <tr><th>值</th><th>含义</th></tr>
+  <tr><td><code>DEBUG</code></td><td>步骤细节（GATT 事件、数据包、网关、尝试次数…）。</td></tr>
+  <tr><td><code>INFO</code></td><td>步骤开始 / 结束及里程碑（已连接、已认证、设备已连上 Wi-Fi…）。</td></tr>
+  <tr><td><code>WARN</code></td><td>出现问题但 SDK 继续执行（重试、忽略的错误、网络切换）。</td></tr>
+  <tr><td><code>ERROR</code></td><td>某个步骤失败；message 中包含返回给应用的错误码。</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="OlliResult">OlliResult&lt;T&gt; <span class="tag cls">sealed class</span></h2>
+<p>所有 <code>suspend</code> 函数的结果：要么是包含数据的 <code>Success</code>，要么是包含错误码的 <code>Failure</code>。用 <code>when</code> 处理两种情况。</p>
+<pre><span class="k">sealed class</span> <span class="t">OlliResult</span>&lt;<span class="k">out</span> T&gt; {
+    <span class="k">data class</span> <span class="t">Success</span>&lt;T&gt;(<span class="k">val</span> data: T) : <span class="t">OlliResult</span>&lt;T&gt;()
+    <span class="k">data class</span> <span class="t">Failure</span>(
+        <span class="k">val</span> errorCode: <span class="t">Int</span>,
+        <span class="k">val</span> message: <span class="t">String</span>,
+        <span class="k">val</span> deviceCode: <span class="t">Int</span>?,
+        <span class="k">val</span> step: <span class="t">OlliStep</span>?,
+    ) : <span class="t">OlliResult</span>&lt;<span class="t">Nothing</span>&gt;()
+}</pre>
+<h3 id="OlliResult.Failure">OlliResult.Failure</h3>
+<table>
+  <tr><th>属性</th><th>类型</th><th>说明</th></tr>
+  <tr><td><code>errorCode</code></td><td><code>Int</code></td><td><a href="#OlliErrorCode"><code>OlliErrorCode</code></a> 中的一个常量。<b>根据此值进行分支处理。</b></td></tr>
+  <tr><td><code>message</code></td><td><code>String</code></td><td>用于日志 / 错误报告的英文描述——<b>不要原样展示给用户</b>。格式：<code>[STEP] ERROR_NAME (code): 详情 | cause: … | last stage: … | after N ms</code>。</td></tr>
+  <tr><td><code>deviceCode</code></td><td><code>Int?</code></td><td>固件上报的原始错误码（<a href="#OlliDeviceErrorCode"><code>OlliDeviceErrorCode</code></a>），错误不是来自设备时为 <code>null</code>。</td></tr>
+  <tr><td><code>step</code></td><td><code>OlliStep?</code></td><td>出错的步骤；未知时为 <code>null</code>。</td></tr>
+</table>
+<p><code>message</code> 示例：</p>
+<pre>[GET_WIFI_LIST] AUTH_FAILED (4000): Device authentication failed: the device answer does not match OlliBleConfig.authPass (read 3/3) | last stage: Authentication answer not valid (read 3/3) | after 4210 ms
+[SETUP_DEVICE] DEVICE_WIFI_CONNECT_FAILED (5002): The device could not connect to the Wifi network: Wrong Wifi password (device code 10002) | last stage: Device reported error code 10002 | after 8120 ms</pre>
+<p>为兼容基于 1.0.x 构建的应用，保留了辅助构造函数 <code>Failure(errorCode, message, deviceCode = null)</code>（不含 <code>step</code>）。</p>
+
+<h2 id="OlliCallback">OlliCallback&lt;T&gt; <span class="tag it">interface</span></h2>
+<p>供 Java（或不使用协程的 Kotlin）使用的回调。所有方法都在<b>主线程</b>调用。</p>
+<table>
+  <tr><th>函数</th><th></th><th>说明</th></tr>
+  <tr><td><code>onSuccess(data: T)</code></td><td><span class="req">必须实现</span></td><td>操作成功。</td></tr>
+  <tr><td><code>onFailure(errorCode: Int, message: String)</code></td><td><span class="req">必须实现</span></td><td>操作失败；<code>errorCode</code> 为 <code>OlliErrorCode</code> 之一。</td></tr>
+  <tr><td><code>onFailure(errorCode: Int, message: String, deviceCode: Int?)</code></td><td><span class="opt">可选（有默认实现）</span></td><td>额外提供固件错误码。默认转发到 <code>onFailure(errorCode, message)</code>。需要处理特定固件错误码时重写（例如 Wi-Fi 密码错误）。</td></tr>
+</table>
+<pre><span class="k">new</span> OlliCallback&lt;OlliSetupResult&gt;() {
+    <span class="k">@Override public void</span> onSuccess(<span class="t">OlliSetupResult</span> r) { showDone(r.getDeviceId()); }
+    <span class="k">@Override public void</span> onFailure(<span class="k">int</span> errorCode, <span class="t">String</span> message) { showError(errorCode, message); }
+    <span class="k">@Override public void</span> onFailure(<span class="k">int</span> errorCode, <span class="t">String</span> message, <span class="t">Integer</span> deviceCode) {
+        <span class="k">if</span> (deviceCode != <span class="k">null</span> &amp;&amp; deviceCode == OlliDeviceErrorCode.WIFI_WRONG_PASSWORD) askPasswordAgain();
+        <span class="k">else</span> onFailure(errorCode, message);
+    }
+}</pre>
+
+<h2 id="OlliCancellable">OlliCancellable <span class="tag it">fun interface</span></h2>
+<p>由回调形式的函数返回。</p>
+<table>
+  <tr><th>函数</th><th>说明</th></tr>
+  <tr><td><code>cancel()</code></td><td>取消操作并释放资源（扫描、连接尝试…）。取消后<b>不会</b>再调用回调。</td></tr>
+</table>
+
+<h2 id="OlliConnectionListener">OlliConnectionListener <span class="tag it">interface</span></h2>
+<p>应用与设备之间的连接事件。两个方法都有空的默认实现——只需重写需要的方法。在主线程调用。通过 <a href="#addConnectionListener"><code>addConnectionListener</code></a> 注册。</p>
+<table>
+  <tr><th>函数</th><th>何时调用</th></tr>
+  <tr><td><code>onConnected(deviceName: String, type: OlliConnectionType)</code></td><td><code>connect</code> 成功。</td></tr>
+  <tr class="wrap"><td><code>onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String)</code></td><td>在<b>配置完成之前</b>，设备或网络导致连接断开（超出范围、重启/关机、关闭蓝牙/Wi-Fi、手机离开 AP），包括两个步骤之间。SDK 已关闭连接：<code>isConnected()</code> = <code>false</code>，请重新调用 <code>connect</code>。<code>reason</code> 是用于日志的英文说明。</td></tr>
+</table>
+<ul>
+  <li>应用主动断开（<code>disconnect()</code>、调用新的 <code>connect</code>），或 SDK 在 <code>setupDevice</code> / <code>changeWifi</code> 成功后关闭连接时，<b>不会</b>调用 <code>onConnectionLost</code>。每个连接最多上报一次。</li>
+  <li>如果有步骤正在运行，该步骤也会以 <code>DEVICE_DISCONNECTED</code> 失败。两个事件的顺序不固定 → 只处理一次断开。</li>
+</ul>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">private val</span> connectionListener = <span class="k">object</span> : <span class="t">OlliConnectionListener</span> {
+    <span class="k">override fun</span> onConnectionLost(deviceName: <span class="t">String</span>, type: <span class="t">OlliConnectionType</span>, reason: <span class="t">String</span>) {
+        showConnectionLost()   <span class="c">// 带用户回到第 2 步</span>
+    }
+}
+
+OlliDeviceSetup.addConnectionListener(connectionListener)     <span class="c">// 每次 connect() 之前</span>
+OlliDeviceSetup.removeConnectionListener(connectionListener)  <span class="c">// 在 onDestroy() 中</span></pre>
+<pre hidden><span class="k">private final</span> <span class="t">OlliConnectionListener</span> connectionListener = <span class="k">new</span> OlliConnectionListener() {
+    <span class="k">@Override public void</span> onConnectionLost(<span class="t">String</span> deviceName, <span class="t">OlliConnectionType</span> type, <span class="t">String</span> reason) {
+        showConnectionLost();
+    }
+};
+
+OlliDeviceSetup.addConnectionListener(connectionListener);     <span class="c">// 每次 connect 之前</span>
+OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">// 页面销毁时</span></pre></div>
+
+<!-- ============================================================ -->
+<h2 id="OlliConnectionType">OlliConnectionType <span class="tag en">enum</span></h2>
+<p>SDK 与设备通信的方式。</p>
+<table>
+  <tr><th>值</th><th>含义</th></tr>
+  <tr><td><code>BLUETOOTH</code></td><td>低功耗蓝牙。设备广播 BLE 名称 <code>&lt;PREFIX&gt;-&lt;serial&gt;</code>。需要 <code>bleConfig</code>（第 3 步）和 <code>connectWifiUuid</code>（第 4 步）。</td></tr>
+  <tr><td><code>WIFI</code></td><td>设备发出自己的 AP，SSID 为 <code>&lt;PREFIX&gt;-&lt;serial&gt;</code>。SDK 通过 <code>http://&lt;gateway&gt;:8080</code> 通信。</td></tr>
+</table>
+
+<h2 id="OlliStep">OlliStep <span class="tag en">enum</span></h2>
+<p>日志或错误所属的操作（<code>OlliLogEntry.step</code>、<code>OlliResult.Failure.step</code>）。</p>
+<table>
+  <tr><th>值</th><th>操作</th></tr>
+  <tr><td><code>SCAN_DEVICES</code></td><td>第 1 步 · <code>scanDevices</code></td></tr>
+  <tr><td><code>CONNECT</code></td><td>第 2 步 · <code>connect</code></td></tr>
+  <tr><td><code>GET_WIFI_LIST</code></td><td>第 3 步 · <code>getWifiList</code></td></tr>
+  <tr><td><code>SETUP_DEVICE</code></td><td>第 4 步 · <code>setupDevice</code></td></tr>
+  <tr><td><code>CHANGE_WIFI</code></td><td><code>changeWifi</code></td></tr>
+</table>
+
+<h2 id="OlliDevice">OlliDevice <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — <code>scanDevices</code> 找到的一个设备。</p>
+<table>
+  <tr><th>属性</th><th>类型</th><th>说明</th></tr>
+  <tr><td><code>name</code></td><td><code>String</code></td><td>完整的 BLE 名称或 SSID，例如 <code>HMT-123456ABC</code>。<b>将此值传给 <code>connect</code>。</b></td></tr>
+  <tr><td><code>serial</code></td><td><code>String</code></td><td><code>&lt;PREFIX&gt;-</code> 之后的部分，例如 <code>123456ABC</code>。</td></tr>
+  <tr><td><code>type</code></td><td><code>OlliConnectionType</code></td><td>通过 BLE 还是 Wi-Fi 找到。</td></tr>
+  <tr><td><code>rssi</code></td><td><code>Int</code></td><td>信号强度（dBm），扫描期间的最强值。</td></tr>
+  <tr><td><code>address</code></td><td><code>String?</code></td><td>MAC 地址（BLE）或 BSSID（Wi-Fi），如有。</td></tr>
+</table>
+
+<h2 id="OlliBleConfig">OlliBleConfig <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — 固件的 BLE 参数，<b>由 OLLI BuddyOS 提供</b>。仅 <code>BLUETOOTH</code> 需要，传给 <code>getWifiList</code>；SDK 会保留给 <code>setupDevice</code> 使用。</p>
+<table>
+  <tr><th>属性</th><th>类型</th><th></th><th>说明</th></tr>
+  <tr><td><code>authPass</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>BLE 认证握手密码（<code>ARG_AUTH_PASS</code>）。错误 → <code>AUTH_FAILED</code>。</td></tr>
+  <tr><td><code>serviceUuid</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>包含所有 characteristic 的 GATT service（<code>SERVICE_UUID</code>）。</td></tr>
+  <tr><td><code>authUuid</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>认证 characteristic（<code>AUTH_UUID</code>）。</td></tr>
+  <tr><td><code>scanWifiUuid</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>用于获取 Wi-Fi 列表的 characteristic（<code>SCAN_WIFI_UUID</code>）。</td></tr>
+  <tr><td><code>mtuSize</code></td><td><code>Int</code></td><td><span class="opt">默认 517</span></td><td>请求的 MTU（<code>DEFAULT_MTU_SIZE</code>）。</td></tr>
+  <tr><td><code>packageLength</code></td><td><code>Int</code></td><td><span class="opt">默认 200</span></td><td>每次 BLE 写入的最大字节数；更长的数据会被拆分（<code>DEFAULT_PACKAGE_LENGTH</code>）。</td></tr>
+</table>
+<p>常量：<code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>、<code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>。<code>toString()</code> 会隐藏 <code>authPass</code>。</p>
+<div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
+<pre><span class="k">val</span> bleConfig = OlliBleConfig(
+    authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
+    serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
+    authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
+    scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
+    <span class="c">// mtuSize = 517, packageLength = 200  （可选）</span>
+)</pre>
+<pre hidden><span class="c">// 4 个必填参数（mtuSize = 517, packageLength = 200）</span>
+<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid);
+<span class="c">// 自定义 mtuSize</span>
+<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid);
+<span class="c">// 完整：mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid</span>
+<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid);</pre></div>
+
+<h2 id="OlliWifiNetwork">OlliWifiNetwork <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — 设备能看到的一个 Wi-Fi 网络（第 3 步结果）。</p>
+<table>
+  <tr><th>属性</th><th>类型</th><th>说明</th></tr>
+  <tr><td><code>ssid</code></td><td><code>String</code></td><td>网络名称。传入 <code>OlliSetupInput.ssid</code>。</td></tr>
+  <tr><td><code>rssi</code></td><td><code>Int?</code></td><td>固件上报的信号，或 <code>null</code>。Olli 固件上报的是<b>信号质量百分比 0..100</b>（越高越好），<b>不是 dBm</b>。</td></tr>
+  <tr><td><code>security</code></td><td><code>String?</code></td><td><code>SECURITY_OPEN</code>、<code>SECURITY_SECURED</code>，设备未上报时为 <code>null</code>。</td></tr>
+  <tr><td><code>isSecured</code></td><td><code>Boolean</code></td><td>网络需要密码时为 <code>true</code> → 显示密码输入框。</td></tr>
+</table>
+<p>常量：<code>OlliWifiNetwork.SECURITY_OPEN</code>（无密码网络）、<code>OlliWifiNetwork.SECURITY_SECURED</code>（需要密码的网络）。</p>
+
+<h2 id="OlliSetupInput">OlliSetupInput <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — 第 4 步发送给设备的数据，使设备连上 Wi-Fi 并注册到服务器。全部为 <code>String</code> 且必填。<code>toString()</code> 会隐藏敏感值，可安全写入日志。</p>
+<table>
+  <tr><th>属性</th><th>说明</th><th>示例</th></tr>
+  <tr><td><code>mqttUrl</code></td><td>设备连接的 MQTT/stream 服务器 URL。</td><td>—</td></tr>
+  <tr><td><code>ssid</code></td><td>用户选择的 Wi-Fi 网络（来自 <code>OlliWifiNetwork.ssid</code>）。</td><td><code>"MyHome"</code></td></tr>
+  <tr><td><code>password</code></td><td><code>ssid</code> 的密码；开放网络为空字符串。</td><td><code>""</code></td></tr>
+  <tr><td><code>accessToken</code></td><td>用户的 access token，设备用于注册。</td><td>—</td></tr>
+  <tr><td><code>timezone</code></td><td>IANA 时区。</td><td><code>"Asia/Ho_Chi_Minh"</code></td></tr>
+  <tr><td><code>language</code></td><td>语言标签。</td><td><code>"vi-VN"</code></td></tr>
+  <tr><td><code>mqttToken</code></td><td>设备的 MQTT token。</td><td>—</td></tr>
+  <tr><td><code>environment</code></td><td>服务器环境名称。</td><td>—</td></tr>
+  <tr><td><code>dateTime</code></td><td>当前日期时间，用于设置设备时钟，格式 <code>yyyy.MM.dd-HH:mm:ss</code>。</td><td><code>"2026.12.02-10:30:00"</code></td></tr>
+</table>
+<pre><span class="k">val</span> input = OlliSetupInput(
+    mqttUrl = MQTT_URL,
+    ssid = wifi.ssid,
+    password = wifiPassword,              <span class="c">// 若 !wifi.isSecured 则为 ""</span>
+    accessToken = userAccessToken,
+    timezone = TimeZone.getDefault().id,
+    language = <span class="s">"vi-VN"</span>,
+    mqttToken = mqttToken,
+    environment = ENVIRONMENT,
+    dateTime = SimpleDateFormat(<span class="s">"yyyy.MM.dd-HH:mm:ss"</span>, Locale.US).format(Date()),
+)</pre>
+<p class="opt">Java：<code>new OlliSetupInput(mqttUrl, ssid, password, accessToken, timezone, language, mqttToken, environment, dateTime)</code>——按此顺序。</p>
+
+<h2 id="OlliSetupResult">OlliSetupResult <span class="tag cls">data class</span></h2>
+<p><code>ai.olli.devicesetup.model</code> — <code>setupDevice</code> 成功时的结果。</p>
+<table>
+  <tr><th>属性</th><th>类型</th><th>说明</th></tr>
+  <tr><td><code>deviceId</code></td><td><code>String</code></td><td>设备在服务器上的 id（固件字段 <code>id</code>）。</td></tr>
+  <tr><td><code>serialNumber</code></td><td><code>String</code></td><td>设备上报的序列号（固件字段 <code>device_id</code>）。</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="OlliErrorCode">OlliErrorCode <span class="tag cls">object</span></h2>
+<p><code>OlliResult.Failure.errorCode</code> 和 <code>OlliCallback.onFailure</code> 中的错误码。全部为 <code>const val Int</code>（Java：<code>OlliErrorCode.BUSY</code>…）。<code>OlliErrorCode.message(code): String</code> 返回默认英文描述。</p>
+<table>
+  <tr><th>代码</th><th>常量</th><th>含义</th><th>应用应如何处理</th></tr>
+  <tr><td>1000</td><td><code>NOT_INITIALIZED</code></td><td>未调用 <code>init()</code></td><td>在 <code>Application.onCreate</code> 中调用 <code>init</code></td></tr>
+  <tr><td>1001</td><td><code>BUSY</code></td><td>有其他操作正在运行</td><td>等待前一个操作完成或将其取消</td></tr>
+  <tr><td>1002</td><td><code>INVALID_ARGUMENT</code></td><td>参数缺失 / 错误（如 BLUETOOTH 缺少 <code>bleConfig</code>）</td><td>修正参数</td></tr>
+  <tr><td>1003</td><td><code>NOT_CONNECTED</code></td><td>未连接时调用第 3/4 步</td><td>先调用 <code>connect</code></td></tr>
+  <tr><td>1004</td><td><code>CANCELLED</code></td><td>被取消（如 <code>disconnect()</code>）</td><td>通常忽略</td></tr>
+  <tr><td>1100</td><td><code>PERMISSION_DENIED</code></td><td>缺少运行时权限（在 <code>message</code> 中列出）</td><td>申请 <code>requiredPermissions(type)</code></td></tr>
+  <tr><td>1101</td><td><code>BLUETOOTH_DISABLED</code></td><td>蓝牙已关闭</td><td>打开开启蓝牙的页面</td></tr>
+  <tr><td>1102</td><td><code>WIFI_DISABLED</code></td><td>Wi-Fi 已关闭</td><td>打开 Wi-Fi 设置</td></tr>
+  <tr><td>1103</td><td><code>LOCATION_DISABLED</code></td><td>定位已关闭</td><td>打开定位设置</td></tr>
+  <tr><td>1104</td><td><code>BLUETOOTH_NOT_SUPPORTED</code></td><td>手机不支持 BLE</td><td>使用 WIFI 流程</td></tr>
+  <tr><td>2000</td><td><code>SCAN_FAILED</code></td><td>第 1 步失败</td><td>重试</td></tr>
+  <tr><td>2001</td><td><code>SCAN_TIMEOUT</code></td><td>第 1 步超时（扫描 API 报错）</td><td>重试</td></tr>
+  <tr><td>3000</td><td><code>CONNECT_FAILED</code></td><td>第 2 步失败</td><td>重试</td></tr>
+  <tr><td>3001</td><td><code>CONNECT_TIMEOUT</code></td><td>第 2 步超时</td><td>确认设备在附近后重试</td></tr>
+  <tr><td>3002</td><td><code>DEVICE_NOT_FOUND</code></td><td>没有该名称的设备</td><td>检查名称 / 重新扫描</td></tr>
+  <tr><td>3003</td><td><code>GATEWAY_NOT_FOUND</code></td><td>已连上设备 AP 但没有网关地址</td><td>重试</td></tr>
+  <tr><td>3004</td><td><code>DEVICE_DISCONNECTED</code></td><td>第 3/4 步中、配置完成前连接断开。SDK 已关闭连接</td><td>回到第 2 步，重新调用 <code>connect</code></td></tr>
+  <tr><td>3005</td><td><code>CONNECT_REJECTED</code></td><td>WIFI，Android 10+：用户拒绝 / 关闭系统 Wi-Fi 对话框。不会自动重试</td><td>询问用户后重新调用 <code>connect</code></td></tr>
+  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>BLE 认证失败（<code>authPass</code> 错误）</td><td>检查 <code>OlliBleConfig</code></td></tr>
+  <tr><td>4001</td><td><code>MTU_FAILED</code></td><td>MTU 请求失败</td><td>重试</td></tr>
+  <tr><td>4002</td><td><code>WIFI_LIST_FAILED</code></td><td>第 3 步失败</td><td>重试</td></tr>
+  <tr><td>4003</td><td><code>WIFI_LIST_TIMEOUT</code></td><td>第 3 步超时</td><td>重试</td></tr>
+  <tr><td>5000</td><td><code>SETUP_FAILED</code></td><td>第 4 步失败</td><td>查看 <code>deviceCode</code>，重试</td></tr>
+  <tr><td>5001</td><td><code>SETUP_TIMEOUT</code></td><td>第 4 步超时</td><td>在服务器上确认后重试</td></tr>
+  <tr><td>5002</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td><td>设备无法连上 Wi-Fi（密码错误、找不到 SSID、无互联网）</td><td>查看 <code>deviceCode</code>；让用户修改 Wi-Fi 后重新调用 <code>setupDevice</code></td></tr>
+  <tr><td>5003</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td><td>设备无法注册到服务器</td><td>查看 <code>deviceCode</code></td></tr>
+  <tr><td>9000</td><td><code>UNKNOWN</code></td><td>未知错误</td><td>记录 <code>message</code></td></tr>
+</table>
+
+<h2 id="OlliDeviceErrorCode">OlliDeviceErrorCode <span class="tag cls">object</span></h2>
+<p>第 4 步（<code>setupDevice</code> / <code>changeWifi</code>）中由<b>设备固件</b>上报的错误码，位于 <code>OlliResult.Failure.deviceCode</code>（以及 <code>OlliCallback.onFailure</code> 的 <code>deviceCode</code> 参数），与 SDK 的 <code>errorCode</code> 一同返回。</p>
+<table>
+  <tr><th>代码</th><th>常量</th><th>含义</th><th>对应的 <code>errorCode</code></th></tr>
+  <tr><td>10001</td><td><code>WIFI_MISSED_SSID</code></td><td>配置数据缺少 SSID</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10002</td><td><code>WIFI_WRONG_PASSWORD</code></td><td>Wi-Fi 密码错误</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10003</td><td><code>SERVER_MISSED_ACCESS_TOKEN</code></td><td>配置数据缺少 access token</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+  <tr><td>10004</td><td><code>WIFI_NOT_FOUND</code></td><td>找不到 Wi-Fi 网络（SSID）</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10005</td><td><code>SERVER_REGISTER_DEVICE_FAILED</code></td><td>服务器拒绝注册</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+  <tr><td>10006</td><td><code>WIFI_CONNECT_INTERNET_FAILED</code></td><td>已连上 Wi-Fi 但无互联网</td><td><code>DEVICE_WIFI_CONNECT_FAILED</code></td></tr>
+  <tr><td>10007</td><td><code>ERROR_DEFAULT</code></td><td>设备通用错误</td><td><code>SETUP_FAILED</code></td></tr>
+  <tr><td>10008</td><td><code>SERVER_UNREACHABLE</code></td><td>设备无法连接服务器</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+  <tr><td>10009</td><td><code>SERVER_REGISTER_DEVICE_TIMEOUT</code></td><td>注册到服务器超时</td><td><code>DEVICE_SERVER_REGISTER_FAILED</code></td></tr>
+</table>
+<p>表中未列出的代码 → <code>errorCode</code> = <code>SETUP_FAILED</code>。</p>
+<table>
+  <tr><th>成员</th><th>说明</th></tr>
+  <tr><td><code>all: List&lt;Int&gt;</code></td><td>当前 SDK 版本已知的全部设备错误码（Java：字段 <code>OlliDeviceErrorCode.all</code>）。</td></tr>
+  <tr><td><code>message(code: Int): String</code></td><td>该代码的默认英文描述（未知时为 <code>"Device error &lt;code&gt;"</code>）。</td></tr>
+  <tr><td><code>toErrorCode(code: Int): Int</code></td><td>SDK 为该设备错误码返回的 <code>OlliErrorCode</code>。</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="khong-phai-api"><code>.api</code> 文件中的非 API 条目</h2>
+<p>文件 <a href="olli-device-setup.api.txt"><code>olli-device-setup.api.txt</code></a> 列出了字节码层面所有公开的内容，包括 Kotlin 编译器生成的部分。<b>请勿直接调用</b>以下条目——它们可能在不同版本间改名：</p>
+<table>
+  <tr><th>条目</th><th>是什么</th></tr>
+  <tr><td><code>OlliDeviceSetup$a</code> … <code>OlliDeviceSetup$f</code></td><td>内部 <code>suspend</code> lambda（经过混淆）。</td></tr>
+  <tr><td><code>OlliDeviceSetup.INSTANCE</code>、<code>OlliErrorCode.INSTANCE</code>、<code>OlliDeviceErrorCode.INSTANCE</code></td><td><code>object</code> 的实例。Java 直接调用静态方法，无需 <code>INSTANCE</code>。</td></tr>
+  <tr><td><code>xxx$default(...)</code>、<code>copy$default</code>、<code>getVersion$annotations</code></td><td>Kotlin 默认参数 / 注解的辅助函数。</td></tr>
+  <tr><td><code>OlliCallback$DefaultImpls</code>、<code>OlliConnectionListener$DefaultImpls</code>、<code>access$...$jd</code></td><td>接口默认方法在 Java 中的实现。</td></tr>
+  <tr><td>带 <code>DefaultConstructorMarker</code> 的构造函数、<code>Companion</code> 构造函数</td><td>Kotlin 合成构造函数。</td></tr>
+  <tr><td><code>component1()</code> … <code>componentN()</code></td><td>data class 的解构（Kotlin 中可用：<code>val (deviceId, serial) = result</code>）。</td></tr>
+  <tr><td>Java 中接收 <code>Continuation</code> 的 <code>suspend</code> 函数</td><td>协程函数的编译产物。Java 请使用回调版本。</td></tr>
+</table>
+
+<h2 id="lien-ket">链接</h2>
+<ul>
+  <li><a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.zh-CN.md">完整集成指南（中文 README）</a> · <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.md">English</a> · <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.vi.md">Tiếng Việt</a></li>
+  <li><a href="index.html">Dokka 参考（自动生成，英文）</a></li>
+  <li><a href="olli-device-setup.api.txt">公开 API 原始列表（<code>olli-device-setup.api</code>）</a></li>
+  <li><a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/CHANGELOG.md">CHANGELOG</a></li>
+  <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">示例应用</a></li>
+</ul>
+
+<footer>Olli Device Setup SDK（Android）· API 文档 v1.0.5 · 闭源，专有软件。</footer>
+</main>
+</div>
+
+<script>
+// Tabs Kotlin / Java
+document.querySelectorAll('.tabs').forEach(function (t) {
+  var btns = t.querySelectorAll('.bar button'), pres = t.querySelectorAll(':scope > pre');
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x, j) { x.classList.toggle('on', i === j); pres[j].hidden = i !== j; });
+    });
+  });
+});
+// Copy buttons
+document.querySelectorAll('pre').forEach(function (p) {
+  var b = document.createElement('button');
+  b.className = 'copy'; b.textContent = '复制';
+  b.addEventListener('click', function () {
+    var txt = p.innerText.replace(/复制$|已复制$/, '').trimEnd();
+    navigator.clipboard.writeText(txt).then(function () { b.textContent = '已复制'; setTimeout(function () { b.textContent = '复制'; }, 1200); });
+  });
+  p.appendChild(b);
+});
+// Sidebar filter
+var links = Array.from(document.querySelectorAll('#toc a')), groups = Array.from(document.querySelectorAll('#toc .grp'));
+document.getElementById('filter').addEventListener('input', function (e) {
+  var q = e.target.value.trim().toLowerCase();
+  if (!q) { links.forEach(function (a) { a.style.display = ''; }); groups.forEach(function (g) { g.style.display = ''; }); return; }
+  links.forEach(function (a) { a.style.display = a.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
+  groups.forEach(function (g) { g.style.display = 'none'; });
+  // Error constants: jump to the error tables
+  if (/^[a-z_]+$/.test(q) && q.indexOf('_') >= 0 || q === 'busy' || q === 'cancelled' || q === 'unknown') {
+    links.forEach(function (a) { if (a.hash === '#OlliErrorCode' || a.hash === '#OlliDeviceErrorCode') a.style.display = ''; });
+  }
+});
+// Active link on scroll
+var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+var spy = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (!en.isIntersecting) return;
+    links.forEach(function (a) { a.classList.toggle('active', a.hash.slice(1) === en.target.id); });
+  });
+}, { rootMargin: '0px 0px -75% 0px' });
+targets.forEach(function (t) { if (t) spy.observe(t); });
+// Close mobile menu after navigation
+links.forEach(function (a) { a.addEventListener('click', function () { document.querySelector('nav.side').classList.remove('open'); }); });
+</script>
+</body>
+</html>

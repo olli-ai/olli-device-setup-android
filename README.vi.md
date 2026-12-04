@@ -8,12 +8,11 @@ Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low 
 - Artifact: `ai.olli:olli-device-setup:1.0.5`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
-- Mã nguồn đóng. Tài liệu API (tiếng Việt, dễ đọc): [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/), danh sách API public: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
+- Tài liệu API: [api.vi.html](https://olli-ai.github.io/olli-device-setup-android/api.vi.html), Tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/).
 
 ## 1. Thêm dependency
 
-SDK được phát hành trên Maven repository public: **không cần tài khoản GitHub hay token**.
-Chỉ thư viện đã biên dịch và obfuscate được phát hành (không có mã nguồn).
+SDK được phát hành trên Maven repository public.
 
 1. Thêm repository trong `settings.gradle.kts`:
 
@@ -176,16 +175,17 @@ SDK khai báo `BLUETOOTH_SCAN` với `neverForLocation`.
 ## 4. Bốn bước cài đặt (Kotlin)
 
 ```kotlin
-// Thông số BLE của firmware do Olli cung cấp (chỉ cho BLUETOOTH). mtuSize (517) và packageLength (200) không bắt buộc.
+// Thông số BLE của firmware do OLLI BuddyOS cung cấp (chỉ cho BLUETOOTH để xác thực thiết bị). mtuSize (517) và packageLength (200) không bắt buộc.
 val bleConfig = OlliBleConfig(
-    authPass = "<from Olli>",
-    serviceUuid = "<from Olli>",
-    authUuid = "<from Olli>",
-    scanWifiUuid = "<from Olli>",
+    authPass = "<from OLLI BuddyOS>",
+    serviceUuid = "<from OLLI BuddyOS>",
+    authUuid = "<from OLLI BuddyOS>",
+    scanWifiUuid = "<from OLLI BuddyOS>",
 )
 
 lifecycleScope.launch {
     // 1. Tìm thiết bị tên "<PREFIX>-<serial>". Bỏ qua bước này nếu người dùng tự nhập tên thiết bị.
+    // PREFIX: chính là organization code mà bạn đăng ký trên hệ thống OLLI BuddyOS
     val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
         is OlliResult.Success -> r.data            // danh sách rỗng = không tìm thấy (không phải lỗi)
         is OlliResult.Failure -> return@launch showError(r)
@@ -195,7 +195,7 @@ lifecycleScope.launch {
     val connected = OlliDeviceSetup.connect(devices.first().name, retryCount = 2)
     if (connected is OlliResult.Failure) return@launch showError(connected)
 
-    // 3. Các mạng Wifi thiết bị nhìn thấy. BLE cần tham số firmware do Olli cung cấp.
+    // 3. Các mạng Wifi thiết bị nhìn thấy. BLE cần tham số firmware do OLLI BuddyOS cung cấp.
     val wifi = when (val r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = 2)) {
         is OlliResult.Success -> r.data           // hiển thị, cho người dùng chọn mạng
         is OlliResult.Failure -> return@launch showError(r)
@@ -259,7 +259,7 @@ báo tối đa một lần.
 - Cả hai hàm đều có cài đặt mặc định rỗng: chỉ override hàm cần dùng (Kotlin và Java).
 - Gọi trên main thread.
 - Khi `onConnectionLost` được gọi, SDK đã đóng kết nối: `isConnected()` là `false`; gọi lại `connect`.
-  `reason` là mô tả tiếng Anh dùng cho log, không hiển thị cho người dùng.
+  `reason` là mô tả bằng tiếng Anh dùng cho log, không hiển thị cho người dùng.
 - Nếu một bước đang chạy, bước đó cũng thất bại với `DEVICE_DISCONNECTED`. Thứ tự hai sự kiện không cố
   định: chỉ xử lý việc mất kết nối một lần.
 - Ở bước 4 thiết bị có thể ngắt kết nối vì đang chuyển sang mạng Wifi mới: kiểm tra trên server xem
@@ -402,21 +402,20 @@ Mã firmware trong `deviceCode`, hằng số trong `OlliDeviceErrorCode` (`OlliD
 đặt timeout và số lần thử lại cho từng bước, theo dõi log từng bước, và (bản debug) xem request gửi tới
 thiết bị bằng Chucker ("HTTP inspector").
 
-1. Điền các giá trị do Olli cung cấp và dữ liệu test của bạn vào `sample/local.properties` (đã được
-   git bỏ qua, không bao giờ commit file này). Mọi khoá đều không bắt buộc; giá trị mặc định là dữ liệu
+1. Điền các giá trị do OLLI BuddyOS cung cấp và dữ liệu test của bạn vào `sample/local.properties`. Mọi thông tin dưới đây đều bắt buộc; giá trị mặc định là dữ liệu
    giả, nên luồng BLUETOOTH sẽ lỗi cho tới khi điền đúng giá trị firmware.
 
 ```properties
 sdk.dir=/path/to/Android/sdk
 sample.devicePrefix=<tiền tố tên thiết bị>
-sample.ble.authPass=<do Olli cung cấp>
-sample.ble.serviceUuid=<do Olli cung cấp>
-sample.ble.authUuid=<do Olli cung cấp>
-sample.ble.scanWifiUuid=<do Olli cung cấp>
-sample.ble.connectWifiUuid=<do Olli cung cấp>
-sample.mqttUrl=<MQTT url của bạn>
-sample.accessToken=<access token để test>
-sample.mqttToken=<MQTT token để test>
+sample.ble.authPass=<do OLLI BuddyOS cung cấp>
+sample.ble.serviceUuid=<do OLLI BuddyOS cung cấp>
+sample.ble.authUuid=<do OLLI BuddyOS cung cấp>
+sample.ble.scanWifiUuid=<do OLLI BuddyOS cung cấp>
+sample.ble.connectWifiUuid=<do OLLI BuddyOS cung cấp>
+sample.mqttUrl=<MQTT url do OLLI BuddyOS cung cấp>
+sample.accessToken=<access token do OLLI BuddyOS cung cấp>
+sample.mqttToken=<MQTT token do OLLI BuddyOS cung cấp>
 ```
 
 2. Build và cài đặt:

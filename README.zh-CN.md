@@ -8,11 +8,11 @@
 - Artifact：`ai.olli:olli-device-setup:1.0.5`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
-- 闭源。API 指南（越南语）：[api.html](https://olli-ai.github.io/olli-device-setup-android/api.html)，API 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)，公开 API 列表：[`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
+- API 文档：[api.zh-CN.html](https://olli-ai.github.io/olli-device-setup-android/api.zh-CN.html)，Dokka 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)。
 
 ## 1. 添加依赖
 
-SDK 发布在公开的 Maven 仓库：**无需 GitHub 账号或 token**。仅发布已编译并混淆的库（不包含源代码）。
+SDK 发布在公开的 Maven 仓库。
 
 1. 在 `settings.gradle.kts` 中添加仓库：
 
@@ -168,16 +168,17 @@ SDK 声明的 `BLUETOOTH_SCAN` 带有 `neverForLocation`。
 ## 4. 四个步骤（Kotlin）
 
 ```kotlin
-// 由 Olli 提供的 BLE 固件参数（仅 BLUETOOTH）。mtuSize（517）和 packageLength（200）可选。
+// 由 OLLI BuddyOS 提供的 BLE 固件参数（仅 BLUETOOTH，用于认证设备）。mtuSize（517）和 packageLength（200）可选。
 val bleConfig = OlliBleConfig(
-    authPass = "<from Olli>",
-    serviceUuid = "<from Olli>",
-    authUuid = "<from Olli>",
-    scanWifiUuid = "<from Olli>",
+    authPass = "<from OLLI BuddyOS>",
+    serviceUuid = "<from OLLI BuddyOS>",
+    authUuid = "<from OLLI BuddyOS>",
+    scanWifiUuid = "<from OLLI BuddyOS>",
 )
 
 lifecycleScope.launch {
     // 1. 查找名称为 "<PREFIX>-<serial>" 的设备。如果用户手动输入设备名，可跳过此步。
+    // PREFIX：即您在 OLLI BuddyOS 系统上注册的组织代码（organization code）。
     val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
         is OlliResult.Success -> r.data            // 空列表 = 未找到（不是错误）
         is OlliResult.Failure -> return@launch showError(r)
@@ -187,7 +188,7 @@ lifecycleScope.launch {
     val connected = OlliDeviceSetup.connect(devices.first().name, retryCount = 2)
     if (connected is OlliResult.Failure) return@launch showError(connected)
 
-    // 3. 获取设备能看到的 Wi-Fi 网络。BLE 需要 Olli 提供的固件参数。
+    // 3. 获取设备能看到的 Wi-Fi 网络。BLE 需要 OLLI BuddyOS 提供的固件参数。
     val wifi = when (val r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = 2)) {
         is OlliResult.Success -> r.data           // 显示列表，让用户选择网络
         is OlliResult.Failure -> return@launch showError(r)
@@ -387,20 +388,20 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 [`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) 是一个单页面应用，通过 Maven 引入 SDK 并运行这 4 个步骤：可选择蓝牙或 Wi-Fi（AP），
 为每个步骤设置超时和重试次数，查看分步日志，并可在 debug 版本中通过 Chucker（“HTTP inspector”）查看发往设备的请求。
 
-1. 将 Olli 提供的参数和您的测试数据写入 `sample/local.properties`（已被 git 忽略，切勿提交）。所有键都是可选的；
+1. 将 OLLI BuddyOS 提供的参数和您的测试数据写入 `sample/local.properties`。以下所有值都是必填的；
    默认值为虚拟占位数据，因此在填入正确的固件参数之前，BLUETOOTH 流程会失败。
 
 ```properties
 sdk.dir=/path/to/Android/sdk
 sample.devicePrefix=<设备名称前缀>
-sample.ble.authPass=<由 Olli 提供>
-sample.ble.serviceUuid=<由 Olli 提供>
-sample.ble.authUuid=<由 Olli 提供>
-sample.ble.scanWifiUuid=<由 Olli 提供>
-sample.ble.connectWifiUuid=<由 Olli 提供>
-sample.mqttUrl=<您的 MQTT url>
-sample.accessToken=<测试用 access token>
-sample.mqttToken=<测试用 MQTT token>
+sample.ble.authPass=<由 OLLI BuddyOS 提供>
+sample.ble.serviceUuid=<由 OLLI BuddyOS 提供>
+sample.ble.authUuid=<由 OLLI BuddyOS 提供>
+sample.ble.scanWifiUuid=<由 OLLI BuddyOS 提供>
+sample.ble.connectWifiUuid=<由 OLLI BuddyOS 提供>
+sample.mqttUrl=<由 OLLI BuddyOS 提供的 MQTT url>
+sample.accessToken=<由 OLLI BuddyOS 提供的 access token>
+sample.mqttToken=<由 OLLI BuddyOS 提供的 MQTT token>
 ```
 
 2. 编译并安装：

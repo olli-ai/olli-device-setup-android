@@ -8,12 +8,11 @@ find the device, connect, let the user pick a Wifi network, and register the dev
 - Artifact: `ai.olli:olli-device-setup:1.0.5`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
-- Closed source. API guide (Vietnamese): [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), API reference: [website](https://olli-ai.github.io/olli-device-setup-android/), public API listing: [`olli-device-setup.api`](https://olli-ai.github.io/olli-device-setup-android/olli-device-setup.api.txt)
+- API guide: [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), Dokka reference: [website](https://olli-ai.github.io/olli-device-setup-android/).
 
 ## 1. Add the dependency
 
-The SDK is published to a public Maven repository: **no GitHub account or token is needed**.
-Only the compiled, obfuscated library is published (no source code).
+The SDK is published to a public Maven repository.
 
 1. Add the repository in `settings.gradle.kts`:
 
@@ -177,16 +176,17 @@ The SDK declares `BLUETOOTH_SCAN` with `neverForLocation`.
 ## 4. The 4 steps (Kotlin)
 
 ```kotlin
-// BLE firmware values provided by Olli (BLUETOOTH only). mtuSize (517) and packageLength (200) are optional.
+// BLE firmware values provided by OLLI BuddyOS (BLUETOOTH only, to authenticate the device). mtuSize (517) and packageLength (200) are optional.
 val bleConfig = OlliBleConfig(
-    authPass = "<from Olli>",
-    serviceUuid = "<from Olli>",
-    authUuid = "<from Olli>",
-    scanWifiUuid = "<from Olli>",
+    authPass = "<from OLLI BuddyOS>",
+    serviceUuid = "<from OLLI BuddyOS>",
+    authUuid = "<from OLLI BuddyOS>",
+    scanWifiUuid = "<from OLLI BuddyOS>",
 )
 
 lifecycleScope.launch {
     // 1. Find devices named "<PREFIX>-<serial>". Skip this step if the user types the device name.
+    // PREFIX: the organization code you registered on OLLI BuddyOS.
     val devices = when (val r = OlliDeviceSetup.scanDevices(prefix = "HMT")) {
         is OlliResult.Success -> r.data            // empty list = nothing found (not an error)
         is OlliResult.Failure -> return@launch showError(r)
@@ -196,7 +196,7 @@ lifecycleScope.launch {
     val connected = OlliDeviceSetup.connect(devices.first().name, retryCount = 2)
     if (connected is OlliResult.Failure) return@launch showError(connected)
 
-    // 3. Wifi networks seen by the device. BLE needs the firmware parameters provided by Olli.
+    // 3. Wifi networks seen by the device. BLE needs the firmware parameters provided by OLLI BuddyOS.
     val wifi = when (val r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = 2)) {
         is OlliResult.Success -> r.data           // show it, let the user pick a network
         is OlliResult.Failure -> return@launch showError(r)
@@ -406,21 +406,21 @@ Firmware codes in `deviceCode`, constants in `OlliDeviceErrorCode` (`OlliDeviceE
 Bluetooth or Wifi (AP), set the timeout and retries of each step, follow the step-by-step log, and
 (debug build) inspect the device requests with Chucker ("HTTP inspector").
 
-1. Put the values provided by Olli and your test data in `sample/local.properties` (git-ignored,
-   never commit it). Every key is optional; the defaults are fake placeholders, so the BLUETOOTH
-   flow fails until the firmware values are set.
+1. Put the values provided by OLLI BuddyOS and your test data in `sample/local.properties`. Every value
+   below is required; the defaults are fake placeholders, so the BLUETOOTH flow fails until the
+   firmware values are set.
 
 ```properties
 sdk.dir=/path/to/Android/sdk
 sample.devicePrefix=<device name prefix>
-sample.ble.authPass=<from Olli>
-sample.ble.serviceUuid=<from Olli>
-sample.ble.authUuid=<from Olli>
-sample.ble.scanWifiUuid=<from Olli>
-sample.ble.connectWifiUuid=<from Olli>
-sample.mqttUrl=<your MQTT url>
-sample.accessToken=<test access token>
-sample.mqttToken=<test MQTT token>
+sample.ble.authPass=<from OLLI BuddyOS>
+sample.ble.serviceUuid=<from OLLI BuddyOS>
+sample.ble.authUuid=<from OLLI BuddyOS>
+sample.ble.scanWifiUuid=<from OLLI BuddyOS>
+sample.ble.connectWifiUuid=<from OLLI BuddyOS>
+sample.mqttUrl=<MQTT url from OLLI BuddyOS>
+sample.accessToken=<access token from OLLI BuddyOS>
+sample.mqttToken=<MQTT token from OLLI BuddyOS>
 ```
 
 2. Build and install:
