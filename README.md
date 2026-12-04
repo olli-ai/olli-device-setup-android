@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.5`
+- Artifact: `ai.olli:olli-device-setup:1.0.6`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - API guide: [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), Dokka reference: [website](https://olli-ai.github.io/olli-device-setup-android/).
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.5")
+    implementation("ai.olli:olli-device-setup:1.0.6")
 }
 ```
 
@@ -203,6 +203,13 @@ lifecycleScope.launch {
     }
 
     // 4. Send Wifi credentials + server info. On success the SDK disconnects by itself.
+    // refreshToken is optional (null = not sent): the device uses it to get a new access token when accessToken expires.
+    val input = OlliSetupInput(
+        mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
+        accessToken = accessToken, refreshToken = refreshToken,
+        timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
+        environment = "production", dateTime = "2026.12.04-10:30:00",
+    )
     when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
         is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
         is OlliResult.Failure -> showError(r)   // connection kept: you can call setupDevice again

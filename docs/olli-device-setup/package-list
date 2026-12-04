@@ -21,7 +21,7 @@ $dokka.location:ai.olli.devicesetup.model/OlliDevice/rssi/#/PointingToDeclaratio
 $dokka.location:ai.olli.devicesetup.model/OlliDevice/serial/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-device/serial.html
 $dokka.location:ai.olli.devicesetup.model/OlliDevice/type/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-device/type.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/index.html
-$dokka.location:ai.olli.devicesetup.model/OlliSetupInput/OlliSetupInput/#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/-olli-setup-input.html
+$dokka.location:ai.olli.devicesetup.model/OlliSetupInput/OlliSetupInput/#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String?/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/-olli-setup-input.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/accessToken/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/access-token.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/dateTime/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/date-time.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/environment/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/environment.html
@@ -29,6 +29,7 @@ $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/language/#/PointingToDe
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/mqttToken/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/mqtt-token.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/mqttUrl/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/mqtt-url.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/password/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/password.html
+$dokka.location:ai.olli.devicesetup.model/OlliSetupInput/refreshToken/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/refresh-token.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/ssid/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/ssid.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/timezone/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/timezone.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/toString/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/to-string.html

@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.5`
+- Artifact：`ai.olli:olli-device-setup:1.0.6`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - API 文档：[api.zh-CN.html](https://olli-ai.github.io/olli-device-setup-android/api.zh-CN.html)，Dokka 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)。
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.5")
+    implementation("ai.olli:olli-device-setup:1.0.6")
 }
 ```
 
@@ -195,6 +195,13 @@ lifecycleScope.launch {
     }
 
     // 4. 发送 Wi-Fi 凭据和服务器信息。成功后 SDK 会自动断开连接。
+    // refreshToken 可选（null = 不发送）：accessToken 过期时设备用它获取新的 access token。
+    val input = OlliSetupInput(
+        mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
+        accessToken = accessToken, refreshToken = refreshToken,
+        timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
+        environment = "production", dateTime = "2026.12.04-10:30:00",
+    )
     when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
         is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
         is OlliResult.Failure -> showError(r)   // 连接仍保持：可以再次调用 setupDevice

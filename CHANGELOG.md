@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.6 - 2026-12-04
+
+- `OlliSetupInput.refreshToken` (optional, default `null`): sent to the device in step 4
+  (`setupDevice` / `changeWifi`) next to `accessToken`, so the device can get a new access token when
+  it expires. Not sent at all when `null`. Hidden in logs and `toString()`. The 1.0.x constructor is
+  kept; `copy(...)` gained the `refreshToken` parameter (Kotlin sources still compile; binaries
+  calling `copy` must be rebuilt).
+
 ## 1.0.5 - 2026-12-03
 
 - `OlliBleConfig.mtuSize` and `packageLength` are optional: they default to `517` and `200`

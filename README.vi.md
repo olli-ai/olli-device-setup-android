@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.5`
+- Artifact: `ai.olli:olli-device-setup:1.0.6`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Tài liệu API: [api.vi.html](https://olli-ai.github.io/olli-device-setup-android/api.vi.html), Tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/).
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.5")
+    implementation("ai.olli:olli-device-setup:1.0.6")
 }
 ```
 
@@ -202,6 +202,13 @@ lifecycleScope.launch {
     }
 
     // 4. Gửi thông tin Wifi + server. Khi thành công, SDK tự ngắt kết nối.
+    // refreshToken không bắt buộc (null = không gửi): thiết bị dùng nó để lấy access token mới khi accessToken hết hạn.
+    val input = OlliSetupInput(
+        mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
+        accessToken = accessToken, refreshToken = refreshToken,
+        timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
+        environment = "production", dateTime = "2026.12.04-10:30:00",
+    )
     when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
         is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
         is OlliResult.Failure -> showError(r)   // vẫn giữ kết nối: có thể gọi lại setupDevice
