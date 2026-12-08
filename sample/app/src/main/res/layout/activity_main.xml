@@ -21,22 +21,59 @@
         android:paddingBottom="16dp">
 
         <!-- Header -->
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textColor="@color/text"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/sdkVersion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            tools:text="SDK 1.0.0" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/sdkVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    tools:text="SDK 1.0.0" />
+
+                <TextView
+                    android:id="@+id/account"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    tools:text="Logged in as user@example.com" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnLogout"
+                style="@style/Sample.Button.Outline"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginStart="12dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="16dp"
+                android:text="@string/action_logout"
+                android:textSize="14sp" />
+        </LinearLayout>
 
         <!-- Setup method -->
         <LinearLayout style="@style/Sample.Card">
@@ -162,12 +199,22 @@
                 style="@style/Sample.SectionTitle"
                 android:text="@string/step1" />
 
-            <EditText
-                android:id="@+id/prefix"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_prefix"
-                android:importantForAutofill="no"
-                tools:text="OLLI" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/prefix"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_prefix"
+                    android:importantForAutofill="no"
+                    tools:text="OLLI"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/prefixClear"
+                    style="@style/Sample.ClearButton" />
+            </FrameLayout>
 
             <include
                 android:id="@+id/optionsScan"
@@ -193,11 +240,73 @@
                 style="@style/Sample.SectionTitle"
                 android:text="@string/step2" />
 
-            <EditText
-                android:id="@+id/deviceName"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_device_name"
-                android:importantForAutofill="no" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/deviceName"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_device_name"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/deviceNameClear"
+                    style="@style/Sample.ClearButton" />
+            </FrameLayout>
+
+            <!-- Bluetooth: the organization's credentials (OrganizationActivity), copyable. -->
+            <LinearLayout
+                android:id="@+id/bleInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/list_item_bg"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/bleInfoTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/text"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        tools:text="Bluetooth credentials · OLLI" />
+
+                    <TextView
+                        android:id="@+id/btnCopyBle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="@string/action_copy_all"
+                        android:textColor="@color/primary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/bleInfoValues"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/text_secondary"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp"
+                    tools:text="auth_pass: 9c41e0d27b6af853\nservice_uuid: 5f0c2a8e-…" />
+            </LinearLayout>
 
             <FrameLayout
                 android:id="@+id/apPasswordGroup"
@@ -212,8 +321,13 @@
                     android:hint="@string/hint_ap_password"
                     android:importantForAutofill="no"
                     android:inputType="textPassword"
-                    android:paddingEnd="48dp"
+                    android:paddingEnd="92dp"
                     android:text="password" />
+
+                <ImageButton
+                    android:id="@+id/apPasswordClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="44dp" />
 
                 <ImageButton
                     android:id="@+id/apPasswordToggle"
@@ -258,11 +372,26 @@
                 style="@style/Sample.SectionTitle"
                 android:text="@string/step4" />
 
-            <EditText
-                android:id="@+id/ssid"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_ssid"
-                android:importantForAutofill="no" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/ssid"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_ssid"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="92dp" />
+
+                <ImageButton
+                    android:id="@+id/ssidCopy"
+                    style="@style/Sample.CopyButton" />
+
+                <ImageButton
+                    android:id="@+id/ssidClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="44dp" />
+            </FrameLayout>
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -274,57 +403,258 @@
                     android:hint="@string/hint_wifi_password"
                     android:importantForAutofill="no"
                     android:inputType="textPassword"
-                    android:paddingEnd="48dp" />
+                    android:paddingEnd="136dp" />
+
+                <ImageButton
+                    android:id="@+id/wifiPasswordCopy"
+                    style="@style/Sample.CopyButton"
+                    android:layout_marginEnd="44dp" />
+
+                <ImageButton
+                    android:id="@+id/wifiPasswordClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="88dp" />
 
                 <ImageButton
                     android:id="@+id/wifiPasswordToggle"
                     style="@style/Sample.PasswordToggle" />
             </FrameLayout>
 
-            <EditText
-                android:id="@+id/mqttUrl"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_mqtt_url"
-                android:importantForAutofill="no"
-                android:inputType="textUri" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-            <EditText
-                android:id="@+id/accessToken"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_access_token"
-                android:importantForAutofill="no" />
+                <EditText
+                    android:id="@+id/mqttUrl"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_mqtt_url"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri"
+                    android:paddingEnd="48dp" />
 
-            <EditText
-                android:id="@+id/refreshToken"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_refresh_token"
-                android:importantForAutofill="no" />
+                <ImageButton
+                    android:id="@+id/mqttUrlCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
 
-            <EditText
-                android:id="@+id/expiresIn"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_expires_in"
-                android:importantForAutofill="no"
-                android:inputType="number" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-            <EditText
-                android:id="@+id/tokenType"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_token_type"
-                android:importantForAutofill="no" />
+                <EditText
+                    android:id="@+id/accessToken"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_access_token"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="48dp" />
 
-            <EditText
-                android:id="@+id/mqttToken"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_mqtt_token"
-                android:importantForAutofill="no" />
+                <ImageButton
+                    android:id="@+id/accessTokenCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
 
-            <EditText
-                android:id="@+id/environment"
-                style="@style/Sample.Field"
-                android:hint="@string/hint_environment"
-                android:importantForAutofill="no"
-                android:text="staging" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/refreshToken"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_refresh_token"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/refreshTokenCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/expiresAt"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_expires_at"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/expiresAtCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/streamUrl"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_stream_url"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri"
+                    android:paddingEnd="92dp" />
+
+                <ImageButton
+                    android:id="@+id/streamUrlCopy"
+                    style="@style/Sample.CopyButton" />
+
+                <ImageButton
+                    android:id="@+id/streamUrlClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="44dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/voiceUrl"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_voice_url"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/voiceUrlCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/serialNumber"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_serial_number"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="92dp" />
+
+                <ImageButton
+                    android:id="@+id/serialNumberCopy"
+                    style="@style/Sample.CopyButton" />
+
+                <ImageButton
+                    android:id="@+id/serialNumberClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="44dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/applicationId"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_setup_application_id"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/applicationIdCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/mqttToken"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_mqtt_token"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/mqttTokenCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/environment"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:hint="@string/hint_environment"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/environmentCopy"
+                    style="@style/Sample.CopyButton" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/language"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_language"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="92dp" />
+
+                <ImageButton
+                    android:id="@+id/languageCopy"
+                    style="@style/Sample.CopyButton" />
+
+                <ImageButton
+                    android:id="@+id/languageClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="44dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/timezone"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_timezone"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="92dp" />
+
+                <ImageButton
+                    android:id="@+id/timezoneCopy"
+                    style="@style/Sample.CopyButton" />
+
+                <ImageButton
+                    android:id="@+id/timezoneClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="44dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/dateTime"
+                    style="@style/Sample.Field"
+                    android:hint="@string/hint_date_time"
+                    android:importantForAutofill="no"
+                    android:paddingEnd="92dp" />
+
+                <ImageButton
+                    android:id="@+id/dateTimeCopy"
+                    style="@style/Sample.CopyButton" />
+
+                <ImageButton
+                    android:id="@+id/dateTimeClear"
+                    style="@style/Sample.ClearButton"
+                    android:layout_marginEnd="44dp" />
+            </FrameLayout>
 
             <include
                 android:id="@+id/optionsSetup"
@@ -354,25 +684,26 @@
                 android:layout_weight="1"
                 android:text="@string/log_title" />
 
-            <TextView
+            <ImageButton
                 android:id="@+id/btnHttpInspector"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackground"
-                android:gravity="center"
-                android:paddingHorizontal="8dp"
-                android:text="@string/action_http_inspector"
-                android:textColor="@color/primary" />
+                style="@style/Sample.IconButton"
+                android:contentDescription="@string/action_http_inspector"
+                android:tooltipText="@string/action_http_inspector"
+                android:src="@drawable/ic_http_inspector" />
 
-            <TextView
+            <ImageButton
+                android:id="@+id/btnShareLog"
+                style="@style/Sample.IconButton"
+                android:contentDescription="@string/action_share_log"
+                android:tooltipText="@string/action_share_log"
+                android:src="@drawable/ic_share" />
+
+            <ImageButton
                 android:id="@+id/btnClearLog"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackground"
-                android:gravity="center"
-                android:paddingHorizontal="8dp"
-                android:text="@string/action_clear_log"
-                android:textColor="@color/primary" />
+                style="@style/Sample.IconButton"
+                android:contentDescription="@string/action_clear_log"
+                android:tooltipText="@string/action_clear_log"
+                android:src="@drawable/ic_delete" />
         </LinearLayout>
 
         <TextView

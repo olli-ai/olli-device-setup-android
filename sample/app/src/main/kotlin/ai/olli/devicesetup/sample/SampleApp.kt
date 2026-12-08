@@ -3,11 +3,8 @@ package ai.olli.devicesetup.sample
 import ai.olli.devicesetup.OlliConfig
 import ai.olli.devicesetup.OlliDeviceSetup
 import ai.olli.devicesetup.OlliLogEntry
+import ai.olli.devicesetup.sample.net.HttpClients.addDebugInterceptors
 import android.app.Application
-import com.chuckerteam.chucker.api.ChuckerCollector
-import com.chuckerteam.chucker.api.ChuckerInterceptor
-import com.chuckerteam.chucker.api.RetentionManager
-import com.localebro.okhttpprofiler.OkHttpProfilerInterceptor
 import okhttp3.OkHttpClient
 
 class SampleApp : Application() {
@@ -23,17 +20,7 @@ class SampleApp : Application() {
         if (BuildConfig.DEBUG) {
             // Wifi-mode requests to the device (GET/POST /wifi-manager...) go through this client:
             // open Chucker (notification or "HTTP inspector") or the OkHttp Profiler plugin to see them.
-            config.okHttpClient(
-                OkHttpClient.Builder()
-                    .addInterceptor(
-                        ChuckerInterceptor.Builder(this)
-                            .collector(ChuckerCollector(this, showNotification = true, retentionPeriod = RetentionManager.Period.ONE_DAY))
-                            .alwaysReadResponseBody(true)
-                            .build()
-                    )
-                    .addInterceptor(OkHttpProfilerInterceptor())
-                    .build()
-            )
+            config.okHttpClient(OkHttpClient.Builder().addDebugInterceptors(this).build())
         }
         OlliDeviceSetup.init(this, config.build())
     }

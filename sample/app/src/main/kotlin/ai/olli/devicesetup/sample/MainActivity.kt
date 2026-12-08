@@ -12,11 +12,19 @@ import ai.olli.devicesetup.model.OlliBleConfig
 import ai.olli.devicesetup.model.OlliSetupInput
 import ai.olli.devicesetup.model.OlliWifiNetwork
 import ai.olli.devicesetup.sample.databinding.ActivityMainBinding
+import ai.olli.devicesetup.sample.onboarding.OnboardingApi
+import ai.olli.devicesetup.sample.onboarding.OnboardingException
+import ai.olli.devicesetup.sample.onboarding.OnboardingStore
+import ai.olli.devicesetup.sample.org.OrganizationStore
+import ai.olli.devicesetup.sample.ui.attachClearButton
+import ai.olli.devicesetup.sample.net.DebugNotifications
 import ai.olli.devicesetup.sample.databinding.ItemRowBinding
 import ai.olli.devicesetup.sample.databinding.ItemWifiBinding
 import ai.olli.devicesetup.sample.databinding.ViewStepActionBinding
 import ai.olli.devicesetup.sample.databinding.ViewStepOptionsBinding
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.os.Build
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -42,7 +50,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -52,20 +63,29 @@ import java.util.TimeZone
 /**
  * Sample app: walks through the 4 steps of the SDK with Bluetooth or Wifi (device AP).
  *
- * The BLE firmware values are provided by Olli. Put them in the git-ignored `local.properties`
- * (see the "Sample" section of the repository README); the defaults below are
- * fake placeholders, so the BLUETOOTH flow fails with AUTH_FAILED / INVALID_ARGUMENT until they are set.
+ * Opened after login, organization code and device onboarding (see [AppRoute]): the device prefix
+ * and the BLE credentials come from the organization, the step 4 tokens and MQTT values from the
+ * onboarding.
  */
 class MainActivity : ComponentActivity() {
 
+    /** The validated organization (OrganizationActivity): device prefix and Bluetooth credentials. */
+    private val organization by lazy { OrganizationStore(this).load() }
+
+    /** The device onboarding result (OnboardingActivity): the step 4 tokens and MQTT values. */
+    private val onboarding by lazy { OnboardingStore(this).load() }
+
     // mtuSize (517) and packageLength (200) keep the SDK defaults.
-    private val bleConfig = OlliBleConfig(
-        authPass = BuildConfig.BLE_AUTH_PASS,
-        serviceUuid = BuildConfig.BLE_SERVICE_UUID,
-        authUuid = BuildConfig.BLE_AUTH_UUID,
-        scanWifiUuid = BuildConfig.BLE_SCAN_WIFI_UUID,
-    )
-    private val connectWifiUuid = BuildConfig.BLE_CONNECT_WIFI_UUID
+    private val bleConfig by lazy {
+        val c = organization!!.config
+        OlliBleConfig(
+            authPass = c.authPass.orEmpty(),
+            serviceUuid = c.serviceUuid.orEmpty(),
+            authUuid = c.authUuid.orEmpty(),
+            scanWifiUuid = c.scanWifiUuid.orEmpty(),
+        )
+    }
+    private val connectWifiUuid by lazy { organization!!.config.connectWifiUuid.orEmpty() }
 
     private lateinit var binding: ActivityMainBinding
     private var type = OlliConnectionType.BLUETOOTH
@@ -84,21 +104,48 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
         )
+        if (AppRoute.screenFor(this) != MainActivity::class.java) {
+            // Logged out, or no organization code yet.
+            AppRoute.go(this)
+            return
+        }
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyWindowInsets()
+        // Saved session skips the login screen: ask here too (debug, for the Chucker notification).
+        DebugNotifications.requestIfNeeded(this)
 
         binding.sdkVersion.text = "SDK ${OlliDeviceSetup.version}"
         if (savedInstanceState == null) {
-            // Defaults from local.properties (see sample-internal/build.gradle.kts).
-            binding.prefix.setText(BuildConfig.DEFAULT_DEVICE_PREFIX)
-            binding.mqttUrl.setText(BuildConfig.DEFAULT_MQTT_URL)
-            binding.accessToken.setText(BuildConfig.DEFAULT_ACCESS_TOKEN)
-            binding.refreshToken.setText(BuildConfig.DEFAULT_REFRESH_TOKEN)
-            binding.expiresIn.setText(BuildConfig.DEFAULT_EXPIRES_IN)
-            binding.tokenType.setText(BuildConfig.DEFAULT_TOKEN_TYPE)
-            binding.mqttToken.setText(BuildConfig.DEFAULT_MQTT_TOKEN)
+            // The organization code is the device name prefix.
+            organization?.code?.let(binding.prefix::setText)
+            // Step 2: the serial created by the onboarding is the device name "<ORG_CODE>-<device id>".
+            onboarding?.deviceSerialNumber?.takeIf { it.isNotBlank() }?.let(binding.deviceName::setText)
+            // Step 4 values from the device onboarding (OnboardingActivity).
+            onboarding?.let { o ->
+                o.mqtt?.url?.takeIf { it.isNotBlank() }?.let(binding.mqttUrl::setText)
+                o.accessToken?.let(binding.accessToken::setText)
+                o.refreshToken?.let(binding.refreshToken::setText)
+                o.expiresAt?.let(binding.expiresAt::setText)
+                o.voiceUrl?.let(binding.voiceUrl::setText)
+                o.deviceSerialNumber?.let(binding.serialNumber::setText)
+                o.applicationId?.let(binding.applicationId::setText)
+                o.mqtt?.token?.let(binding.mqttToken::setText)
+                o.mqtt?.environment?.takeIf { it.isNotBlank() }?.let(binding.environment::setText)
+            }
+            // Editable, with defaults.
+            binding.language.setText(DEFAULT_LANGUAGE)
+            binding.timezone.setText(TimeZone.getDefault().id)
+            binding.dateTime.setText(nowDateTime())
         }
+        binding.account.text = listOfNotNull(
+            Session.accountLabel(this),
+            onboarding?.deviceSerialNumber?.let { getString(R.string.device_serial, it) },
+        ).joinToString("\n")
+        binding.account.isVisible = binding.account.text.isNotEmpty()
+        binding.btnLogout.setOnClickListener { confirmLogout() }
+        watchOnboardingExpiry()
+        renderBleInfo()
         binding.btnResetOptions.setOnClickListener {
             fillDefaultOptions()
             print("Timeouts and retries reset to the SDK defaults")
@@ -115,6 +162,7 @@ class MainActivity : ComponentActivity() {
             print("Disconnected")
         }
         binding.btnClearLog.setOnClickListener { binding.log.text = "" }
+        binding.btnShareLog.setOnClickListener { LogShare.share(this, binding.log.text) }
         // SDK log: every stage of every step, so a failure shows exactly where the flow stopped.
         (application as SampleApp).sdkLogSink = ::printSdkLog
         // Chucker UI with the Wifi-mode device requests (debug builds; no-op in release).
@@ -165,6 +213,95 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    // ---- Login session -----------------------------------------------------------------------------
+
+    private fun confirmLogout() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.logout_title)
+            .setMessage(R.string.logout_message)
+            .setPositiveButton(R.string.action_logout) { _, _ -> logout() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun logout() = Session.logout(this)
+
+    /**
+     * Keeps the device tokens valid: [REFRESH_BEFORE_EXPIRY_MS] before expires_at the app gets new ones (v1/device-tokens/refresh),
+     * saves them and updates step 4 (access token, refresh token, expires at). Runs while the screen
+     * is visible, so an expiry passed in the background is refreshed when the app comes back.
+     * Network / server error: retried after [REFRESH_RETRY_MS]. Refresh token refused: the user
+     * onboards again.
+     */
+    private fun watchOnboardingExpiry() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                val store = OnboardingStore(this@MainActivity)
+                val api = OnboardingApi(this@MainActivity)
+                while (true) {
+                    val expiry = store.expiryMillis() ?: return@repeatOnLifecycle
+                    // A little before expires_at, so step 4 never sends a token about to expire.
+                    delay((expiry - REFRESH_BEFORE_EXPIRY_MS - System.currentTimeMillis()).coerceAtLeast(0))
+                    val current = store.load() ?: return@repeatOnLifecycle
+                    val applicationId = current.applicationId
+                    val refreshToken = current.refreshToken
+                    if (applicationId.isNullOrBlank() || refreshToken.isNullOrBlank()) {
+                        onTokensRejected(store, "no application id / refresh token to refresh with")
+                        return@repeatOnLifecycle
+                    }
+                    print("Device access token expires soon: refreshing…")
+                    try {
+                        val updated = store.updateTokens(api.refreshTokens(applicationId, refreshToken))
+                            ?: return@repeatOnLifecycle
+                        updated.accessToken?.let(binding.accessToken::setText)
+                        updated.refreshToken?.let(binding.refreshToken::setText)
+                        binding.expiresAt.setText(updated.expiresAt.orEmpty())
+                        print("Device tokens refreshed, expire at ${updated.expiresAt ?: "?"}")
+                        Toast.makeText(this@MainActivity, R.string.tokens_refreshed, Toast.LENGTH_SHORT).show()
+                    } catch (e: OnboardingException) {
+                        if (e.rejected) {
+                            onTokensRejected(store, e.message.orEmpty())
+                            return@repeatOnLifecycle
+                        }
+                        print("${e.message}; retry in ${REFRESH_RETRY_MS / 1000} s")
+                        delay(REFRESH_RETRY_MS)
+                    }
+                }
+            }
+        }
+    }
+
+    /** The refresh token is refused: the onboarding is removed and the user onboards again. */
+    private fun onTokensRejected(store: OnboardingStore, reason: String) {
+        print("Cannot refresh the device tokens: $reason")
+        store.expire()
+        OlliDeviceSetup.disconnect()
+        Toast.makeText(this, R.string.onb_expired, Toast.LENGTH_LONG).show()
+        AppRoute.go(this)
+    }
+
+    // ---- Bluetooth credentials (step 2) -------------------------------------------------------------
+
+    /** The organization's BLE values, shown in step 2 when Bluetooth is selected, with "Copy all". */
+    private fun renderBleInfo() {
+        val org = organization ?: return
+        val c = org.config
+        val rows = listOf(
+            R.string.ble_auth_pass to c.authPass,
+            R.string.ble_service_uuid to c.serviceUuid,
+            R.string.ble_scan_wifi_uuid to c.scanWifiUuid,
+            R.string.ble_auth_uuid to c.authUuid,
+            R.string.ble_connect_wifi_uuid to c.connectWifiUuid,
+        ).map { (label, value) -> getString(label) to value.orEmpty() }
+        binding.bleInfoTitle.text = getString(R.string.ble_info_title, org.code)
+        binding.bleInfoValues.text = rows.joinToString("\n") { (k, v) -> "$k: $v" }
+        binding.btnCopyBle.setOnClickListener {
+            val text = "organization_code: ${org.code}\n" + rows.joinToString("\n") { (k, v) -> "$k: $v" }
+            getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("BLE credentials", text))
+            Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     // ---- Edge-to-edge -----------------------------------------------------------------------------
 
     /**
@@ -210,9 +347,9 @@ class MainActivity : ComponentActivity() {
         return super.dispatchTouchEvent(ev)
     }
 
-    /** The eye buttons keep the keyboard open: they act on the field next to them. */
+    /** The eye, clear and copy buttons keep the keyboard open: they act on the field next to them. */
     private fun isOnPasswordToggle(ev: MotionEvent): Boolean =
-        listOf(binding.apPasswordToggle, binding.wifiPasswordToggle).any { v ->
+        (listOf(binding.apPasswordToggle, binding.wifiPasswordToggle) + fieldButtons).any { v ->
             val r = Rect()
             v.isShown && v.getGlobalVisibleRect(r) && r.contains(ev.rawX.toInt(), ev.rawY.toInt())
         }
@@ -233,6 +370,59 @@ class MainActivity : ComponentActivity() {
             visible = !visible
             render(visible)
         }
+    }
+
+    // ---- Clear and copy buttons -------------------------------------------------------------------
+
+    /** Clear button of every text field (except timeouts / retries: "Reset" restores them). */
+    private val clearButtons by lazy {
+        with(binding) {
+            listOf(
+                prefix to prefixClear, deviceName to deviceNameClear, apPassword to apPasswordClear,
+                ssid to ssidClear, wifiPassword to wifiPasswordClear,
+                streamUrl to streamUrlClear, serialNumber to serialNumberClear,
+                language to languageClear, timezone to timezoneClear, dateTime to dateTimeClear,
+            )
+        }
+    }
+
+    /** Copy button of every step 4 field. */
+    private val copyButtons by lazy {
+        with(binding) {
+            listOf(
+                ssid to ssidCopy, wifiPassword to wifiPasswordCopy, mqttUrl to mqttUrlCopy,
+                accessToken to accessTokenCopy, refreshToken to refreshTokenCopy, expiresAt to expiresAtCopy,
+                streamUrl to streamUrlCopy, voiceUrl to voiceUrlCopy, serialNumber to serialNumberCopy,
+                applicationId to applicationIdCopy, mqttToken to mqttTokenCopy, environment to environmentCopy,
+                language to languageCopy, timezone to timezoneCopy, dateTime to dateTimeCopy,
+            )
+        }
+    }
+
+    private val fieldButtons by lazy { clearButtons.map { it.second } + copyButtons.map { it.second } }
+
+    private fun setupFieldButtons() {
+        clearButtons.forEach { (field, button) -> field.attachClearButton(button) }
+        copyButtons.forEach { (field, button) -> button.setOnClickListener { copyField(field) } }
+    }
+
+    /** Copies the field's text; the toast names the field (its hint). Passwords are marked sensitive. */
+    private fun copyField(field: EditText) {
+        val name = field.hint?.toString().orEmpty()
+        val text = field.text.toString()
+        if (text.isEmpty()) {
+            Toast.makeText(this, getString(R.string.copy_empty, name), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val clip = ClipData.newPlainText(name, text)
+        if (field === binding.wifiPassword && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Android 13+: the system copy preview hides the value.
+            clip.description.extras = android.os.PersistableBundle().apply {
+                putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true)
+            }
+        }
+        getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+        Toast.makeText(this, getString(R.string.copied_field, name), Toast.LENGTH_SHORT).show()
     }
 
     // ---- Setup method -----------------------------------------------------------------------------
@@ -256,6 +446,7 @@ class MainActivity : ComponentActivity() {
         binding.modeWifi.isSelected = !ble
         binding.modeNote.isVisible = ble
         binding.apPasswordGroup.isVisible = !ble
+        binding.bleInfo.isVisible = ble && organization != null
     }
 
     private fun label(t: OlliConnectionType) = if (t == OlliConnectionType.BLUETOOTH) "Bluetooth" else "Wifi (AP)"
@@ -326,6 +517,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Device date time format of step 4. */
+    private fun nowDateTime(): String = SimpleDateFormat("yyyy.MM.dd-HH:mm:ss", Locale.US).format(Date())
+
+    /** Trimmed text, or null when empty. */
+    private fun android.widget.EditText.optional(): String? = text.toString().trim().ifEmpty { null }
+
     private fun step4Setup() {
         val opts = readOptions(binding.optionsSetup, getString(R.string.step4)) ?: return
         val input = OlliSetupInput(
@@ -333,15 +530,18 @@ class MainActivity : ComponentActivity() {
             ssid = binding.ssid.text.toString(),
             password = binding.wifiPassword.text.toString(),
             accessToken = binding.accessToken.text.toString(),
-            timezone = TimeZone.getDefault().id,
-            language = Locale.getDefault().toLanguageTag(),
+            timezone = binding.timezone.optional() ?: TimeZone.getDefault().id,
+            language = binding.language.optional() ?: DEFAULT_LANGUAGE,
             mqttToken = binding.mqttToken.text.toString(),
             environment = binding.environment.text.toString(),
-            dateTime = SimpleDateFormat("yyyy.MM.dd-HH:mm:ss", Locale.US).format(Date()),
-            // Optional: empty field = null = not sent to the device.
-            refreshToken = binding.refreshToken.text.toString().trim().ifEmpty { null },
-            expiresIn = binding.expiresIn.text.toString().trim().toLongOrNull(),
-            tokenType = binding.tokenType.text.toString().trim().ifEmpty { null },
+            dateTime = binding.dateTime.optional() ?: nowDateTime(),
+            // Optional: empty field = null = not sent to the device (stream URL: null = MQTT URL).
+            refreshToken = binding.refreshToken.optional(),
+            expiresAt = binding.expiresAt.optional(),
+            streamUrl = binding.streamUrl.optional(),
+            voiceUrl = binding.voiceUrl.optional(),
+            serialNumber = binding.serialNumber.optional(),
+            applicationId = binding.applicationId.optional(),
         )
         runStep(
             action = binding.actionSetup, stepName = getString(R.string.step4), loading = R.string.loading_setup,
@@ -445,6 +645,7 @@ class MainActivity : ComponentActivity() {
         val ble = type == OlliConnectionType.BLUETOOTH
         setupPasswordToggle(binding.apPassword, binding.apPasswordToggle)
         setupPasswordToggle(binding.wifiPassword, binding.wifiPasswordToggle)
+        setupFieldButtons()
         binding.optionsScan.timeout.setText(if (ble) "5000" else "15000")
         binding.optionsConnect.timeout.setText(
             when {
@@ -636,6 +837,9 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val KEY_TYPE = "type"
+        const val DEFAULT_LANGUAGE = "en-us"
+        const val REFRESH_RETRY_MS = 30_000L
+        const val REFRESH_BEFORE_EXPIRY_MS = 60_000L
         /** Below this, a WIFI connect may time out before Android joins the device AP. */
         const val MIN_WIFI_CONNECT_TIMEOUT_MS = 10_000L
     }

@@ -433,30 +433,31 @@ Firmware codes in `deviceCode`, constants in `OlliDeviceErrorCode` (`OlliDeviceE
 
 ## 6. Sample
 
-[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) is a one-screen app that runs the 4 steps using the SDK from Maven: choose
-Bluetooth or Wifi (AP), set the timeout and retries of each step, follow the step-by-step log, and
-(debug build) inspect the device requests with Chucker ("HTTP inspector").
+[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) is an app that sets up a device with the SDK from Maven, using
+an OLLI BuddyOS platform account:
 
-1. Put the values provided by OLLI BuddyOS and your test data in `sample/local.properties`. Every value
-   below is required; the defaults are fake placeholders, so the BLUETOOTH flow fails until the
-   firmware values are set.
+1. **Login**: email + password, or Google.
+2. **Organization code**: also the device name prefix. The app gets the organization's Bluetooth
+   credentials (`auth_pass`, service / characteristic UUIDs), shown in step 2 with "Copy all".
+3. **Device onboarding**: Application ID, End User ID, Device ID and Persona Code (optional). The app
+   gets the device tokens and the MQTT values, filled in step 4.
+4. **The 4 steps**: choose Bluetooth or Wifi (AP), set the timeout and retries of each step, follow the
+   step-by-step log, and (debug build) inspect the requests with Chucker ("HTTP inspector").
+
+Each screen is done once: the next launches open the 4 steps directly, until "Log out".
+
+1. Optional settings, in `sample/local.properties`:
 
 ```properties
 sdk.dir=/path/to/Android/sdk
-sample.devicePrefix=<device name prefix>
-sample.ble.authPass=<from OLLI BuddyOS>
-sample.ble.serviceUuid=<from OLLI BuddyOS>
-sample.ble.authUuid=<from OLLI BuddyOS>
-sample.ble.scanWifiUuid=<from OLLI BuddyOS>
-sample.ble.connectWifiUuid=<from OLLI BuddyOS>
-sample.mqttUrl=<MQTT url from OLLI BuddyOS>
-sample.accessToken=<access token from OLLI BuddyOS>
-sample.mqttToken=<MQTT token from OLLI BuddyOS>
-# optional, empty = not sent to the device
-sample.refreshToken=<refresh token>
-sample.expiresIn=<access token lifetime in seconds, e.g. 3600>
-sample.tokenType=<e.g. Bearer>
+# Platform API, default https://staging.api.platform.buddyos.ai
+sample.api.baseUrl=<platform API url>
+# "Continue with Google": OAuth Web client ID of the platform's Google Cloud project
+sample.google.webClientId=<web client id>.apps.googleusercontent.com
 ```
+
+   Google login also needs, in the same Google Cloud project, an Android OAuth client for the package
+   `ai.olli.devicesetup.sample` and the SHA-1 of your signing key.
 
 2. Build and install:
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Olli Setup sample</string>
+    <string name="app_name">BuddyOS Setup</string>
     <string name="mode_title">Setup method</string>
     <string name="mode_ble">Bluetooth</string>
     <string name="mode_ble_desc">BLE name\n&lt;PREFIX&gt;-&lt;serial&gt;</string>
@@ -19,8 +19,11 @@
     <string name="hint_access_token">Access token</string>
     <string name="hint_mqtt_token">MQTT token</string>
     <string name="hint_refresh_token">Refresh token (optional)</string>
-    <string name="hint_expires_in">Expires in, seconds (optional)</string>
-    <string name="hint_token_type">Token type, e.g. Bearer (optional)</string>
+    <string name="hint_expires_at">Expires at (optional)</string>
+    <string name="hint_stream_url">Stream URL (optional, empty = MQTT URL)</string>
+    <string name="hint_voice_url">Voice URL (optional)</string>
+    <string name="hint_serial_number">Serial number (optional)</string>
+    <string name="hint_setup_application_id">Application ID (optional)</string>
     <string name="hint_environment">Environment</string>
     <string name="action_scan">Scan devices</string>
     <string name="action_connect">Connect</string>
@@ -29,7 +32,7 @@
     <string name="action_disconnect">Disconnect</string>
     <string name="action_clear_log">Clear log</string>
     <string name="log_title">Log</string>
-    <string name="ble_config_note">BLE needs the firmware values provided by Olli (sample.ble.* in local.properties).</string>
+    <string name="ble_config_note">Bluetooth uses the credentials of your organization (shown in step 2).</string>
     <string name="cd_secured">Password protected</string>
     <string name="signal_percent">%1$d%%</string>
     <string name="signal_unknown">\?</string>
@@ -64,4 +67,82 @@
     <string name="cd_show_password">Show password</string>
     <string name="cd_hide_password">Hide password</string>
     <string name="step_idle">Connection</string>
+    <!-- Login -->
+    <string name="login_subtitle">Log in to set up your device</string>
+    <string name="login_title">Log in</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Log in</string>
+    <string name="action_login_google">Continue with Google</string>
+    <string name="action_logout">Log out</string>
+    <string name="login_or">or</string>
+    <string name="loading_login">Logging in…</string>
+    <string name="login_fake_note">Simulated login API: any email + password (6+ characters) works; "wrongpass" is refused.</string>
+    <string name="error_email_invalid">Enter a valid email</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_google_client_id">Set sample.google.webClientId in local.properties to log in with Google</string>
+    <string name="google_simulated">Google Web client ID not set: simulated Google login</string>
+    <string name="login_success">Login successful</string>
+    <string name="login_google_cancelled">Google login cancelled</string>
+    <string name="login_failed">Login failed</string>
+    <string name="login_failed_detail">Login failed: %1$s</string>
+    <string name="logged_in_as">Logged in as %1$s</string>
+    <string name="logout_title">Log out?</string>
+    <string name="logout_message">The device connection is closed and the tokens are removed from this app.</string>
+    <!-- Organization -->
+    <string name="org_title">Organization</string>
+    <string name="org_desc">Enter your organization code. It is also the name prefix of your devices.</string>
+    <string name="hint_org_code">Organization code</string>
+    <string name="action_continue">Continue</string>
+    <string name="loading_org">Checking the organization code…</string>
+    <string name="org_success">Organization code verified</string>
+    <string name="error_org_empty">Enter the organization code</string>
+    <string name="error_org_invalid">Organization code is incorrect</string>
+    <string name="error_org_network">Cannot reach the server: %1$s</string>
+    <!-- Step 2, Bluetooth: the organization's BLE values -->
+    <string name="ble_info_title">Bluetooth credentials · %1$s</string>
+    <string name="ble_auth_pass">auth_pass</string>
+    <string name="ble_service_uuid">service_uuid</string>
+    <string name="ble_scan_wifi_uuid">scan_wifi_uuid</string>
+    <string name="ble_auth_uuid">auth_uuid</string>
+    <string name="ble_connect_wifi_uuid">connect_wifi_uuid</string>
+    <string name="action_copy_all">Copy all</string>
+    <string name="copied">Copied successfully</string>
+    <!-- Device onboarding -->
+    <string name="onb_title">Device onboarding</string>
+    <string name="onb_org">Organization %1$s</string>
+    <string name="label_application_id">Application ID *</string>
+    <string name="hint_application_id">e.g. 5f5f0041-be69-4933-8bd8-9f3139d67282</string>
+    <string name="label_end_user_id">End User ID *</string>
+    <string name="hint_end_user_id">e.g. owner-42</string>
+    <string name="desc_end_user_id">Your own stable id for the person who owns the device. A new value creates a new BuddyOS user.</string>
+    <string name="label_device_id">Device ID *</string>
+    <string name="hint_device_id">e.g. esp32s3-a1b2c3d4e5f6</string>
+    <string name="desc_device_id">The id the device reports, from its hardware. Serial: %1$s-&lt;device id&gt;.</string>
+    <string name="label_persona_code">Persona Code (optional)</string>
+    <string name="hint_persona_code">e.g. 2712ee2f-4609-4918-8871-1872d9bfdeaa</string>
+    <string name="desc_persona_code">From the console Personas page. Empty: the application default persona.</string>
+    <string name="loading_onb">Onboarding the device…</string>
+    <string name="onb_success">Device onboarded: %1$s</string>
+    <string name="onb_failed">Device onboarding failed</string>
+    <string name="onb_failed_detail">Device onboarding failed: %1$s</string>
+    <string name="error_required">Required</string>
+    <string name="error_id_format">Letters, digits, \".\", \"_\" and \"-\" only, at most 64</string>
+    <string name="device_serial">Device %1$s</string>
+    <string name="cd_clear_text">Clear text</string>
+    <string name="error_missing_fields">Missing required information: %1$s</string>
+    <string name="name_application_id">Application ID</string>
+    <string name="name_end_user_id">End User ID</string>
+    <string name="name_device_id">Device ID</string>
+    <string name="cd_copy_text">Copy</string>
+    <string name="copied_field">%1$s copied successfully</string>
+    <string name="copy_empty">%1$s is empty: nothing to copy</string>
+    <string name="action_share_log">Share</string>
+    <string name="share_log_title">Share log</string>
+    <string name="log_empty">The log is empty: nothing to share</string>
+    <string name="hint_language">Language, e.g. en-us</string>
+    <string name="hint_timezone">Timezone, e.g. Asia/Ho_Chi_Minh</string>
+    <string name="hint_date_time">Date time, yyyy.MM.dd-HH:mm:ss (empty = now)</string>
+    <string name="onb_expired">The device tokens can no longer be refreshed. Onboard the device again to get new tokens.</string>
+    <string name="tokens_refreshed">Device access token refreshed</string>
 </resources>

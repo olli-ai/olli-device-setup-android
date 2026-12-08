@@ -33,6 +33,17 @@
         <item name="android:textSize">15sp</item>
     </style>
 
+    <!-- Value from the device onboarding: selectable / copyable, not editable. -->
+    <style name="Sample.Field.ReadOnly">
+        <item name="android:focusable">false</item>
+        <item name="android:focusableInTouchMode">false</item>
+        <item name="android:cursorVisible">false</item>
+        <item name="android:longClickable">false</item>
+        <item name="android:inputType">none</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
     <style name="Sample.OptionLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -49,6 +60,35 @@
         <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
         <item name="android:contentDescription">@string/cd_show_password</item>
         <item name="android:src">@drawable/ic_visibility</item>
+    </style>
+
+    <!-- Clear button at the end of a text field (shown while the field has text). -->
+    <style name="Sample.ClearButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_gravity">end|bottom</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:contentDescription">@string/cd_clear_text</item>
+        <item name="android:src">@drawable/ic_clear</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <!-- Copy button at the end of a text field (step 4). -->
+    <style name="Sample.CopyButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_gravity">end|bottom</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:contentDescription">@string/cd_copy_text</item>
+        <item name="android:src">@drawable/ic_copy</item>
+    </style>
+
+    <!-- Icon-only action (Log header): 44dp touch target, label in contentDescription / tooltip. -->
+    <style name="Sample.IconButton" parent="">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
     </style>
 
     <style name="Sample.Button" parent="">

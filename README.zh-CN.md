@@ -415,28 +415,30 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 
 ## 6. 示例应用
 
-[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) 是一个单页面应用，通过 Maven 引入 SDK 并运行这 4 个步骤：可选择蓝牙或 Wi-Fi（AP），
-为每个步骤设置超时和重试次数，查看分步日志，并可在 debug 版本中通过 Chucker（“HTTP inspector”）查看发往设备的请求。
+[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) 是一个通过 Maven 引入 SDK 来配置设备的应用，使用 OLLI BuddyOS 平台账号：
 
-1. 将 OLLI BuddyOS 提供的参数和您的测试数据写入 `sample/local.properties`。以下所有值都是必填的；
-   默认值为虚拟占位数据，因此在填入正确的固件参数之前，BLUETOOTH 流程会失败。
+1. **登录**：邮箱 + 密码，或 Google。
+2. **Organization code**：同时也是设备名称前缀。应用获取该组织的蓝牙认证参数（`auth_pass` 及各 UUID），
+   显示在第 2 步，并可通过 “Copy all” 复制。
+3. **Device onboarding**：Application ID、End User ID、Device ID 和 Persona Code（可选）。应用获取设备的
+   token 和 MQTT 参数，并自动填入第 4 步。
+4. **4 个步骤**：选择蓝牙或 Wi-Fi（AP），为每个步骤设置超时和重试次数，查看分步日志，并可在 debug
+   版本中通过 Chucker（“HTTP inspector”）查看请求。
+
+每个页面只需完成一次：之后再打开应用将直接进入 4 个步骤，直到 “Log out”。
+
+1. 可选配置，写在 `sample/local.properties` 中：
 
 ```properties
 sdk.dir=/path/to/Android/sdk
-sample.devicePrefix=<设备名称前缀>
-sample.ble.authPass=<由 OLLI BuddyOS 提供>
-sample.ble.serviceUuid=<由 OLLI BuddyOS 提供>
-sample.ble.authUuid=<由 OLLI BuddyOS 提供>
-sample.ble.scanWifiUuid=<由 OLLI BuddyOS 提供>
-sample.ble.connectWifiUuid=<由 OLLI BuddyOS 提供>
-sample.mqttUrl=<由 OLLI BuddyOS 提供的 MQTT url>
-sample.accessToken=<由 OLLI BuddyOS 提供的 access token>
-sample.mqttToken=<由 OLLI BuddyOS 提供的 MQTT token>
-# 可选，留空 = 不发送给设备
-sample.refreshToken=<refresh token>
-sample.expiresIn=<access token 有效期（秒），例如 3600>
-sample.tokenType=<例如 Bearer>
+# 平台 API，默认 https://staging.api.platform.buddyos.ai
+sample.api.baseUrl=<平台 API 地址>
+# “Continue with Google”：平台 Google Cloud 项目的 OAuth Web client ID
+sample.google.webClientId=<web client id>.apps.googleusercontent.com
 ```
+
+   Google 登录还需要在同一个 Google Cloud 项目中，为包名 `ai.olli.devicesetup.sample` 和您签名密钥的
+   SHA-1 创建 Android OAuth client。
 
 2. 编译并安装：
 

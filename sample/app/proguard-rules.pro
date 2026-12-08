@@ -1,0 +1,11 @@
+# Platform API models read / written by Gson through reflection (auth/OlliAuthApi.kt).
+-keep class ai.olli.devicesetup.sample.auth.ApiResponse { *; }
+-keep class ai.olli.devicesetup.sample.auth.LoginRequest { *; }
+-keep class ai.olli.devicesetup.sample.auth.LoginData { *; }
+-keep class ai.olli.devicesetup.sample.auth.GoogleLoginRequest { *; }
+-keep class ai.olli.devicesetup.sample.org.DeviceSetupConfig { *; }
+-keep class ai.olli.devicesetup.sample.onboarding.OnboardingRequest { *; }
+-keep class ai.olli.devicesetup.sample.onboarding.OnboardingData { *; }
+-keep class ai.olli.devicesetup.sample.onboarding.OnboardingData$Mqtt { *; }
+-keep class ai.olli.devicesetup.sample.onboarding.TokenRefreshRequest { *; }
+-keep class ai.olli.devicesetup.sample.onboarding.TokenRefreshData { *; }

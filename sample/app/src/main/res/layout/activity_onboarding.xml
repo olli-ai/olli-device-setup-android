@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edge-to-edge: the activity pads the ScrollView with the system bar / cutout / keyboard insets
+     (fitAboveKeyboard), so the form scrolls above the keyboard; clipToPadding=false lets it scroll under the bars. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/account"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="middle"
+            android:singleLine="true"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            tools:text="Logged in as user@example.com" />
+
+        <LinearLayout
+            style="@style/Sample.Card"
+            android:layout_marginTop="20dp">
+
+            <TextView
+                style="@style/Sample.SectionTitle"
+                android:text="@string/onb_title" />
+
+            <TextView
+                android:id="@+id/orgInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                tools:text="Organization ACME" />
+
+            <TextView style="@style/Sample.OptionLabel" android:layout_marginTop="12dp" android:text="@string/label_application_id" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/applicationId"
+                    style="@style/Sample.Field"
+                    android:layout_marginTop="0dp"
+                    android:hint="@string/hint_application_id"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:paddingEnd="48dp"
+                    android:nextFocusForward="@+id/endUserId" />
+
+                <ImageButton
+                    android:id="@+id/applicationIdClear"
+                    style="@style/Sample.ClearButton" />
+            </FrameLayout>
+
+            <TextView style="@style/Sample.OptionLabel" android:layout_marginTop="12dp" android:text="@string/label_end_user_id" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/endUserId"
+                    style="@style/Sample.Field"
+                    android:layout_marginTop="0dp"
+                    android:hint="@string/hint_end_user_id"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:paddingEnd="48dp"
+                    android:nextFocusForward="@+id/deviceId" />
+
+                <ImageButton
+                    android:id="@+id/endUserIdClear"
+                    style="@style/Sample.ClearButton" />
+            </FrameLayout>
+            <TextView style="@style/Sample.OptionLabel" android:text="@string/desc_end_user_id" />
+
+            <TextView style="@style/Sample.OptionLabel" android:layout_marginTop="12dp" android:text="@string/label_device_id" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/deviceId"
+                    style="@style/Sample.Field"
+                    android:layout_marginTop="0dp"
+                    android:hint="@string/hint_device_id"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:paddingEnd="48dp"
+                    android:nextFocusForward="@+id/personaCode" />
+
+                <ImageButton
+                    android:id="@+id/deviceIdClear"
+                    style="@style/Sample.ClearButton" />
+            </FrameLayout>
+            <TextView android:id="@+id/deviceIdDesc" style="@style/Sample.OptionLabel" tools:text="@string/desc_device_id" />
+
+            <TextView style="@style/Sample.OptionLabel" android:layout_marginTop="12dp" android:text="@string/label_persona_code" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/personaCode"
+                    style="@style/Sample.Field"
+                    android:layout_marginTop="0dp"
+                    android:hint="@string/hint_persona_code"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:paddingEnd="48dp" />
+
+                <ImageButton
+                    android:id="@+id/personaCodeClear"
+                    style="@style/Sample.ClearButton" />
+            </FrameLayout>
+            <TextView style="@style/Sample.OptionLabel" android:text="@string/desc_persona_code" />
+
+            <TextView
+                android:id="@+id/error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/status_error_bg"
+                android:padding="10dp"
+                android:textColor="@color/error"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:text="end_user_id: invalid (code 400)"
+                tools:visibility="visible" />
+
+            <Button
+                android:id="@+id/btnContinue"
+                style="@style/Sample.Button"
+                android:layout_marginTop="16dp"
+                android:text="@string/action_continue" />
+
+            <LinearLayout
+                android:id="@+id/loading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ProgressBar
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:indeterminateTint="@color/primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/loading_onb"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="@string/action_logout"
+            android:textColor="@color/primary" />
+    </LinearLayout>
+</ScrollView>

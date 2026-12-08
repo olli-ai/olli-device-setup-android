@@ -429,29 +429,31 @@ Mã firmware trong `deviceCode`, hằng số trong `OlliDeviceErrorCode` (`OlliD
 
 ## 6. Sample
 
-[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) là app một màn hình chạy 4 bước, dùng SDK từ Maven: chọn Bluetooth hoặc Wifi (AP),
-đặt timeout và số lần thử lại cho từng bước, theo dõi log từng bước, và (bản debug) xem request gửi tới
-thiết bị bằng Chucker ("HTTP inspector").
+[`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) là app setup thiết bị bằng SDK từ Maven, dùng tài khoản
+OLLI BuddyOS platform:
 
-1. Điền các giá trị do OLLI BuddyOS cung cấp và dữ liệu test của bạn vào `sample/local.properties`. Mọi thông tin dưới đây đều bắt buộc; giá trị mặc định là dữ liệu
-   giả, nên luồng BLUETOOTH sẽ lỗi cho tới khi điền đúng giá trị firmware.
+1. **Đăng nhập**: email + mật khẩu, hoặc Google.
+2. **Organization code**: cũng là tiền tố tên thiết bị. App lấy thông tin xác thực Bluetooth của
+   organization (`auth_pass`, các UUID), hiển thị ở bước 2 kèm nút "Copy all".
+3. **Device onboarding**: Application ID, End User ID, Device ID và Persona Code (không bắt buộc). App
+   lấy token của thiết bị và thông tin MQTT, điền sẵn ở bước 4.
+4. **4 bước setup**: chọn Bluetooth hoặc Wifi (AP), đặt timeout và số lần thử lại cho từng bước, theo
+   dõi log từng bước, và (bản debug) xem request bằng Chucker ("HTTP inspector").
+
+Mỗi màn chỉ làm một lần: các lần mở app sau vào thẳng 4 bước setup, cho tới khi "Log out".
+
+1. Cấu hình không bắt buộc, trong `sample/local.properties`:
 
 ```properties
 sdk.dir=/path/to/Android/sdk
-sample.devicePrefix=<tiền tố tên thiết bị>
-sample.ble.authPass=<do OLLI BuddyOS cung cấp>
-sample.ble.serviceUuid=<do OLLI BuddyOS cung cấp>
-sample.ble.authUuid=<do OLLI BuddyOS cung cấp>
-sample.ble.scanWifiUuid=<do OLLI BuddyOS cung cấp>
-sample.ble.connectWifiUuid=<do OLLI BuddyOS cung cấp>
-sample.mqttUrl=<MQTT url do OLLI BuddyOS cung cấp>
-sample.accessToken=<access token do OLLI BuddyOS cung cấp>
-sample.mqttToken=<MQTT token do OLLI BuddyOS cung cấp>
-# không bắt buộc, để trống = không gửi cho thiết bị
-sample.refreshToken=<refresh token>
-sample.expiresIn=<thời gian sống của access token tính bằng giây, ví dụ 3600>
-sample.tokenType=<ví dụ Bearer>
+# Platform API, mặc định https://staging.api.platform.buddyos.ai
+sample.api.baseUrl=<url của platform API>
+# "Continue with Google": OAuth Web client ID của Google Cloud project của platform
+sample.google.webClientId=<web client id>.apps.googleusercontent.com
 ```
+
+   Đăng nhập Google cần thêm, trong cùng Google Cloud project, một Android OAuth client với package
+   `ai.olli.devicesetup.sample` và SHA-1 của key ký app.
 
 2. Build và cài đặt:
 
