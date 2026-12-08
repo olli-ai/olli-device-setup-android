@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.7`
+- Artifact: `ai.olli:olli-device-setup:1.0.8`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Tài liệu API: [api.vi.html](https://olli-ai.github.io/olli-device-setup-android/api.vi.html), Tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/).
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.7")
+    implementation("ai.olli:olli-device-setup:1.0.8")
 }
 ```
 
@@ -202,10 +202,12 @@ lifecycleScope.launch {
     }
 
     // 4. Gửi thông tin Wifi + server. Khi thành công, SDK tự ngắt kết nối.
-    // refreshToken, expiresIn, tokenType không bắt buộc (null = không gửi cho thiết bị).
+    // Không bắt buộc (null = không gửi cho thiết bị): refreshToken, serialNumber, applicationId, expiresAt, voiceUrl.
+    // streamUrl cũng không bắt buộc: null = gửi mqttUrl làm stream URL.
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
-        accessToken = accessToken, refreshToken = refreshToken, expiresIn = expiresIn, tokenType = tokenType,
+        accessToken = accessToken, refreshToken = refreshToken, expiresAt = expiresAt,
+        streamUrl = streamUrl, voiceUrl = voiceUrl, serialNumber = serialNumber, applicationId = applicationId,
         timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
         environment = "production", dateTime = "2026.12.08-10:30:00",
     )
@@ -252,8 +254,8 @@ Timeout mặc định (ms):
 ### Thiết bị nhận được gì (bước 4)
 
 `setupDevice` / `changeWifi` gửi các giá trị sau của `OlliSetupInput` cho thiết bị (qua BLE hoặc Wifi
-của thiết bị, được SDK mã hoá). Giá trị không bắt buộc mà là `null` thì không được gửi, nên firmware cũ
-vẫn chạy bình thường.
+của thiết bị, được SDK mã hoá). Giá trị không bắt buộc mà là `null` thì không được gửi (trừ `streamUrl`,
+được thay bằng `mqttUrl`), nên firmware cũ vẫn chạy bình thường.
 
 | Giá trị | Kiểu | Bắt buộc | Thiết bị dùng để |
 |---|---|---|---|
@@ -261,8 +263,11 @@ vẫn chạy bình thường.
 | `mqttUrl` | `String` | có | Server MQTT/stream mà thiết bị kết nối tới. |
 | `accessToken` | `String` | có | Đăng ký thiết bị với server cho người dùng này. |
 | `refreshToken` | `String?` | không (từ 1.0.6) | Lấy access token mới khi `accessToken` hết hạn. |
-| `expiresIn` | `Long?` | không (từ 1.0.7) | Thời gian sống của `accessToken`, tính bằng giây (ví dụ `3600`). |
-| `tokenType` | `String?` | không (từ 1.0.7) | Loại của `accessToken`, ví dụ `"Bearer"`. |
+| `expiresAt` | `String?` | không (từ 1.0.8) | Thời điểm hết hạn của `accessToken`. |
+| `streamUrl` | `String?` | không (từ 1.0.8) | URL server stream; dùng `mqttUrl` khi là `null`. |
+| `voiceUrl` | `String?` | không (từ 1.0.8) | URL server voice. |
+| `serialNumber` | `String?` | không (từ 1.0.8) | Số serial của thiết bị. |
+| `applicationId` | `String?` | không (từ 1.0.8) | Application id. |
 | `mqttToken` | `String` | có | Xác thực với server MQTT. |
 | `environment` | `String` | có | Tên môi trường server. |
 | `timezone`, `language` | `String` | có | Cài đặt thiết bị, ví dụ `Asia/Ho_Chi_Minh`, `vi-VN`. |

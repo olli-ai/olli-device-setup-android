@@ -290,10 +290,13 @@ public final class ai.olli.devicesetup.model.OlliDevice {
 }
 
 public final class ai.olli.devicesetup.model.OlliSetupInput {
-  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.Long, java.lang.String);
-  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.Long, java.lang.String, int, kotlin.jvm.internal.DefaultConstructorMarker);
-  public static ai.olli.devicesetup.model.OlliSetupInput copy$default(ai.olli.devicesetup.model.OlliSetupInput, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.Long, java.lang.String, int, java.lang.Object);
-  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.Long);
+  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public static ai.olli.devicesetup.model.OlliSetupInput copy$default(ai.olli.devicesetup.model.OlliSetupInput, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, java.lang.Object);
+  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
   public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
   public ai.olli.devicesetup.model.OlliSetupInput(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
   public final java.lang.String getMqttUrl();
@@ -306,8 +309,11 @@ public final class ai.olli.devicesetup.model.OlliSetupInput {
   public final java.lang.String getEnvironment();
   public final java.lang.String getDateTime();
   public final java.lang.String getRefreshToken();
-  public final java.lang.Long getExpiresIn();
-  public final java.lang.String getTokenType();
+  public final java.lang.String getStreamUrl();
+  public final java.lang.String getSerialNumber();
+  public final java.lang.String getApplicationId();
+  public final java.lang.String getExpiresAt();
+  public final java.lang.String getVoiceUrl();
   public java.lang.String toString();
   public final java.lang.String component1();
   public final java.lang.String component2();
@@ -319,9 +325,12 @@ public final class ai.olli.devicesetup.model.OlliSetupInput {
   public final java.lang.String component8();
   public final java.lang.String component9();
   public final java.lang.String component10();
-  public final java.lang.Long component11();
+  public final java.lang.String component11();
   public final java.lang.String component12();
-  public final ai.olli.devicesetup.model.OlliSetupInput copy(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.Long, java.lang.String);
+  public final java.lang.String component13();
+  public final java.lang.String component14();
+  public final java.lang.String component15();
+  public final ai.olli.devicesetup.model.OlliSetupInput copy(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
   public int hashCode();
   public boolean equals(java.lang.Object);
 }

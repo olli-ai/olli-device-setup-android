@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.7`
+- Artifact: `ai.olli:olli-device-setup:1.0.8`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - API guide: [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), Dokka reference: [website](https://olli-ai.github.io/olli-device-setup-android/).
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.7")
+    implementation("ai.olli:olli-device-setup:1.0.8")
 }
 ```
 
@@ -203,10 +203,12 @@ lifecycleScope.launch {
     }
 
     // 4. Send Wifi credentials + server info. On success the SDK disconnects by itself.
-    // refreshToken, expiresIn, tokenType are optional (null = not sent to the device).
+    // Optional (null = not sent to the device): refreshToken, serialNumber, applicationId, expiresAt, voiceUrl.
+    // streamUrl is optional too: null = mqttUrl is sent as the stream URL.
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
-        accessToken = accessToken, refreshToken = refreshToken, expiresIn = expiresIn, tokenType = tokenType,
+        accessToken = accessToken, refreshToken = refreshToken, expiresAt = expiresAt,
+        streamUrl = streamUrl, voiceUrl = voiceUrl, serialNumber = serialNumber, applicationId = applicationId,
         timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
         environment = "production", dateTime = "2026.12.08-10:30:00",
     )
@@ -256,8 +258,8 @@ Default timeouts:
 ### What the device receives (step 4)
 
 `setupDevice` / `changeWifi` send these `OlliSetupInput` values to the device (over BLE or the device
-Wifi, encrypted by the SDK). Optional values that are `null` are not sent at all, so older firmware
-keeps working.
+Wifi, encrypted by the SDK). Optional values that are `null` are not sent at all (except `streamUrl`,
+replaced by `mqttUrl`), so older firmware keeps working.
 
 | Value | Type | Required | What the device does with it |
 |---|---|---|---|
@@ -265,8 +267,11 @@ keeps working.
 | `mqttUrl` | `String` | yes | MQTT/stream server it connects to. |
 | `accessToken` | `String` | yes | Registers itself with the server for this user. |
 | `refreshToken` | `String?` | no (1.0.6+) | Gets a new access token when `accessToken` expires. |
-| `expiresIn` | `Long?` | no (1.0.7+) | Lifetime of `accessToken`, in seconds (for example `3600`). |
-| `tokenType` | `String?` | no (1.0.7+) | Type of `accessToken`, for example `"Bearer"`. |
+| `expiresAt` | `String?` | no (1.0.8+) | Expiry time of `accessToken`. |
+| `streamUrl` | `String?` | no (1.0.8+) | Stream server URL; `mqttUrl` is used when `null`. |
+| `voiceUrl` | `String?` | no (1.0.8+) | Voice server URL. |
+| `serialNumber` | `String?` | no (1.0.8+) | Device serial number. |
+| `applicationId` | `String?` | no (1.0.8+) | Application id. |
 | `mqttToken` | `String` | yes | Authenticates to the MQTT server. |
 | `environment` | `String` | yes | Server environment name. |
 | `timezone`, `language` | `String` | yes | Device settings, for example `Asia/Ho_Chi_Minh`, `vi-VN`. |

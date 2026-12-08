@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.8 - 2026-12-08
+
+- New optional `OlliSetupInput` values (all `String?`, default `null`), sent to the device in step 4
+  (`setupDevice` / `changeWifi`):
+  - `streamUrl`: stream server URL. When `null`, `mqttUrl` is sent in its place, as before.
+  - `serialNumber`: device serial number.
+  - `applicationId`: application id.
+  - `expiresAt`: expiry time of `accessToken`.
+  - `voiceUrl`: voice server URL.
+
+  Except `streamUrl`, each one is not sent at all when `null`.
+- **Breaking:** `OlliSetupInput.expiresIn` and `OlliSetupInput.tokenType` (added in 1.0.7) are
+  removed and no longer sent to the device. Remove them from your code (use `expiresAt` for the
+  access token expiry). The 9- and 10-argument constructors (up to `refreshToken`) are unchanged;
+  `copy(...)` changed, so binaries calling it must be rebuilt.
+
 ## 1.0.7 - 2026-12-08
 
 - `OlliSetupInput.expiresIn` (`Long?`, lifetime of `accessToken` in seconds) and
