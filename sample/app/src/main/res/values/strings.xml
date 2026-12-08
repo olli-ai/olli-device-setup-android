@@ -18,6 +18,9 @@
     <string name="hint_mqtt_url">MQTT url</string>
     <string name="hint_access_token">Access token</string>
     <string name="hint_mqtt_token">MQTT token</string>
+    <string name="hint_refresh_token">Refresh token (optional)</string>
+    <string name="hint_expires_in">Expires in, seconds (optional)</string>
+    <string name="hint_token_type">Token type, e.g. Bearer (optional)</string>
     <string name="hint_environment">Environment</string>
     <string name="action_scan">Scan devices</string>
     <string name="action_connect">Connect</string>

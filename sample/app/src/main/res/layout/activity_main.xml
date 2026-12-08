@@ -295,6 +295,25 @@
                 android:importantForAutofill="no" />
 
             <EditText
+                android:id="@+id/refreshToken"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_refresh_token"
+                android:importantForAutofill="no" />
+
+            <EditText
+                android:id="@+id/expiresIn"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_expires_in"
+                android:importantForAutofill="no"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/tokenType"
+                style="@style/Sample.Field"
+                android:hint="@string/hint_token_type"
+                android:importantForAutofill="no" />
+
+            <EditText
                 android:id="@+id/mqttToken"
                 style="@style/Sample.Field"
                 android:hint="@string/hint_mqtt_token"

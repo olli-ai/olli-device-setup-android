@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.6`
+- Artifact: `ai.olli:olli-device-setup:1.0.7`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Tài liệu API: [api.vi.html](https://olli-ai.github.io/olli-device-setup-android/api.vi.html), Tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/).
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.6")
+    implementation("ai.olli:olli-device-setup:1.0.7")
 }
 ```
 
@@ -202,12 +202,12 @@ lifecycleScope.launch {
     }
 
     // 4. Gửi thông tin Wifi + server. Khi thành công, SDK tự ngắt kết nối.
-    // refreshToken không bắt buộc (null = không gửi): thiết bị dùng nó để lấy access token mới khi accessToken hết hạn.
+    // refreshToken, expiresIn, tokenType không bắt buộc (null = không gửi cho thiết bị).
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
-        accessToken = accessToken, refreshToken = refreshToken,
+        accessToken = accessToken, refreshToken = refreshToken, expiresIn = expiresIn, tokenType = tokenType,
         timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
-        environment = "production", dateTime = "2026.12.04-10:30:00",
+        environment = "production", dateTime = "2026.12.08-10:30:00",
     )
     when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
         is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
@@ -248,6 +248,25 @@ Timeout mặc định (ms):
 | 2. `connect` | 10000 | 10000 (Android 11+), 50000 (Android 10 trở xuống) |
 | 3. `getWifiList` | 10000 | 10000 |
 | 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+
+### Thiết bị nhận được gì (bước 4)
+
+`setupDevice` / `changeWifi` gửi các giá trị sau của `OlliSetupInput` cho thiết bị (qua BLE hoặc Wifi
+của thiết bị, được SDK mã hoá). Giá trị không bắt buộc mà là `null` thì không được gửi, nên firmware cũ
+vẫn chạy bình thường.
+
+| Giá trị | Kiểu | Bắt buộc | Thiết bị dùng để |
+|---|---|---|---|
+| `ssid`, `password` | `String` | có | Kết nối vào mạng Wifi này (`""` nếu mạng không mật khẩu). |
+| `mqttUrl` | `String` | có | Server MQTT/stream mà thiết bị kết nối tới. |
+| `accessToken` | `String` | có | Đăng ký thiết bị với server cho người dùng này. |
+| `refreshToken` | `String?` | không (từ 1.0.6) | Lấy access token mới khi `accessToken` hết hạn. |
+| `expiresIn` | `Long?` | không (từ 1.0.7) | Thời gian sống của `accessToken`, tính bằng giây (ví dụ `3600`). |
+| `tokenType` | `String?` | không (từ 1.0.7) | Loại của `accessToken`, ví dụ `"Bearer"`. |
+| `mqttToken` | `String` | có | Xác thực với server MQTT. |
+| `environment` | `String` | có | Tên môi trường server. |
+| `timezone`, `language` | `String` | có | Cài đặt thiết bị, ví dụ `Asia/Ho_Chi_Minh`, `vi-VN`. |
+| `dateTime` | `String` | có | Đặt đồng hồ, định dạng `yyyy.MM.dd-HH:mm:ss`. |
 
 ### Lắng nghe kết nối
 
@@ -423,6 +442,10 @@ sample.ble.connectWifiUuid=<do OLLI BuddyOS cung cấp>
 sample.mqttUrl=<MQTT url do OLLI BuddyOS cung cấp>
 sample.accessToken=<access token do OLLI BuddyOS cung cấp>
 sample.mqttToken=<MQTT token do OLLI BuddyOS cung cấp>
+# không bắt buộc, để trống = không gửi cho thiết bị
+sample.refreshToken=<refresh token>
+sample.expiresIn=<thời gian sống của access token tính bằng giây, ví dụ 3600>
+sample.tokenType=<ví dụ Bearer>
 ```
 
 2. Build và cài đặt:

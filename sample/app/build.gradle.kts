@@ -16,6 +16,9 @@ plugins {
 //   sample.mqttUrl=...                step 4 defaults
 //   sample.accessToken=...
 //   sample.mqttToken=...
+//   sample.refreshToken=...           optional (empty = not sent)
+//   sample.expiresIn=...              optional, seconds
+//   sample.tokenType=...              optional, e.g. Bearer
 val localProps = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
@@ -42,6 +45,9 @@ android {
         buildConfigField("String", "DEFAULT_MQTT_URL", localString("sample.mqttUrl", "mqtts://mqtt.example.com:8883"))
         buildConfigField("String", "DEFAULT_ACCESS_TOKEN", localString("sample.accessToken"))
         buildConfigField("String", "DEFAULT_MQTT_TOKEN", localString("sample.mqttToken"))
+        buildConfigField("String", "DEFAULT_REFRESH_TOKEN", localString("sample.refreshToken"))
+        buildConfigField("String", "DEFAULT_EXPIRES_IN", localString("sample.expiresIn"))
+        buildConfigField("String", "DEFAULT_TOKEN_TYPE", localString("sample.tokenType"))
     }
 
     buildTypes {
@@ -65,7 +71,7 @@ android {
 }
 
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.6")
+    implementation("ai.olli:olli-device-setup:1.0.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")

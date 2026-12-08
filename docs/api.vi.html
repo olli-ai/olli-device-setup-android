@@ -99,7 +99,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">Tài liệu API · v1.0.6</div>
+  <div class="ver">Tài liệu API · v1.0.7</div>
   <div class="lang"><a href="api.html">English</a><a class="on" href="api.vi.html">Tiếng Việt</a><a href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="Tìm API… (vd. connect, BUSY)">
   <div id="toc">
@@ -160,7 +160,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>Tài liệu API – Olli Device Setup SDK cho Android</h1>
 <p class="lead">Toàn bộ API public của SDK, viết lại cho dễ đọc: mỗi hàm có chữ ký Kotlin và Java, bảng tham số (kiểu, mặc định, bắt buộc hay không), giá trị trả về, lỗi có thể gặp và ví dụ.</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.0.6</code></span>
+  <span><code>ai.olli:olli-device-setup:1.0.7</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ hoặc Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.vi.md">Hướng dẫn tích hợp (README)</a>
@@ -259,7 +259,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">thuộc tính</span></h3>
-<p>Phiên bản SDK, ví dụ <code>"1.0.6"</code>. Hữu ích để ghi vào log / báo lỗi.</p>
+<p>Phiên bản SDK, ví dụ <code>"1.0.7"</code>. Hữu ích để ghi vào log / báo lỗi.</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -656,7 +656,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
 <p>Hằng số: <code>OlliWifiNetwork.SECURITY_OPEN</code> (mạng không mật khẩu), <code>OlliWifiNetwork.SECURITY_SECURED</code> (mạng cần mật khẩu).</p>
 
 <h2 id="OlliSetupInput">OlliSetupInput <span class="tag cls">data class</span></h2>
-<p><code>ai.olli.devicesetup.model</code> — dữ liệu gửi cho thiết bị ở bước 4 để thiết bị vào Wifi và đăng ký với server. Tất cả đều là <code>String</code> và bắt buộc, trừ <code>refreshToken</code> (không bắt buộc). <code>toString()</code> ẩn các giá trị bí mật nên an toàn khi ghi log.</p>
+<p><code>ai.olli.devicesetup.model</code> — dữ liệu gửi cho thiết bị ở bước 4 để thiết bị vào Wifi và đăng ký với server. Tất cả đều là <code>String</code> và bắt buộc, trừ <code>refreshToken</code>, <code>expiresIn</code> (<code>Long?</code>) và <code>tokenType</code> (không bắt buộc). <code>toString()</code> ẩn các giá trị bí mật nên an toàn khi ghi log.</p>
 <table>
   <tr><th>Thuộc tính</th><th>Mô tả</th><th>Ví dụ</th></tr>
   <tr><td><code>mqttUrl</code></td><td>URL server MQTT/stream mà thiết bị kết nối tới.</td><td>—</td></tr>
@@ -669,6 +669,8 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>environment</code></td><td>Tên môi trường server.</td><td>—</td></tr>
   <tr><td><code>dateTime</code></td><td>Ngày giờ hiện tại để đặt đồng hồ thiết bị, định dạng <code>yyyy.MM.dd-HH:mm:ss</code>.</td><td><code>"2026.12.02-10:30:00"</code></td></tr>
   <tr><td><code>refreshToken</code></td><td><span class="opt">Không bắt buộc, mặc định <code>null</code> (từ 1.0.6).</span> Refresh token: thiết bị dùng để lấy access token mới khi <code>accessToken</code> hết hạn. Không gửi cho thiết bị khi là <code>null</code>.</td><td>—</td></tr>
+  <tr><td><code>expiresIn</code></td><td><span class="opt">Không bắt buộc, mặc định <code>null</code> (từ 1.0.7).</span> Thời gian sống của <code>accessToken</code>, tính bằng giây (<code>Long?</code>). Không gửi cho thiết bị khi là <code>null</code>.</td><td><code>3600L</code></td></tr>
+  <tr><td><code>tokenType</code></td><td><span class="opt">Không bắt buộc, mặc định <code>null</code> (từ 1.0.7).</span> Loại của <code>accessToken</code>. Không gửi cho thiết bị khi là <code>null</code>.</td><td><code>"Bearer"</code></td></tr>
 </table>
 <pre><span class="k">val</span> input = OlliSetupInput(
     mqttUrl = MQTT_URL,
@@ -676,13 +678,15 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
     password = wifiPassword,              <span class="c">// "" nếu !wifi.isSecured</span>
     accessToken = userAccessToken,
     refreshToken = userRefreshToken,      <span class="c">// không bắt buộc, null = không gửi</span>
+    expiresIn = 3600L,                    <span class="c">// không bắt buộc, giây; null = không gửi</span>
+    tokenType = <span class="s">"Bearer"</span>,                 <span class="c">// không bắt buộc, null = không gửi</span>
     timezone = TimeZone.getDefault().id,
     language = <span class="s">"vi-VN"</span>,
     mqttToken = mqttToken,
     environment = ENVIRONMENT,
     dateTime = SimpleDateFormat(<span class="s">"yyyy.MM.dd-HH:mm:ss"</span>, Locale.US).format(Date()),
 )</pre>
-<p class="opt">Java: <code>new OlliSetupInput(mqttUrl, ssid, password, accessToken, timezone, language, mqttToken, environment, dateTime)</code> — đúng thứ tự này; thêm <code>refreshToken</code> làm tham số thứ 10 (hoặc <code>null</code>).</p>
+<p class="opt">Java: <code>new OlliSetupInput(mqttUrl, ssid, password, accessToken, timezone, language, mqttToken, environment, dateTime)</code> — đúng thứ tự này; sau đó (không bắt buộc) <code>refreshToken</code>, <code>expiresIn</code> (<code>Long</code>), <code>tokenType</code> làm tham số thứ 10–12 (hoặc <code>null</code>).</p>
 
 <h2 id="OlliSetupResult">OlliSetupResult <span class="tag cls">data class</span></h2>
 <p><code>ai.olli.devicesetup.model</code> — kết quả khi <code>setupDevice</code> thành công.</p>
@@ -771,7 +775,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">App sample</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK cho Android · Tài liệu API v1.0.6 · Mã nguồn đóng, độc quyền.</footer>
+<footer>Olli Device Setup SDK cho Android · Tài liệu API v1.0.7 · Mã nguồn đóng, độc quyền.</footer>
 </main>
 </div>
 

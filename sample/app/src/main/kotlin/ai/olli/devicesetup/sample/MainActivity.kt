@@ -94,6 +94,9 @@ class MainActivity : ComponentActivity() {
             binding.prefix.setText(BuildConfig.DEFAULT_DEVICE_PREFIX)
             binding.mqttUrl.setText(BuildConfig.DEFAULT_MQTT_URL)
             binding.accessToken.setText(BuildConfig.DEFAULT_ACCESS_TOKEN)
+            binding.refreshToken.setText(BuildConfig.DEFAULT_REFRESH_TOKEN)
+            binding.expiresIn.setText(BuildConfig.DEFAULT_EXPIRES_IN)
+            binding.tokenType.setText(BuildConfig.DEFAULT_TOKEN_TYPE)
             binding.mqttToken.setText(BuildConfig.DEFAULT_MQTT_TOKEN)
         }
         binding.btnResetOptions.setOnClickListener {
@@ -335,6 +338,10 @@ class MainActivity : ComponentActivity() {
             mqttToken = binding.mqttToken.text.toString(),
             environment = binding.environment.text.toString(),
             dateTime = SimpleDateFormat("yyyy.MM.dd-HH:mm:ss", Locale.US).format(Date()),
+            // Optional: empty field = null = not sent to the device.
+            refreshToken = binding.refreshToken.text.toString().trim().ifEmpty { null },
+            expiresIn = binding.expiresIn.text.toString().trim().toLongOrNull(),
+            tokenType = binding.tokenType.text.toString().trim().ifEmpty { null },
         )
         runStep(
             action = binding.actionSetup, stepName = getString(R.string.step4), loading = R.string.loading_setup,

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.7 - 2026-12-08
+
+- `OlliSetupInput.expiresIn` (`Long?`, lifetime of `accessToken` in seconds) and
+  `OlliSetupInput.tokenType` (`String?`, for example `Bearer`), both optional with default `null`:
+  sent to the device in step 4 (`setupDevice` / `changeWifi`) next to `accessToken` and
+  `refreshToken`. Each one is not sent at all when `null`. The 1.0.x constructors are kept;
+  `copy(...)` gained the two parameters (Kotlin sources still compile; binaries calling `copy` must
+  be rebuilt).
+
 ## 1.0.6 - 2026-12-04
 
 - `OlliSetupInput.refreshToken` (optional, default `null`): sent to the device in step 4

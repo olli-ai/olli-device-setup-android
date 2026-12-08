@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.6`
+- Artifact: `ai.olli:olli-device-setup:1.0.7`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - API guide: [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), Dokka reference: [website](https://olli-ai.github.io/olli-device-setup-android/).
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.6")
+    implementation("ai.olli:olli-device-setup:1.0.7")
 }
 ```
 
@@ -203,12 +203,12 @@ lifecycleScope.launch {
     }
 
     // 4. Send Wifi credentials + server info. On success the SDK disconnects by itself.
-    // refreshToken is optional (null = not sent): the device uses it to get a new access token when accessToken expires.
+    // refreshToken, expiresIn, tokenType are optional (null = not sent to the device).
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
-        accessToken = accessToken, refreshToken = refreshToken,
+        accessToken = accessToken, refreshToken = refreshToken, expiresIn = expiresIn, tokenType = tokenType,
         timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
-        environment = "production", dateTime = "2026.12.04-10:30:00",
+        environment = "production", dateTime = "2026.12.08-10:30:00",
     )
     when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
         is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
@@ -252,6 +252,25 @@ Default timeouts:
   send the user back to step 2 when the device was lost. It is `false` after a successful `setupDevice`
   (the SDK disconnects by itself).
 - Connection events (connected / lost): see [Connection listener](#connection-listener).
+
+### What the device receives (step 4)
+
+`setupDevice` / `changeWifi` send these `OlliSetupInput` values to the device (over BLE or the device
+Wifi, encrypted by the SDK). Optional values that are `null` are not sent at all, so older firmware
+keeps working.
+
+| Value | Type | Required | What the device does with it |
+|---|---|---|---|
+| `ssid`, `password` | `String` | yes | Joins this Wifi network (`""` password for an open network). |
+| `mqttUrl` | `String` | yes | MQTT/stream server it connects to. |
+| `accessToken` | `String` | yes | Registers itself with the server for this user. |
+| `refreshToken` | `String?` | no (1.0.6+) | Gets a new access token when `accessToken` expires. |
+| `expiresIn` | `Long?` | no (1.0.7+) | Lifetime of `accessToken`, in seconds (for example `3600`). |
+| `tokenType` | `String?` | no (1.0.7+) | Type of `accessToken`, for example `"Bearer"`. |
+| `mqttToken` | `String` | yes | Authenticates to the MQTT server. |
+| `environment` | `String` | yes | Server environment name. |
+| `timezone`, `language` | `String` | yes | Device settings, for example `Asia/Ho_Chi_Minh`, `vi-VN`. |
+| `dateTime` | `String` | yes | Sets its clock, format `yyyy.MM.dd-HH:mm:ss`. |
 
 ### Connection listener
 
@@ -428,6 +447,10 @@ sample.ble.connectWifiUuid=<from OLLI BuddyOS>
 sample.mqttUrl=<MQTT url from OLLI BuddyOS>
 sample.accessToken=<access token from OLLI BuddyOS>
 sample.mqttToken=<MQTT token from OLLI BuddyOS>
+# optional, empty = not sent to the device
+sample.refreshToken=<refresh token>
+sample.expiresIn=<access token lifetime in seconds, e.g. 3600>
+sample.tokenType=<e.g. Bearer>
 ```
 
 2. Build and install:

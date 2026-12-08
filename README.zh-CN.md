@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.6`
+- Artifact：`ai.olli:olli-device-setup:1.0.7`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - API 文档：[api.zh-CN.html](https://olli-ai.github.io/olli-device-setup-android/api.zh-CN.html)，Dokka 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)。
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.6")
+    implementation("ai.olli:olli-device-setup:1.0.7")
 }
 ```
 
@@ -195,12 +195,12 @@ lifecycleScope.launch {
     }
 
     // 4. 发送 Wi-Fi 凭据和服务器信息。成功后 SDK 会自动断开连接。
-    // refreshToken 可选（null = 不发送）：accessToken 过期时设备用它获取新的 access token。
+    // refreshToken、expiresIn、tokenType 可选（null = 不发送给设备）。
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
-        accessToken = accessToken, refreshToken = refreshToken,
+        accessToken = accessToken, refreshToken = refreshToken, expiresIn = expiresIn, tokenType = tokenType,
         timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
-        environment = "production", dateTime = "2026.12.04-10:30:00",
+        environment = "production", dateTime = "2026.12.08-10:30:00",
     )
     when (val r = OlliDeviceSetup.setupDevice(input, connectWifiUuid = CONNECT_WIFI_UUID)) {
         is OlliResult.Success -> showDone(r.data.deviceId, r.data.serialNumber)
@@ -239,6 +239,24 @@ override fun onDestroy() {
 | 2. `connect` | 10000 | 10000（Android 11+），50000（Android 10 及以下） |
 | 3. `getWifiList` | 10000 | 10000 |
 | 4. `setupDevice` / `changeWifi` | 60000 | 60000 |
+
+### 设备收到的内容（第 4 步）
+
+`setupDevice` / `changeWifi` 会把以下 `OlliSetupInput` 值发送给设备（通过 BLE 或设备 Wi-Fi，由 SDK 加密）。
+可选值为 `null` 时不会发送，因此旧固件仍可正常工作。
+
+| 值 | 类型 | 必填 | 设备用途 |
+|---|---|---|---|
+| `ssid`、`password` | `String` | 是 | 连接该 Wi-Fi 网络（无密码网络为 `""`）。 |
+| `mqttUrl` | `String` | 是 | 设备连接的 MQTT/stream 服务器。 |
+| `accessToken` | `String` | 是 | 以该用户身份向服务器注册设备。 |
+| `refreshToken` | `String?` | 否（1.0.6 起） | `accessToken` 过期时获取新的 access token。 |
+| `expiresIn` | `Long?` | 否（1.0.7 起） | `accessToken` 的有效期（秒），例如 `3600`。 |
+| `tokenType` | `String?` | 否（1.0.7 起） | `accessToken` 的类型，例如 `"Bearer"`。 |
+| `mqttToken` | `String` | 是 | 向 MQTT 服务器认证。 |
+| `environment` | `String` | 是 | 服务器环境名称。 |
+| `timezone`、`language` | `String` | 是 | 设备设置，例如 `Asia/Ho_Chi_Minh`、`vi-VN`。 |
+| `dateTime` | `String` | 是 | 设置设备时钟，格式 `yyyy.MM.dd-HH:mm:ss`。 |
 
 ### 连接监听器
 
@@ -409,6 +427,10 @@ sample.ble.connectWifiUuid=<由 OLLI BuddyOS 提供>
 sample.mqttUrl=<由 OLLI BuddyOS 提供的 MQTT url>
 sample.accessToken=<由 OLLI BuddyOS 提供的 access token>
 sample.mqttToken=<由 OLLI BuddyOS 提供的 MQTT token>
+# 可选，留空 = 不发送给设备
+sample.refreshToken=<refresh token>
+sample.expiresIn=<access token 有效期（秒），例如 3600>
+sample.tokenType=<例如 Bearer>
 ```
 
 2. 编译并安装：
