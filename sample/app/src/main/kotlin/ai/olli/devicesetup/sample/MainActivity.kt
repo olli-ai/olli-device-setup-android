@@ -12,47 +12,48 @@ import ai.olli.devicesetup.model.OlliBleConfig
 import ai.olli.devicesetup.model.OlliSetupInput
 import ai.olli.devicesetup.model.OlliWifiNetwork
 import ai.olli.devicesetup.sample.databinding.ActivityMainBinding
+import ai.olli.devicesetup.sample.databinding.ItemRowBinding
+import ai.olli.devicesetup.sample.databinding.ItemWifiBinding
+import ai.olli.devicesetup.sample.databinding.ViewStepActionBinding
+import ai.olli.devicesetup.sample.databinding.ViewStepOptionsBinding
+import ai.olli.devicesetup.sample.net.DebugNotifications
+import ai.olli.devicesetup.sample.net.Redact
 import ai.olli.devicesetup.sample.onboarding.OnboardingApi
 import ai.olli.devicesetup.sample.onboarding.OnboardingException
 import ai.olli.devicesetup.sample.onboarding.OnboardingStore
 import ai.olli.devicesetup.sample.org.OrganizationStore
 import ai.olli.devicesetup.sample.ui.attachClearButton
-import ai.olli.devicesetup.sample.net.DebugNotifications
-import ai.olli.devicesetup.sample.databinding.ItemRowBinding
-import ai.olli.devicesetup.sample.databinding.ItemWifiBinding
-import ai.olli.devicesetup.sample.databinding.ViewStepActionBinding
-import ai.olli.devicesetup.sample.databinding.ViewStepOptionsBinding
 import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.os.Build
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Rect
+import android.os.Build
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.Spanned
-import android.text.style.ForegroundColorSpan
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
+import android.text.style.ForegroundColorSpan
 import android.view.MotionEvent
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageButton
-import androidx.core.view.WindowCompat
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import com.chuckerteam.chucker.api.Chucker
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.chuckerteam.chucker.api.Chucker
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -159,12 +160,14 @@ class MainActivity : ComponentActivity() {
         setLoading(null, null)
         binding.btnDisconnect.setOnClickListener {
             OlliDeviceSetup.disconnect()
+            connected = false
             print("Disconnected")
         }
         binding.btnClearLog.setOnClickListener { binding.log.text = "" }
         binding.btnShareLog.setOnClickListener { LogShare.share(this, binding.log.text) }
         // SDK log: every stage of every step, so a failure shows exactly where the flow stopped.
         (application as SampleApp).sdkLogSink = ::printSdkLog
+        (application as SampleApp).deviceTrafficSink = ::print
         // Chucker UI with the Wifi-mode device requests (debug builds; no-op in release).
         binding.btnHttpInspector.isVisible = BuildConfig.DEBUG
         binding.btnHttpInspector.setOnClickListener { startActivity(Chucker.getLaunchIntent(this)) }
@@ -172,11 +175,14 @@ class MainActivity : ComponentActivity() {
         val saved = savedInstanceState?.getString(KEY_TYPE)?.let(OlliConnectionType::valueOf)
         renderType(saved ?: OlliConnectionType.BLUETOOTH)
         if (savedInstanceState == null) fillDefaultOptions()
+        // Rotation...: the SDK keeps the connection, keep the button states.
+        connected = savedInstanceState?.getBoolean(KEY_CONNECTED) == true
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(KEY_TYPE, type.name)
+        outState.putBoolean(KEY_CONNECTED, connected)
     }
 
     /**
@@ -184,6 +190,16 @@ class MainActivity : ComponentActivity() {
      * running: by its result (DEVICE_DISCONNECTED) and by the connection listener. Reset by every connect.
      */
     private var connectionLostShown = false
+
+    /**
+     * The app is connected to a device (step 2 succeeded, no loss / disconnect since). Not connected:
+     * "Connect" enabled, steps 3-4 disabled. Connected: "Connect" disabled, steps 3-4 enabled.
+     */
+    private var connected = false
+        set(value) {
+            field = value
+            if (::binding.isInitialized) setLoading(runningAction, null)
+        }
 
     /**
      * Connection events from the SDK (main thread). A loss while a step runs is already reported by
@@ -196,6 +212,7 @@ class MainActivity : ComponentActivity() {
 
         override fun onConnectionLost(deviceName: String, type: OlliConnectionType, reason: String) {
             print("Connection to $deviceName lost: $reason")
+            connected = false
             if (runningAction == null) {
                 onConnectionLost(
                     getString(R.string.step_idle),
@@ -209,6 +226,7 @@ class MainActivity : ComponentActivity() {
         OlliDeviceSetup.removeConnectionListener(connectionListener)
         val app = application as SampleApp
         if (app.sdkLogSink == ::printSdkLog) app.sdkLogSink = null
+        if (app.deviceTrafficSink == ::print) app.deviceTrafficSink = null
         if (isFinishing) OlliDeviceSetup.disconnect()
         super.onDestroy()
     }
@@ -380,7 +398,6 @@ class MainActivity : ComponentActivity() {
             listOf(
                 prefix to prefixClear, deviceName to deviceNameClear, apPassword to apPasswordClear,
                 ssid to ssidClear, wifiPassword to wifiPasswordClear,
-                streamUrl to streamUrlClear, serialNumber to serialNumberClear,
                 language to languageClear, timezone to timezoneClear, dateTime to dateTimeClear,
             )
         }
@@ -392,7 +409,7 @@ class MainActivity : ComponentActivity() {
             listOf(
                 ssid to ssidCopy, wifiPassword to wifiPasswordCopy, mqttUrl to mqttUrlCopy,
                 accessToken to accessTokenCopy, refreshToken to refreshTokenCopy, expiresAt to expiresAtCopy,
-                streamUrl to streamUrlCopy, voiceUrl to voiceUrlCopy, serialNumber to serialNumberCopy,
+                voiceUrl to voiceUrlCopy, serialNumber to serialNumberCopy,
                 applicationId to applicationIdCopy, mqttToken to mqttTokenCopy, environment to environmentCopy,
                 language to languageCopy, timezone to timezoneCopy, dateTime to dateTimeCopy,
             )
@@ -402,13 +419,17 @@ class MainActivity : ComponentActivity() {
     private val fieldButtons by lazy { clearButtons.map { it.second } + copyButtons.map { it.second } }
 
     private fun setupFieldButtons() {
-        clearButtons.forEach { (field, button) -> field.attachClearButton(button) }
+        // Wifi SSID / password (step 4): the clear button is always shown.
+        val alwaysShown = setOf(binding.ssid, binding.wifiPassword)
+        clearButtons.forEach { (field, button) -> field.attachClearButton(button, alwaysVisible = field in alwaysShown) }
         copyButtons.forEach { (field, button) -> button.setOnClickListener { copyField(field) } }
     }
 
-    /** Copies the field's text; the toast names the field (its hint). Passwords are marked sensitive. */
+    /** Copies the field's text; the toast names the field (its title). Passwords are marked sensitive. */
     private fun copyField(field: EditText) {
-        val name = field.hint?.toString().orEmpty()
+        // Name in the toast: the field's title ("<id>Label"), else its hint.
+        val labelId = resources.getIdentifier(resources.getResourceEntryName(field.id) + "Label", "id", packageName)
+        val name = (findViewById<android.widget.TextView>(labelId)?.text ?: field.hint)?.toString().orEmpty()
         val text = field.text.toString()
         if (text.isEmpty()) {
             Toast.makeText(this, getString(R.string.copy_empty, name), Toast.LENGTH_SHORT).show()
@@ -431,6 +452,7 @@ class MainActivity : ComponentActivity() {
         if (newType == type) return
         // A connection belongs to one type: switching closes it and clears the previous results.
         OlliDeviceSetup.disconnect()
+        connected = false
         binding.devices.removeAllViews()
         binding.wifiList.removeAllViews()
         actions.forEach { it.status.isVisible = false }
@@ -459,6 +481,15 @@ class MainActivity : ComponentActivity() {
         runStep(
             action = binding.actionScan, stepName = getString(R.string.step1), loading = R.string.loading_scan,
             before = { binding.devices.removeAllViews() },
+            sent = listOf(
+                "call" to "scanDevices", "prefix" to prefix, "type" to type,
+                "timeout" to (opts.timeout ?: "SDK default"), "retryCount" to opts.retry,
+            ),
+            received = { devices ->
+                listOf("devices = ${devices.size}") + devices.map { d ->
+                    "- name=${d.name} serial=${d.serial} type=${d.type} rssi=${d.rssi} dBm address=${d.address}"
+                }
+            },
             call = { OlliDeviceSetup.scanDevices(prefix, type, timeout = opts.timeout, retryCount = opts.retry) },
         ) { devices ->
             devices.forEach { d ->
@@ -489,13 +520,25 @@ class MainActivity : ComponentActivity() {
         }
         runStep(
             action = binding.actionConnect, stepName = getString(R.string.step2), loading = R.string.loading_connect,
+            sent = listOf(
+                "call" to "connect", "name" to name, "type" to type,
+                "password" to if (type == OlliConnectionType.WIFI) Redact.secret(apPassword) else "(not used with BLUETOOTH)",
+                "timeout" to (opts.timeout ?: "SDK default"), "retryCount" to opts.retry,
+            ),
+            received = { listOf("connected to $name") },
             call = {
                 // disconnect() removes the connection listeners: add ours before every connection.
                 OlliDeviceSetup.addConnectionListener(connectionListener)
                 connectionLostShown = false
+                connected = false
                 OlliDeviceSetup.connect(name = name, type = type, password = apPassword, timeout = opts.timeout, retryCount = opts.retry)
             },
-        ) { getString(R.string.result_connect, name) }
+        ) {
+            connected = true
+            // Step 4 serial number: the device actually connected ("<PREFIX>-<serial>").
+            binding.serialNumber.setText(name)
+            getString(R.string.result_connect, name)
+        }
     }
 
     private fun step3WifiList() {
@@ -503,6 +546,15 @@ class MainActivity : ComponentActivity() {
         runStep(
             action = binding.actionWifiList, stepName = getString(R.string.step3), loading = R.string.loading_wifi_list,
             before = { binding.wifiList.removeAllViews() },
+            sent = listOf(
+                "call" to "getWifiList", "type" to type,
+                "timeout" to (opts.timeout ?: "SDK default"), "retryCount" to opts.retry,
+            ) + bleConfigLog(),
+            received = { networks ->
+                listOf("networks = ${networks.size}") + networks.map { n ->
+                    "- ssid=${n.ssid} rssi=${n.rssi ?: "?"} security=${n.security ?: "?"}"
+                }
+            },
             call = {
                 OlliDeviceSetup.getWifiList(
                     type = type,
@@ -516,6 +568,37 @@ class MainActivity : ComponentActivity() {
             getString(R.string.result_wifi_list, networks.size)
         }
     }
+
+    /** BLE values passed with a BLUETOOTH step (auth pass hidden). */
+    private fun bleConfigLog(): List<Pair<String, Any?>> =
+        if (type != OlliConnectionType.BLUETOOTH) listOf("bleConfig" to "null (WIFI)")
+        else listOf(
+            "bleConfig.authPass" to Redact.secret(bleConfig.authPass),
+            "bleConfig.serviceUuid" to bleConfig.serviceUuid,
+            "bleConfig.authUuid" to bleConfig.authUuid,
+            "bleConfig.scanWifiUuid" to bleConfig.scanWifiUuid,
+            "bleConfig.mtuSize" to bleConfig.mtuSize,
+            "bleConfig.packageLength" to bleConfig.packageLength,
+        )
+
+    /** Every OlliSetupInput value sent to the device in step 4 (password and tokens hidden). */
+    private fun setupInputLog(i: OlliSetupInput): List<Pair<String, Any?>> = listOf(
+        "input.ssid" to i.ssid,
+        "input.password" to Redact.secret(i.password),
+        "input.mqttUrl" to i.mqttUrl,
+        "input.mqttToken" to Redact.secret(i.mqttToken),
+        "input.accessToken" to Redact.secret(i.accessToken),
+        "input.refreshToken" to i.refreshToken?.let(Redact::secret),
+        "input.expiresAt" to i.expiresAt,
+        "input.environment" to i.environment,
+        "input.timezone" to i.timezone,
+        "input.language" to i.language,
+        "input.dateTime" to i.dateTime,
+        "input.voiceUrl" to i.voiceUrl,
+        "input.serialNumber" to i.serialNumber,
+        "input.applicationId" to i.applicationId,
+        "input.streamUrl" to (i.streamUrl ?: "null (= mqttUrl)"),
+    )
 
     /** Device date time format of step 4. */
     private fun nowDateTime(): String = SimpleDateFormat("yyyy.MM.dd-HH:mm:ss", Locale.US).format(Date())
@@ -535,16 +618,21 @@ class MainActivity : ComponentActivity() {
             mqttToken = binding.mqttToken.text.toString(),
             environment = binding.environment.text.toString(),
             dateTime = binding.dateTime.optional() ?: nowDateTime(),
-            // Optional: empty field = null = not sent to the device (stream URL: null = MQTT URL).
+            // Optional: empty field = null = not sent to the device.
             refreshToken = binding.refreshToken.optional(),
             expiresAt = binding.expiresAt.optional(),
-            streamUrl = binding.streamUrl.optional(),
             voiceUrl = binding.voiceUrl.optional(),
             serialNumber = binding.serialNumber.optional(),
             applicationId = binding.applicationId.optional(),
         )
         runStep(
             action = binding.actionSetup, stepName = getString(R.string.step4), loading = R.string.loading_setup,
+            sent = listOf(
+                "call" to "setupDevice", "type" to type,
+                "timeout" to (opts.timeout ?: "SDK default"), "retryCount" to opts.retry,
+                "connectWifiUuid" to (connectWifiUuid.takeIf { type == OlliConnectionType.BLUETOOTH } ?: "null"),
+            ) + setupInputLog(input),
+            received = { r -> listOf("deviceId = ${r.deviceId}", "serialNumber = ${r.serialNumber}") },
             call = {
                 OlliDeviceSetup.setupDevice(
                     input = input,
@@ -566,6 +654,8 @@ class MainActivity : ComponentActivity() {
         stepName: String,
         loading: Int,
         before: () -> Unit = {},
+        sent: List<Pair<String, Any?>> = emptyList(),
+        received: (T) -> List<String> = { emptyList() },
         call: suspend () -> OlliResult<T>,
         onSuccess: (T) -> String,
     ) = withPermissions {
@@ -573,6 +663,8 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             setLoading(action, getString(loading))
             print("$stepName…")
+            // What the app passes to the SDK (secrets already hidden by the caller).
+            if (sent.isNotEmpty()) print("→ App sends:\n" + sent.joinToString("\n") { (k, v) -> "   $k = $v" })
             val result = try {
                 call()
             } finally {
@@ -580,6 +672,9 @@ class MainActivity : ComponentActivity() {
             }
             when (result) {
                 is OlliResult.Success -> {
+                    // What the SDK returned to the app.
+                    val details = received(result.data)
+                    print("← App receives: OK" + details.joinToString("") { "\n   $it" })
                     val message = onSuccess(result.data)
                     showStatus(action, success = true, message = message)
                     print("$stepName ✓ $message")
@@ -604,6 +699,7 @@ class MainActivity : ComponentActivity() {
      * explain it, then bring the user back to step 2. Results of steps 3-4 are no longer valid.
      */
     private fun onConnectionLost(stepName: String, f: OlliResult.Failure) {
+        connected = false
         if (connectionLostShown) return
         connectionLostShown = true
         print("Connection lost during $stepName: back to step 2")
@@ -676,8 +772,12 @@ class MainActivity : ComponentActivity() {
         val busy = running != null
         actions.forEach { a ->
             val isRunning = a === running
-            a.button.isEnabled = !busy
-            a.button.text = if (isRunning) loadingText else getString(labelOf(a))
+            a.button.isEnabled = !busy && when (a) {
+                binding.actionConnect -> !connected
+                binding.actionWifiList, binding.actionSetup -> connected
+                else -> true // scan
+            }
+            a.button.text = if (isRunning) loadingText ?: a.button.text else getString(labelOf(a))
             a.progress.isVisible = isRunning
             a.progressText.isVisible = false
             if (isRunning) a.status.isVisible = false
@@ -832,11 +932,19 @@ class MainActivity : ComponentActivity() {
 
     private val logTime = SimpleDateFormat("HH:mm:ss.SSS", Locale.US)
 
-    private fun printFailure(step: String, f: OlliResult.Failure) =
+    private fun printFailure(step: String, f: OlliResult.Failure) {
+        print(
+            "← App receives: FAILURE\n" +
+                "   errorCode = ${f.errorCode}\n" +
+                "   message = ${f.message}" +
+                (f.deviceCode?.let { "\n   deviceCode = $it" } ?: "")
+        )
         print("$step ERROR ${f.errorCode}: ${f.message}${f.deviceCode?.let { " (device $it)" } ?: ""}")
+    }
 
     private companion object {
         const val KEY_TYPE = "type"
+        const val KEY_CONNECTED = "connected"
         const val DEFAULT_LANGUAGE = "en-us"
         const val REFRESH_RETRY_MS = 30_000L
         const val REFRESH_BEFORE_EXPIRY_MS = 60_000L

@@ -372,6 +372,13 @@
                 style="@style/Sample.SectionTitle"
                 android:text="@string/step4" />
 
+            <TextView
+                android:id="@+id/ssidLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/ssid"
+                android:text="@string/label_ssid" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -379,6 +386,7 @@
                 <EditText
                     android:id="@+id/ssid"
                     style="@style/Sample.Field"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_ssid"
                     android:importantForAutofill="no"
                     android:paddingEnd="92dp" />
@@ -393,6 +401,13 @@
                     android:layout_marginEnd="44dp" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/wifiPasswordLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/wifiPassword"
+                android:text="@string/label_wifi_password" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -400,25 +415,34 @@
                 <EditText
                     android:id="@+id/wifiPassword"
                     style="@style/Sample.Field"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_wifi_password"
                     android:importantForAutofill="no"
                     android:inputType="textPassword"
                     android:paddingEnd="136dp" />
 
+                <!-- End side, right to left: copy (outermost), eye, clear. -->
                 <ImageButton
                     android:id="@+id/wifiPasswordCopy"
-                    style="@style/Sample.CopyButton"
+                    style="@style/Sample.CopyButton" />
+
+                <ImageButton
+                    android:id="@+id/wifiPasswordToggle"
+                    style="@style/Sample.PasswordToggle"
                     android:layout_marginEnd="44dp" />
 
                 <ImageButton
                     android:id="@+id/wifiPasswordClear"
                     style="@style/Sample.ClearButton"
                     android:layout_marginEnd="88dp" />
-
-                <ImageButton
-                    android:id="@+id/wifiPasswordToggle"
-                    style="@style/Sample.PasswordToggle" />
             </FrameLayout>
+
+            <TextView
+                android:id="@+id/mqttUrlLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/mqttUrl"
+                android:text="@string/label_mqtt_url" />
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -427,6 +451,7 @@
                 <EditText
                     android:id="@+id/mqttUrl"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_mqtt_url"
                     android:importantForAutofill="no"
                     android:inputType="textUri"
@@ -437,6 +462,13 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/accessTokenLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/accessToken"
+                android:text="@string/label_access_token" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -444,6 +476,7 @@
                 <EditText
                     android:id="@+id/accessToken"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_access_token"
                     android:importantForAutofill="no"
                     android:paddingEnd="48dp" />
@@ -453,6 +486,13 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/refreshTokenLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/refreshToken"
+                android:text="@string/label_refresh_token" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -460,6 +500,7 @@
                 <EditText
                     android:id="@+id/refreshToken"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_refresh_token"
                     android:importantForAutofill="no"
                     android:paddingEnd="48dp" />
@@ -469,6 +510,13 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/expiresAtLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/expiresAt"
+                android:text="@string/label_expires_at" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -476,6 +524,7 @@
                 <EditText
                     android:id="@+id/expiresAt"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_expires_at"
                     android:importantForAutofill="no"
                     android:paddingEnd="48dp" />
@@ -485,27 +534,12 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <EditText
-                    android:id="@+id/streamUrl"
-                    style="@style/Sample.Field"
-                    android:hint="@string/hint_stream_url"
-                    android:importantForAutofill="no"
-                    android:inputType="textUri"
-                    android:paddingEnd="92dp" />
-
-                <ImageButton
-                    android:id="@+id/streamUrlCopy"
-                    style="@style/Sample.CopyButton" />
-
-                <ImageButton
-                    android:id="@+id/streamUrlClear"
-                    style="@style/Sample.ClearButton"
-                    android:layout_marginEnd="44dp" />
-            </FrameLayout>
+            <TextView
+                android:id="@+id/voiceUrlLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/voiceUrl"
+                android:text="@string/label_voice_url" />
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -514,6 +548,7 @@
                 <EditText
                     android:id="@+id/voiceUrl"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_voice_url"
                     android:importantForAutofill="no"
                     android:inputType="textUri"
@@ -524,26 +559,36 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/serialNumberLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/serialNumber"
+                android:text="@string/label_serial_number" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
                 <EditText
                     android:id="@+id/serialNumber"
-                    style="@style/Sample.Field"
+                    style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_serial_number"
                     android:importantForAutofill="no"
-                    android:paddingEnd="92dp" />
+                    android:paddingEnd="48dp" />
 
                 <ImageButton
                     android:id="@+id/serialNumberCopy"
                     style="@style/Sample.CopyButton" />
-
-                <ImageButton
-                    android:id="@+id/serialNumberClear"
-                    style="@style/Sample.ClearButton"
-                    android:layout_marginEnd="44dp" />
             </FrameLayout>
+
+            <TextView
+                android:id="@+id/applicationIdLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/applicationId"
+                android:text="@string/label_setup_application_id" />
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -552,6 +597,7 @@
                 <EditText
                     android:id="@+id/applicationId"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_setup_application_id"
                     android:importantForAutofill="no"
                     android:paddingEnd="48dp" />
@@ -561,6 +607,13 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/mqttTokenLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/mqttToken"
+                android:text="@string/label_mqtt_token" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -568,6 +621,7 @@
                 <EditText
                     android:id="@+id/mqttToken"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_mqtt_token"
                     android:importantForAutofill="no"
                     android:paddingEnd="48dp" />
@@ -577,6 +631,13 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/environmentLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/environment"
+                android:text="@string/label_environment" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -584,6 +645,7 @@
                 <EditText
                     android:id="@+id/environment"
                     style="@style/Sample.Field.ReadOnly"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_environment"
                     android:importantForAutofill="no"
                     android:paddingEnd="48dp" />
@@ -593,6 +655,13 @@
                     style="@style/Sample.CopyButton" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/languageLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/language"
+                android:text="@string/label_language" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -600,6 +669,7 @@
                 <EditText
                     android:id="@+id/language"
                     style="@style/Sample.Field"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_language"
                     android:importantForAutofill="no"
                     android:paddingEnd="92dp" />
@@ -614,6 +684,13 @@
                     android:layout_marginEnd="44dp" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/timezoneLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/timezone"
+                android:text="@string/label_timezone" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -621,6 +698,7 @@
                 <EditText
                     android:id="@+id/timezone"
                     style="@style/Sample.Field"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_timezone"
                     android:importantForAutofill="no"
                     android:paddingEnd="92dp" />
@@ -635,6 +713,13 @@
                     android:layout_marginEnd="44dp" />
             </FrameLayout>
 
+            <TextView
+                android:id="@+id/dateTimeLabel"
+                style="@style/Sample.OptionLabel"
+                android:layout_marginTop="10dp"
+                android:labelFor="@id/dateTime"
+                android:text="@string/label_date_time" />
+
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -642,6 +727,7 @@
                 <EditText
                     android:id="@+id/dateTime"
                     style="@style/Sample.Field"
+                    android:layout_marginTop="2dp"
                     android:hint="@string/hint_date_time"
                     android:importantForAutofill="no"
                     android:paddingEnd="92dp" />

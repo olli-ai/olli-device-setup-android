@@ -20,9 +20,8 @@
     <string name="hint_mqtt_token">MQTT token</string>
     <string name="hint_refresh_token">Refresh token (optional)</string>
     <string name="hint_expires_at">Expires at (optional)</string>
-    <string name="hint_stream_url">Stream URL (optional, empty = MQTT URL)</string>
     <string name="hint_voice_url">Voice URL (optional)</string>
-    <string name="hint_serial_number">Serial number (optional)</string>
+    <string name="hint_serial_number">From onboarding, then the device connected in step 2</string>
     <string name="hint_setup_application_id">Application ID (optional)</string>
     <string name="hint_environment">Environment</string>
     <string name="action_scan">Scan devices</string>
@@ -145,4 +144,19 @@
     <string name="hint_date_time">Date time, yyyy.MM.dd-HH:mm:ss (empty = now)</string>
     <string name="onb_expired">The device tokens can no longer be refreshed. Onboard the device again to get new tokens.</string>
     <string name="tokens_refreshed">Device access token refreshed</string>
+    <!-- Step 4 field titles -->
+    <string name="label_ssid">Wifi SSID</string>
+    <string name="label_wifi_password">Wifi password</string>
+    <string name="label_mqtt_url">MQTT URL</string>
+    <string name="label_access_token">Access token</string>
+    <string name="label_refresh_token">Refresh token</string>
+    <string name="label_expires_at">Access token expires at</string>
+    <string name="label_voice_url">Voice URL</string>
+    <string name="label_serial_number">Serial number</string>
+    <string name="label_setup_application_id">Application ID</string>
+    <string name="label_mqtt_token">MQTT token</string>
+    <string name="label_environment">Environment</string>
+    <string name="label_language">Language</string>
+    <string name="label_timezone">Timezone</string>
+    <string name="label_date_time">Date time</string>
 </resources>
