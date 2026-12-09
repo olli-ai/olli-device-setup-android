@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.0.8`
+- Artifact：`ai.olli:olli-device-setup:1.0.9`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - API 文档：[api.zh-CN.html](https://olli-ai.github.io/olli-device-setup-android/api.zh-CN.html)，Dokka 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)。
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.8")
+    implementation("ai.olli:olli-device-setup:1.0.9")
 }
 ```
 
