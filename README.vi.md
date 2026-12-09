@@ -8,6 +8,8 @@ Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low 
 - Artifact: `ai.olli:olli-device-setup:1.0.9`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
+- Từ bản 1.0.9, xác thực Bluetooth cần firmware thiết bị mới: với firmware cũ, `connect` thất bại với
+  `AUTH_FAILED`.
 - Tài liệu API: [api.vi.html](https://olli-ai.github.io/olli-device-setup-android/api.vi.html), Tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/).
 
 ## 1. Thêm dependency
@@ -437,10 +439,24 @@ OLLI BuddyOS platform:
    organization (`auth_pass`, các UUID), hiển thị ở bước 2 kèm nút "Copy all".
 3. **Device onboarding**: Application ID, End User ID, Device ID và Persona Code (không bắt buộc). App
    lấy token của thiết bị và thông tin MQTT, điền sẵn ở bước 4.
-4. **4 bước setup**: chọn Bluetooth hoặc Wifi (AP), đặt timeout và số lần thử lại cho từng bước, theo
-   dõi log từng bước, và (bản debug) xem request bằng Chucker ("HTTP inspector").
+4. **4 bước setup**: chọn Bluetooth hoặc Wifi (AP), đặt timeout và số lần thử lại cho từng bước.
+   Bước 4 được điền sẵn từ onboarding: MQTT URL / token / environment, access token và refresh token,
+   expires at, voice URL, serial number và application ID. Timezone, language và date-time không bắt
+   buộc (để trống = múi giờ của điện thoại, `en-us`, giờ hiện tại). Mỗi ô có nút Copy và Clear.
 
 Mỗi màn chỉ làm một lần: các lần mở app sau vào thẳng 4 bước setup, cho tới khi "Log out".
+
+- **Token của thiết bị**: một phút trước `expires_at`, app tự lấy token mới cho thiết bị và cập nhật
+  bước 4. Nếu refresh token bị từ chối, app yêu cầu onboard lại thiết bị.
+- **Log**: ghi từng bước, kèm các giá trị đã gửi (giá trị bí mật được rút gọn, ví dụ
+  `eyJh…X9kQ (412 chars)`). Ở chế độ Wifi (AP), log ghi cả từng request HTTP với thiết bị, kể cả bản
+  release. Nút "Share" gửi log thành file `.txt` (mail, chat, Drive…). Bản debug: xem request bằng
+  Chucker ("HTTP inspector").
+- **Organization cục bộ** (`sample.localOrg.*` bên dưới): với mã organization đó, các giá trị BLE lấy
+  từ `local.properties` thay vì platform API, và bước 4 chỉ gửi các giá trị bắt buộc (stream URL =
+  MQTT URL, MQTT token lấy từ `sample.localOrg.mqttToken` nếu có).
+
+### Build
 
 1. Cấu hình không bắt buộc, trong `sample/local.properties`:
 

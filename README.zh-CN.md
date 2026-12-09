@@ -8,6 +8,7 @@
 - Artifact：`ai.olli:olli-device-setup:1.0.9`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
+- 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
 - API 文档：[api.zh-CN.html](https://olli-ai.github.io/olli-device-setup-android/api.zh-CN.html)，Dokka 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)。
 
 ## 1. 添加依赖
@@ -422,10 +423,23 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
    显示在第 2 步，并可通过 “Copy all” 复制。
 3. **Device onboarding**：Application ID、End User ID、Device ID 和 Persona Code（可选）。应用获取设备的
    token 和 MQTT 参数，并自动填入第 4 步。
-4. **4 个步骤**：选择蓝牙或 Wi-Fi（AP），为每个步骤设置超时和重试次数，查看分步日志，并可在 debug
-   版本中通过 Chucker（“HTTP inspector”）查看请求。
+4. **4 个步骤**：选择蓝牙或 Wi-Fi（AP），为每个步骤设置超时和重试次数。第 4 步由 onboarding 自动填写：
+   MQTT URL / token / environment、access token 和 refresh token、expires at、voice URL、serial number
+   和 application ID。Timezone、language 和 date-time 可选（留空 = 手机时区、`en-us`、当前时间）。
+   每个输入框都有 Copy 和 Clear 按钮。
 
 每个页面只需完成一次：之后再打开应用将直接进入 4 个步骤，直到 “Log out”。
+
+- **设备 token**：在 `expires_at` 前一分钟，应用会自动刷新设备 token 并更新第 4 步。若 refresh token
+  被拒绝，应用会要求重新 onboard 设备。
+- **日志**：记录每一步及发送的值（敏感值会被缩短，例如 `eyJh…X9kQ (412 chars)`）。在 Wi-Fi（AP）模式下，
+  也会记录与设备的每个 HTTP 请求（release 版本同样记录）。“Share” 可将日志以 `.txt` 文件分享（邮件、
+  聊天、Drive…）。Debug 版本：可通过 Chucker（“HTTP inspector”）查看请求。
+- **本地组织**（见下方 `sample.localOrg.*`）：对该组织代码，BLE 参数取自 `local.properties` 而不调用
+  平台 API，第 4 步只发送必填值（stream URL = MQTT URL；若设置了 `sample.localOrg.mqttToken`，则使用它
+  作为 MQTT token）。
+
+### 构建
 
 1. 可选配置，写在 `sample/local.properties` 中：
 

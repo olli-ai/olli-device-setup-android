@@ -8,6 +8,8 @@ find the device, connect, let the user pick a Wifi network, and register the dev
 - Artifact: `ai.olli:olli-device-setup:1.0.9`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
+- Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
+  `connect` fails with `AUTH_FAILED`.
 - API guide: [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), Dokka reference: [website](https://olli-ai.github.io/olli-device-setup-android/).
 
 ## 1. Add the dependency
@@ -441,10 +443,23 @@ an OLLI BuddyOS platform account:
    credentials (`auth_pass`, service / characteristic UUIDs), shown in step 2 with "Copy all".
 3. **Device onboarding**: Application ID, End User ID, Device ID and Persona Code (optional). The app
    gets the device tokens and the MQTT values, filled in step 4.
-4. **The 4 steps**: choose Bluetooth or Wifi (AP), set the timeout and retries of each step, follow the
-   step-by-step log, and (debug build) inspect the requests with Chucker ("HTTP inspector").
+4. **The 4 steps**: choose Bluetooth or Wifi (AP) and set the timeout and retries of each step.
+   Step 4 is filled from the onboarding: MQTT URL / token / environment, access and refresh tokens,
+   expires at, voice URL, serial number and application ID. Timezone, language and date-time are
+   optional (empty = phone timezone, `en-us`, current time). Every field has Copy and Clear buttons.
 
 Each screen is done once: the next launches open the 4 steps directly, until "Log out".
+
+- **Device tokens**: one minute before `expires_at` the app refreshes the device tokens and updates
+  step 4. If the refresh token is refused, it asks to onboard the device again.
+- **Log**: every step, with the values sent (secrets shortened, for example `eyJh…X9kQ (412 chars)`).
+  In Wifi (AP) mode it also shows each HTTP exchange with the device, in release builds too. "Share"
+  sends it as a `.txt` file (mail, chat, Drive…). Debug builds: requests in Chucker ("HTTP inspector").
+- **Local organization** (`sample.localOrg.*` below): for that organization code the BLE values come
+  from `local.properties` instead of the platform API, and step 4 sends only the required values
+  (stream URL = MQTT URL, MQTT token from `sample.localOrg.mqttToken` when set).
+
+### Build
 
 1. Optional settings, in `sample/local.properties`:
 
