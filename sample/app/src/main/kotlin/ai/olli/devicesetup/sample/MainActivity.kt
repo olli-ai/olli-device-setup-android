@@ -60,9 +60,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * Sample app: walks through the 4 steps of the SDK with Bluetooth or Wifi (device AP).
+ * Sample app: walks through the 4 steps of the SDK with Bluetooth or Wi-Fi (device AP).
  *
  * Opened after login, organization code and device onboarding (see [AppRoute]): the device prefix
  * and the BLE credentials come from the organization, the step 4 tokens and MQTT values from the
@@ -205,7 +206,7 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Connection events from the SDK (main thread). A loss while a step runs is already reported by
-     * that step (DEVICE_DISCONNECTED); here we handle the loss between steps (user choosing a Wifi...).
+     * that step (DEVICE_DISCONNECTED); here we handle the loss between steps (user choosing a Wi-Fi...).
      */
     private val connectionListener = object : OlliConnectionListener {
         override fun onConnected(deviceName: String, type: OlliConnectionType) {
@@ -268,7 +269,7 @@ class MainActivity : ComponentActivity() {
                     delay(
                         (expiry - REFRESH_BEFORE_EXPIRY_MS - System.currentTimeMillis()).coerceAtLeast(
                             0
-                        )
+                        ).milliseconds
                     )
                     val current = store.load() ?: return@repeatOnLifecycle
                     val applicationId = current.applicationId
@@ -345,7 +346,7 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Pads the ScrollView with the system bars, cutout and keyboard, so its viewport ends above the
-     * keyboard and the focused field (e.g. the Wifi password after picking a network) is scrolled
+     * keyboard and the focused field (e.g. the Wi-Fi password after picking a network) is scrolled
      * into view. Same as the form screens ([fitAboveKeyboard]).
      */
     private fun applyWindowInsets() = binding.scroll.fitAboveKeyboard(this)
@@ -434,7 +435,7 @@ class MainActivity : ComponentActivity() {
     private val fieldButtons by lazy { clearButtons.map { it.second } + copyButtons.map { it.second } }
 
     private fun setupFieldButtons() {
-        // Wifi SSID / password (step 4): the clear button is always shown.
+        // Wi-Fi SSID / password (step 4): the clear button is always shown.
         val alwaysShown = setOf(binding.ssid, binding.wifiPassword)
         clearButtons.forEach { (field, button) ->
             field.attachClearButton(
@@ -715,14 +716,15 @@ class MainActivity : ComponentActivity() {
         SimpleDateFormat("yyyy.MM.dd-HH:mm:ss", Locale.US).format(Date())
 
     /** Trimmed text, or null when empty. */
-    private fun android.widget.EditText.optional(): String? =
+    private fun EditText.optional(): String? =
         text.toString().trim().ifEmpty { null }
 
     private fun step4Setup() {
         val opts = readOptions(binding.optionsSetup, getString(R.string.step4)) ?: return
         // Local organization (sample.localOrg.code in local.properties): only the required values.
         val localOrgCode = BuildConfig.LOCAL_ORG_CODE
-        val isLocalOrg = localOrgCode.isNotBlank() && organization?.code.equals(localOrgCode, ignoreCase = true)
+        val isLocalOrg =
+            localOrgCode.isNotBlank() && organization?.code.equals(localOrgCode, ignoreCase = true)
         val input = if (isLocalOrg) {
             OlliSetupInput(
                 mqttUrl = binding.mqttUrl.text.toString(),
@@ -731,9 +733,7 @@ class MainActivity : ComponentActivity() {
                 accessToken = binding.accessToken.text.toString(),
                 timezone = binding.timezone.optional() ?: TimeZone.getDefault().id,
                 language = binding.language.optional() ?: DEFAULT_LANGUAGE,
-//                mqttToken = binding.mqttToken.text.toString(),
-                mqttToken = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6IkhITVNUMjYzMjAwMDAwNTciLCJ1c2VyX2lkIjozODg0LCJpYXQiOjE3OTYxODU4NjcsImlzcyI6ImJ1ZGR5b3MtdXNlci1zZXJ2aWNlIiwiYWNsIjpbeyJwZXJtaXNzaW9uIjoiYWxsb3ciLCJhY3Rpb24iOiJwdWJsaXNoIiwidG9waWMiOiJzdGFnaW5nL3YxL2RldmljZS9ISE1TVDI2MzIwMDAwMDU3L2V2ZW50In0seyJwZXJtaXNzaW9uIjoiYWxsb3ciLCJhY3Rpb24iOiJwdWJsaXNoIiwidG9waWMiOiJzdGFnaW5nL3YxL2RldmljZS9ISE1TVDI2MzIwMDAwMDU3L3dlYnJ0Yy9zaWduYWxsaW5nIn0seyJwZXJtaXNzaW9uIjoiYWxsb3ciLCJhY3Rpb24iOiJzdWJzY3JpYmUiLCJ0b3BpYyI6InN0YWdpbmcvdjEvZGV2aWNlL0hITVNUMjYzMjAwMDAwNTcvZGlyZWN0aXZlIn0seyJhY3Rpb24iOiJhbGwiLCJwZXJtaXNzaW9uIjoiZGVueSIsInRvcGljIjoiIyJ9XSwiZW52aXJvbm1lbnQiOiJzdGFnaW5nIn0.nACi2QfJQGyhXIFTQ1c4pqljq0r5fUkp7WziiUbvPRs",
-//                mqttToken = BuildConfig.LOCAL_MQTT_TOKEN.ifBlank { binding.mqttToken.text.toString() },
+                mqttToken = BuildConfig.LOCAL_MQTT_TOKEN.ifBlank { binding.mqttToken.text.toString() },
                 environment = binding.environment.text.toString(),
                 dateTime = binding.dateTime.optional() ?: nowDateTime(),
                 streamUrl = binding.mqttUrl.text.toString()
@@ -1042,7 +1042,7 @@ class MainActivity : ComponentActivity() {
         parent.addView(row.root)
     }
 
-    /** One Wifi network seen by the device: SSID, lock if secured, signal bars + percentage. */
+    /** One Wi-Fi network seen by the device: SSID, lock if secured, signal bars + percentage. */
     /**
      * Focuses [field] (cursor at the end) and opens the keyboard; the insets listener then scrolls
      * the field above the keyboard. Posted: the tap that triggered it must finish first.
@@ -1152,7 +1152,7 @@ class MainActivity : ComponentActivity() {
         const val REFRESH_RETRY_MS = 30_000L
         const val REFRESH_BEFORE_EXPIRY_MS = 60_000L
 
-        /** Below this, a WIFI connect may time out before Android joins the device AP. */
+        /** Below this, a WI-FI connect may time out before Android joins the device AP. */
         const val MIN_WIFI_CONNECT_TIMEOUT_MS = 10_000L
     }
 }
