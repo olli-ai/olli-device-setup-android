@@ -159,4 +159,6 @@
     <string name="label_language">Language</string>
     <string name="label_timezone">Timezone</string>
     <string name="label_date_time">Date time</string>
+    <string name="setup_done_title">Setup succeeded</string>
+    <string name="setup_done_message">deviceId: %1$s\nserial: %2$s\n\nThe screen is reset for the next device. The details stay in the log.</string>
 </resources>

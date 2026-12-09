@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Edge-to-edge: the ScrollView draws behind the system bars; MainActivity pads @id/content with
-     the system bar / cutout / keyboard insets (clipToPadding=false so content scrolls under the bars). -->
+<!-- Edge-to-edge: MainActivity pads the ScrollView with the system bar / cutout / keyboard insets
+     (fitAboveKeyboard), so fields scroll above the keyboard; clipToPadding=false lets content scroll under the bars. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/scroll"
