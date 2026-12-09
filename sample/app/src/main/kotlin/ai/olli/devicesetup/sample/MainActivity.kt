@@ -720,7 +720,10 @@ class MainActivity : ComponentActivity() {
 
     private fun step4Setup() {
         val opts = readOptions(binding.optionsSetup, getString(R.string.step4)) ?: return
-        val input = if (organization?.code == "HMT") {
+        // Local organization (sample.localOrg.code in local.properties): only the required values.
+        val localOrgCode = BuildConfig.LOCAL_ORG_CODE
+        val isLocalOrg = localOrgCode.isNotBlank() && organization?.code.equals(localOrgCode, ignoreCase = true)
+        val input = if (isLocalOrg) {
             OlliSetupInput(
                 mqttUrl = binding.mqttUrl.text.toString(),
                 ssid = binding.ssid.text.toString(),
