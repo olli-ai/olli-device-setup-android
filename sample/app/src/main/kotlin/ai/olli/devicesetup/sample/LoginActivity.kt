@@ -7,10 +7,10 @@ import ai.olli.devicesetup.sample.auth.FakeAuthApi
 import ai.olli.devicesetup.sample.auth.GoogleSignIn
 import ai.olli.devicesetup.sample.auth.SessionStore
 import ai.olli.devicesetup.sample.databinding.ActivityLoginBinding
+import ai.olli.devicesetup.sample.net.DebugNotifications
 import ai.olli.devicesetup.sample.ui.attachClearButton
 import ai.olli.devicesetup.sample.ui.fitAboveKeyboard
 import ai.olli.devicesetup.sample.ui.updateClearButton
-import ai.olli.devicesetup.sample.net.DebugNotifications
 import android.graphics.Color
 import android.graphics.Rect
 import android.os.Bundle
@@ -66,7 +66,10 @@ class LoginActivity : ComponentActivity() {
         binding.password.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) { loginWithEmail(); true } else false
         }
-        binding.btnGoogle.setOnClickListener { loginWithGoogle() }
+        // Google login is temporarily disabled: GOOGLE_LOGIN_ENABLED brings it back.
+        binding.googleDivider.isVisible = GOOGLE_LOGIN_ENABLED
+        binding.btnGoogle.isVisible = GOOGLE_LOGIN_ENABLED
+        if (GOOGLE_LOGIN_ENABLED) binding.btnGoogle.setOnClickListener { loginWithGoogle() }
         setLoading(false)
         DebugNotifications.requestIfNeeded(this)
     }
@@ -207,6 +210,8 @@ class LoginActivity : ComponentActivity() {
 
     private companion object {
         const val MIN_PASSWORD_LENGTH = 6
+        /** Temporarily off: the Google button and the "or" divider are hidden. */
+        const val GOOGLE_LOGIN_ENABLED = false
         const val FAKE_GOOGLE_ID_TOKEN = "fake-google-id-token"
     }
 }

@@ -19,7 +19,9 @@ import ai.olli.devicesetup.sample.databinding.ViewStepOptionsBinding
 import ai.olli.devicesetup.sample.net.DebugNotifications
 import ai.olli.devicesetup.sample.net.Redact
 import ai.olli.devicesetup.sample.onboarding.OnboardingApi
+import ai.olli.devicesetup.sample.onboarding.OnboardingData
 import ai.olli.devicesetup.sample.onboarding.OnboardingException
+import ai.olli.devicesetup.sample.onboarding.OnboardingRequest
 import ai.olli.devicesetup.sample.onboarding.OnboardingStore
 import ai.olli.devicesetup.sample.org.OrganizationStore
 import ai.olli.devicesetup.sample.ui.attachClearButton
@@ -54,6 +56,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.chuckerteam.chucker.api.Chucker
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -75,7 +79,14 @@ class MainActivity : ComponentActivity() {
     private val organization by lazy { OrganizationStore(this).load() }
 
     /** The device onboarding result (OnboardingActivity): the step 4 tokens and MQTT values. */
-    private val onboarding by lazy { OnboardingStore(this).load() }
+    /** Replaced when another device is picked in step 1 ([onboardSelectedDevice]). */
+    private var onboarding: OnboardingData? = null
+
+    /** The token refresh loop ([watchOnboardingExpiry]), restarted after a new onboarding. */
+    private var expiryWatch: Job? = null
+
+    /** The onboarding call for a device picked in step 1, cancelled when another one is picked. */
+    private var onboardJob: Job? = null
 
     // mtuSize (517) and packageLength (200) keep the SDK defaults.
     private val bleConfig by lazy {
@@ -112,6 +123,7 @@ class MainActivity : ComponentActivity() {
             AppRoute.go(this)
             return
         }
+        onboarding = OnboardingStore(this).load()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyWindowInsets()
@@ -126,27 +138,13 @@ class MainActivity : ComponentActivity() {
             onboarding?.deviceSerialNumber?.takeIf { it.isNotBlank() }
                 ?.let(binding.deviceName::setText)
             // Step 4 values from the device onboarding (OnboardingActivity).
-            onboarding?.let { o ->
-                o.mqtt?.url?.takeIf { it.isNotBlank() }?.let(binding.mqttUrl::setText)
-                o.accessToken?.let(binding.accessToken::setText)
-                o.refreshToken?.let(binding.refreshToken::setText)
-                o.expiresAt?.let(binding.expiresAt::setText)
-                o.voiceUrl?.let(binding.voiceUrl::setText)
-                o.deviceSerialNumber?.let(binding.serialNumber::setText)
-                o.applicationId?.let(binding.applicationId::setText)
-                o.mqtt?.token?.let(binding.mqttToken::setText)
-                o.mqtt?.environment?.takeIf { it.isNotBlank() }?.let(binding.environment::setText)
-            }
+            onboarding?.let(::renderOnboarding)
             // Editable, with defaults.
             binding.language.setText(DEFAULT_LANGUAGE)
             binding.timezone.setText(TimeZone.getDefault().id)
             binding.dateTime.setText(nowDateTime())
         }
-        binding.account.text = listOfNotNull(
-            Session.accountLabel(this),
-            onboarding?.deviceSerialNumber?.let { getString(R.string.device_serial, it) },
-        ).joinToString("\n")
-        binding.account.isVisible = binding.account.text.isNotEmpty()
+        renderAccount()
         binding.btnLogout.setOnClickListener { confirmLogout() }
         watchOnboardingExpiry()
         renderBleInfo()
@@ -259,7 +257,8 @@ class MainActivity : ComponentActivity() {
      * onboards again.
      */
     private fun watchOnboardingExpiry() {
-        lifecycleScope.launch {
+        expiryWatch?.cancel()
+        expiryWatch = lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 val store = OnboardingStore(this@MainActivity)
                 val api = OnboardingApi(this@MainActivity)
@@ -301,6 +300,70 @@ class MainActivity : ComponentActivity() {
                         delay(REFRESH_RETRY_MS)
                     }
                 }
+            }
+        }
+    }
+
+    /** Account line: the user and the onboarded device serial. */
+    private fun renderAccount() {
+        binding.account.text = listOfNotNull(
+            Session.accountLabel(this),
+            onboarding?.deviceSerialNumber?.let { getString(R.string.device_serial, it) },
+        ).joinToString("\n")
+        binding.account.isVisible = binding.account.text.isNotEmpty()
+    }
+
+    /** Step 4 fields filled from an onboarding result. */
+    private fun renderOnboarding(o: OnboardingData) {
+        o.mqtt?.url?.takeIf { it.isNotBlank() }?.let(binding.mqttUrl::setText)
+        binding.accessToken.setText(o.accessToken.orEmpty())
+        binding.refreshToken.setText(o.refreshToken.orEmpty())
+        binding.expiresAt.setText(o.expiresAt.orEmpty())
+        binding.voiceUrl.setText(o.voiceUrl.orEmpty())
+        o.deviceSerialNumber?.let(binding.serialNumber::setText)
+        o.applicationId?.let(binding.applicationId::setText)
+        o.mqtt?.token?.let(binding.mqttToken::setText)
+        o.mqtt?.environment?.takeIf { it.isNotBlank() }?.let(binding.environment::setText)
+    }
+
+    /**
+     * Step 1: a device other than the onboarded one is picked. Its name is "<ORG_CODE>-<device id>",
+     * so the device is onboarded again (same application, end user and persona) and the new
+     * [OnboardingData] replaces the saved one. On failure the previous onboarding is kept.
+     */
+    private fun onboardSelectedDevice(name: String) {
+        val current = onboarding ?: return
+        if (name == current.deviceSerialNumber) {
+            onboardJob?.cancel()
+            return
+        }
+        val orgCode = organization?.code ?: return
+        val deviceId = name.removePrefix("$orgCode-")
+        val applicationId = current.applicationId
+        val endUserId = current.endUserId
+        if (applicationId.isNullOrBlank() || endUserId.isNullOrBlank() || deviceId.isBlank()) {
+            print("Cannot onboard $name: no application id / end user id saved")
+            return
+        }
+        val request = OnboardingRequest(endUserId, deviceId, current.personaCode?.takeIf { it.isNotBlank() })
+        onboardJob?.cancel()
+        onboardJob = lifecycleScope.launch {
+            print("Onboarding $name → org=$orgCode applicationId=$applicationId endUserId=$endUserId deviceId=$deviceId personaCode=${request.personaCode}")
+            try {
+                val data = OnboardingApi(this@MainActivity).onboard(orgCode, applicationId, request)
+                OnboardingStore(this@MainActivity).save(data)
+                onboarding = data
+                renderOnboarding(data)
+                renderAccount()
+                watchOnboardingExpiry()
+                print("Onboarded ${data.deviceSerialNumber}: tokens expire at ${data.expiresAt ?: "?"}")
+                toast(getString(R.string.onb_success, data.deviceSerialNumber ?: name))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                val reason = e.message ?: e.javaClass.simpleName
+                print("Onboarding $name failed: $reason (keeping ${current.deviceSerialNumber})")
+                toast(getString(R.string.onb_failed_detail, reason))
             }
         }
     }
@@ -533,7 +596,10 @@ class MainActivity : ComponentActivity() {
                     binding.devices,
                     d.name,
                     "${d.rssi} dBm"
-                ) { binding.deviceName.setText(d.name) }
+                ) {
+                    binding.deviceName.setText(d.name)
+                    onboardSelectedDevice(d.name)
+                }
             }
             if (devices.isEmpty()) getString(R.string.result_scan_empty)
             else getString(R.string.result_scan_found, devices.size)
@@ -657,6 +723,7 @@ class MainActivity : ComponentActivity() {
      */
     private fun resetToInitialState() {
         OlliDeviceSetup.disconnect()
+        onboardJob?.cancel()
         connected = false
         connectionLostShown = false
         binding.devices.removeAllViews()
