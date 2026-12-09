@@ -728,7 +728,7 @@ class MainActivity : ComponentActivity() {
                 accessToken = binding.accessToken.text.toString(),
                 timezone = binding.timezone.optional() ?: TimeZone.getDefault().id,
                 language = binding.language.optional() ?: DEFAULT_LANGUAGE,
-                mqttToken = "",
+                mqttToken = BuildConfig.LOCAL_MQTT_TOKEN.ifBlank { binding.mqttToken.text.toString() },
                 environment = binding.environment.text.toString(),
                 dateTime = binding.dateTime.optional() ?: nowDateTime(),
                 streamUrl = binding.mqttUrl.text.toString()

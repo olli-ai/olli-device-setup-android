@@ -454,6 +454,15 @@ sdk.dir=/path/to/Android/sdk
 sample.api.baseUrl=<platform API url>
 # "Continue with Google": OAuth Web client ID of the platform's Google Cloud project
 sample.google.webClientId=<web client id>.apps.googleusercontent.com
+# Optional: for this organization code, use these BLE values instead of the platform API (all six needed)
+sample.localOrg.code=<organization code>
+sample.localOrg.authPass=<auth pass>
+sample.localOrg.serviceUuid=<service UUID>
+sample.localOrg.authUuid=<auth UUID>
+sample.localOrg.scanWifiUuid=<scan Wifi UUID>
+sample.localOrg.connectWifiUuid=<connect Wifi UUID>
+# Optional: MQTT token sent in step 4 for that organization
+sample.localOrg.mqttToken=<MQTT token>
 ```
 
    Google login also needs, in the same Google Cloud project, an Android OAuth client for the package

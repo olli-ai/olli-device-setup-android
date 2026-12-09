@@ -450,6 +450,15 @@ sdk.dir=/path/to/Android/sdk
 sample.api.baseUrl=<url của platform API>
 # "Continue with Google": OAuth Web client ID của Google Cloud project của platform
 sample.google.webClientId=<web client id>.apps.googleusercontent.com
+# Không bắt buộc: với mã organization này, dùng các giá trị BLE sau thay vì gọi platform API (cần đủ cả 6)
+sample.localOrg.code=<organization code>
+sample.localOrg.authPass=<auth pass>
+sample.localOrg.serviceUuid=<service UUID>
+sample.localOrg.authUuid=<auth UUID>
+sample.localOrg.scanWifiUuid=<scan Wifi UUID>
+sample.localOrg.connectWifiUuid=<connect Wifi UUID>
+# Không bắt buộc: MQTT token gửi ở bước 4 cho organization đó
+sample.localOrg.mqttToken=<MQTT token>
 ```
 
    Đăng nhập Google cần thêm, trong cùng Google Cloud project, một Android OAuth client với package

@@ -1,5 +1,6 @@
 package ai.olli.devicesetup.sample.org
 
+import ai.olli.devicesetup.sample.BuildConfig
 import ai.olli.devicesetup.sample.auth.ApiResponse
 import ai.olli.devicesetup.sample.auth.AuthInterceptor
 import ai.olli.devicesetup.sample.auth.SessionStore
@@ -16,6 +17,25 @@ import java.io.IOException
  */
 class OrganizationApi(context: Context) {
 
+    /**
+     * BLE values from the git-ignored local.properties (`sample.localOrg.*`, see app/build.gradle.kts),
+     * used instead of the API for that one organization code. Null when not configured.
+     */
+    private fun localDeviceSetup(code: String): DeviceSetupConfig? {
+        val values = listOf(
+            BuildConfig.LOCAL_ORG_CODE, BuildConfig.LOCAL_BLE_AUTH_PASS, BuildConfig.LOCAL_BLE_SERVICE_UUID,
+            BuildConfig.LOCAL_BLE_AUTH_UUID, BuildConfig.LOCAL_BLE_SCAN_WIFI_UUID, BuildConfig.LOCAL_BLE_CONNECT_WIFI_UUID,
+        )
+        if (values.any { it.isBlank() } || !code.equals(BuildConfig.LOCAL_ORG_CODE, ignoreCase = true)) return null
+        return DeviceSetupConfig(
+            authPass = BuildConfig.LOCAL_BLE_AUTH_PASS,
+            serviceUuid = BuildConfig.LOCAL_BLE_SERVICE_UUID,
+            authUuid = BuildConfig.LOCAL_BLE_AUTH_UUID,
+            scanWifiUuid = BuildConfig.LOCAL_BLE_SCAN_WIFI_UUID,
+            connectWifiUuid = BuildConfig.LOCAL_BLE_CONNECT_WIFI_UUID,
+        )
+    }
+
     private val service = PlatformRetrofit.create(
         context,
         interceptors = arrayOf(AuthInterceptor(SessionStore(context)))
@@ -24,47 +44,36 @@ class OrganizationApi(context: Context) {
 
     /** The organization when [code] is valid. Throws [OrganizationException]. */
     suspend fun fetchDeviceSetup(code: String): Organization {
-        if (code == "HMT") {
-            return Organization(
-                code, config = DeviceSetupConfig(
-                    authPass = "olli-ai2023",
-                    serviceUuid = "276fb4e4-8b71-11ef-183d-b25737277ce0",
-                    authUuid = "276fb4e4-8b71-11ef-183d-b25737277ce2",
-                    scanWifiUuid = "276fb4e4-8b71-11ef-183d-b25737277ce1",
-                    connectWifiUuid = "276fb4e4-8b71-11ef-183d-b25737277ce3"
-                )
+        localDeviceSetup(code)?.let { return Organization(code, config = it) }
+        val res = try {
+            service.deviceSetup(code)
+        } catch (e: HttpException) {
+            throw OrganizationException(
+                OrganizationException.Reason.INVALID_CODE,
+                "HTTP ${e.code()}",
+                e
             )
-        } else {
-            val res = try {
-                service.deviceSetup(code)
-            } catch (e: HttpException) {
-                throw OrganizationException(
-                    OrganizationException.Reason.INVALID_CODE,
-                    "HTTP ${e.code()}",
-                    e
-                )
-            } catch (e: IOException) {
-                throw OrganizationException(
-                    OrganizationException.Reason.NETWORK,
-                    e.message ?: e.javaClass.simpleName,
-                    e
-                )
-            } catch (e: RuntimeException) {
-                throw OrganizationException(
-                    OrganizationException.Reason.INVALID_CODE,
-                    "Unexpected server response",
-                    e
-                )
-            }
-            val config = res.data
-            if (res.code != CODE_SUCCESS || config == null || !config.isComplete) {
-                throw OrganizationException(
-                    OrganizationException.Reason.INVALID_CODE,
-                    "${res.message} (code ${res.code})"
-                )
-            }
-            return Organization(code, config)
+        } catch (e: IOException) {
+            throw OrganizationException(
+                OrganizationException.Reason.NETWORK,
+                e.message ?: e.javaClass.simpleName,
+                e
+            )
+        } catch (e: RuntimeException) {
+            throw OrganizationException(
+                OrganizationException.Reason.INVALID_CODE,
+                "Unexpected server response",
+                e
+            )
         }
+        val config = res.data
+        if (res.code != CODE_SUCCESS || config == null || !config.isComplete) {
+            throw OrganizationException(
+                OrganizationException.Reason.INVALID_CODE,
+                "${res.message} (code ${res.code})"
+            )
+        }
+        return Organization(code, config)
     }
 
     private interface Service {

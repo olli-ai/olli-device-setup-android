@@ -435,6 +435,15 @@ sdk.dir=/path/to/Android/sdk
 sample.api.baseUrl=<平台 API 地址>
 # “Continue with Google”：平台 Google Cloud 项目的 OAuth Web client ID
 sample.google.webClientId=<web client id>.apps.googleusercontent.com
+# 可选：对此组织代码使用以下 BLE 值，而不调用平台 API（6 项均需填写）
+sample.localOrg.code=<organization code>
+sample.localOrg.authPass=<auth pass>
+sample.localOrg.serviceUuid=<service UUID>
+sample.localOrg.authUuid=<auth UUID>
+sample.localOrg.scanWifiUuid=<scan Wifi UUID>
+sample.localOrg.connectWifiUuid=<connect Wifi UUID>
+# 可选：第 4 步为该组织发送的 MQTT token
+sample.localOrg.mqttToken=<MQTT token>
 ```
 
    Google 登录还需要在同一个 Google Cloud 项目中，为包名 `ai.olli.devicesetup.sample` 和您签名密钥的

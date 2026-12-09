@@ -10,6 +10,13 @@ plugins {
 //
 //   sample.api.baseUrl=...            OLLI BuddyOS platform API, staging by default
 //   sample.google.webClientId=...     OAuth Web client ID for "Continue with Google" (login screen)
+//   sample.localOrg.code=...          optional: for this organization code, use the BLE values below
+//   sample.localOrg.authPass=...      instead of the platform API (all six must be set)
+//   sample.localOrg.serviceUuid=...
+//   sample.localOrg.authUuid=...
+//   sample.localOrg.scanWifiUuid=...
+//   sample.localOrg.connectWifiUuid=...
+//   sample.localOrg.mqttToken=...     optional: MQTT token sent in step 4 for that organization
 val localProps = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
@@ -29,6 +36,13 @@ android {
 
         buildConfigField("String", "API_BASE_URL", localString("sample.api.baseUrl", "https://staging.api.platform.buddyos.ai"))
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", localString("sample.google.webClientId"))
+        buildConfigField("String", "LOCAL_ORG_CODE", localString("sample.localOrg.code"))
+        buildConfigField("String", "LOCAL_BLE_AUTH_PASS", localString("sample.localOrg.authPass"))
+        buildConfigField("String", "LOCAL_BLE_SERVICE_UUID", localString("sample.localOrg.serviceUuid"))
+        buildConfigField("String", "LOCAL_BLE_AUTH_UUID", localString("sample.localOrg.authUuid"))
+        buildConfigField("String", "LOCAL_BLE_SCAN_WIFI_UUID", localString("sample.localOrg.scanWifiUuid"))
+        buildConfigField("String", "LOCAL_BLE_CONNECT_WIFI_UUID", localString("sample.localOrg.connectWifiUuid"))
+        buildConfigField("String", "LOCAL_MQTT_TOKEN", localString("sample.localOrg.mqttToken"))
     }
 
     buildTypes {
