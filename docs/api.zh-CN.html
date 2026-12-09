@@ -100,7 +100,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">API 文档 · v1.1.0</div>
+  <div class="ver">API 文档 · v1.1.1</div>
   <div class="lang"><a href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a class="on" href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="搜索 API…（如 connect、BUSY）">
   <div id="toc">
@@ -161,7 +161,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>API 文档 – Olli Device Setup SDK（Android）</h1>
 <p class="lead">SDK 的全部公开 API，以易读的方式重新整理：每个函数都给出 Kotlin 和 Java 签名、参数表（类型、默认值、是否必填）、返回值、可能的错误以及示例。</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.1.0</code></span>
+  <span><code>ai.olli:olli-device-setup:1.1.1</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ 或 Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.zh-CN.md">集成指南（README）</a>
@@ -260,7 +260,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">属性</span></h3>
-<p>SDK 版本，例如 <code>"1.1.0"</code>。可写入日志 / 错误报告。</p>
+<p>SDK 版本，例如 <code>"1.1.1"</code>。可写入日志 / 错误报告。</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -670,7 +670,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>environment</code></td><td>服务器环境名称。</td><td>—</td></tr>
   <tr><td><code>dateTime</code></td><td>当前日期时间，用于设置设备时钟，格式 <code>yyyy.MM.dd-HH:mm:ss</code>。</td><td><code>"2026.12.02-10:30:00"</code></td></tr>
   <tr><td><code>refreshToken</code></td><td><span class="opt">可选，默认 <code>null</code>（1.0.6 起）。</span>Refresh token：<code>accessToken</code> 过期时设备用它获取新的 access token。为 <code>null</code> 时不发送给设备。</td><td>—</td></tr>
-  <tr><td><code>streamUrl</code></td><td><span class="opt">可选，默认 <code>null</code>（1.0.8 起）。</span>stream 服务器 URL。为 <code>null</code> 时以 <code>mqttUrl</code> 代替发送。</td><td>—</td></tr>
+  <tr><td><code>streamUrl</code></td><td><span class="opt">可选，默认 <code>null</code>（1.0.8 起）。</span>stream 服务器 URL。为 <code>null</code> 时不发送（1.0.8–1.1.0 会以 <code>mqttUrl</code> 代替发送）。</td><td>—</td></tr>
   <tr><td><code>serialNumber</code></td><td><span class="opt">可选，默认 <code>null</code>（1.0.8 起）。</span>设备序列号。为 <code>null</code> 时不发送给设备。</td><td>—</td></tr>
   <tr><td><code>applicationId</code></td><td><span class="opt">可选，默认 <code>null</code>（1.0.8 起）。</span>应用 ID。为 <code>null</code> 时不发送给设备。</td><td>—</td></tr>
   <tr><td><code>expiresAt</code></td><td><span class="opt">可选，默认 <code>null</code>（1.0.8 起）。</span><code>accessToken</code> 的过期时间。为 <code>null</code> 时不发送给设备。</td><td>—</td></tr>
@@ -682,7 +682,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
     password = wifiPassword,              <span class="c">// 若 !wifi.isSecured 则为 ""</span>
     accessToken = userAccessToken,
     refreshToken = userRefreshToken,      <span class="c">// 可选，null = 不发送</span>
-    streamUrl = STREAM_URL,               <span class="c">// 可选，null = mqttUrl</span>
+    streamUrl = STREAM_URL,               <span class="c">// 可选，null = 不发送</span>
     serialNumber = serialNumber,          <span class="c">// 可选，null = 不发送</span>
     applicationId = APPLICATION_ID,       <span class="c">// 可选，null = 不发送</span>
     expiresAt = tokenExpiresAt,           <span class="c">// 可选，null = 不发送</span>
@@ -782,7 +782,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">示例应用</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK（Android）· API 文档 v1.1.0 · 闭源，专有软件。</footer>
+<footer>Olli Device Setup SDK（Android）· API 文档 v1.1.1 · 闭源，专有软件。</footer>
 </main>
 </div>
 

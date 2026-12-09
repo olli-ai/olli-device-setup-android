@@ -1,0 +1,83 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ai.olli",
+    "module": "olli-device-setup",
+    "version": "1.1.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "olli-device-setup-1.1.1.aar",
+          "url": "olli-device-setup-1.1.1.aar",
+          "size": 443631,
+          "sha512": "533f6d1930d1627589bb059c8d50fafa101cbee3299e02b49e5a8785b41f69f36b7b39442d93a42a931ed0a8427f6c0041ce729f9f7130cc946205b176422689",
+          "sha256": "31e96fc015db13cb6670990c1d0c96f3ec9ce25a2276e5cdde07be598b88f949",
+          "sha1": "94577a4f0fdd17110c1c9b9eb024a57ebba012af",
+          "md5": "11e94c2d370373f01c0cee4684b70827"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "olli-device-setup-1.1.1.aar",
+          "url": "olli-device-setup-1.1.1.aar",
+          "size": 443631,
+          "sha512": "533f6d1930d1627589bb059c8d50fafa101cbee3299e02b49e5a8785b41f69f36b7b39442d93a42a931ed0a8427f6c0041ce729f9f7130cc946205b176422689",
+          "sha256": "31e96fc015db13cb6670990c1d0c96f3ec9ce25a2276e5cdde07be598b88f949",
+          "sha1": "94577a4f0fdd17110c1c9b9eb024a57ebba012af",
+          "md5": "11e94c2d370373f01c0cee4684b70827"
+        }
+      ]
+    }
+  ]
+}

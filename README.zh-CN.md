@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.1.0`
+- Artifact：`ai.olli:olli-device-setup:1.1.1`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.1.0")
+    implementation("ai.olli:olli-device-setup:1.1.1")
 }
 ```
 
@@ -198,7 +198,7 @@ lifecycleScope.launch {
 
     // 4. 发送 Wi-Fi 凭据和服务器信息。成功后 SDK 会自动断开连接。
     // 可选（null = 不发送给设备）：refreshToken、serialNumber、applicationId、expiresAt、voiceUrl。
-    // streamUrl 也是可选的：null = 以 mqttUrl 作为 stream URL 发送。
+    // streamUrl 也是可选的：null = 不发送。
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
         accessToken = accessToken, refreshToken = refreshToken, expiresAt = expiresAt,
@@ -247,7 +247,7 @@ override fun onDestroy() {
 ### 设备收到的内容（第 4 步）
 
 `setupDevice` / `changeWifi` 会把以下 `OlliSetupInput` 值发送给设备（通过 BLE 或设备 Wi-Fi，由 SDK 加密）。
-可选值为 `null` 时不会发送（`streamUrl` 除外，会以 `mqttUrl` 代替），因此旧固件仍可正常工作。
+可选值为 `null` 时不会发送，因此旧固件仍可正常工作。
 
 | 值 | 类型 | 必填 | 设备用途 |
 |---|---|---|---|
@@ -256,7 +256,7 @@ override fun onDestroy() {
 | `accessToken` | `String` | 是 | 以该用户身份向服务器注册设备。 |
 | `refreshToken` | `String?` | 否（1.0.6 起） | `accessToken` 过期时获取新的 access token。 |
 | `expiresAt` | `String?` | 否（1.0.8 起） | `accessToken` 的过期时间。 |
-| `streamUrl` | `String?` | 否（1.0.8 起） | stream 服务器 URL；为 `null` 时使用 `mqttUrl`。 |
+| `streamUrl` | `String?` | 否（1.0.8 起） | stream 服务器 URL；为 `null` 时不发送（1.0.8–1.1.0 会发送 `mqttUrl`）。 |
 | `voiceUrl` | `String?` | 否（1.0.8 起） | voice 服务器 URL。 |
 | `serialNumber` | `String?` | 否（1.0.8 起） | 设备序列号。 |
 | `applicationId` | `String?` | 否（1.0.8 起） | 应用 ID。 |

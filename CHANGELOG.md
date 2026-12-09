@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2026-12-09
+
+- `OlliSetupInput.streamUrl`: `stream_url` is now sent to the device only when `streamUrl` is set.
+  `null` (default) = not sent; before, `mqttUrl` was sent in its place. No API change.
+
 ## 1.1.0 - 2026-12-09
 
 - Detailed setup log (step 4, `setupDevice` / `changeWifi`, Bluetooth and Wifi) in the step-by-step

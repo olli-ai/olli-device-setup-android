@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.1.0`
+- Artifact: `ai.olli:olli-device-setup:1.1.1`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.1.0")
+    implementation("ai.olli:olli-device-setup:1.1.1")
 }
 ```
 
@@ -207,7 +207,7 @@ lifecycleScope.launch {
 
     // 4. Send Wifi credentials + server info. On success the SDK disconnects by itself.
     // Optional (null = not sent to the device): refreshToken, serialNumber, applicationId, expiresAt, voiceUrl.
-    // streamUrl is optional too: null = mqttUrl is sent as the stream URL.
+    // streamUrl is optional too: null = not sent.
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
         accessToken = accessToken, refreshToken = refreshToken, expiresAt = expiresAt,
@@ -261,8 +261,8 @@ Default timeouts:
 ### What the device receives (step 4)
 
 `setupDevice` / `changeWifi` send these `OlliSetupInput` values to the device (over BLE or the device
-Wifi, encrypted by the SDK). Optional values that are `null` are not sent at all (except `streamUrl`,
-replaced by `mqttUrl`), so older firmware keeps working.
+Wifi, encrypted by the SDK). Optional values that are `null` are not sent at all
+(nothing replaces them), so older firmware keeps working.
 
 | Value | Type | Required | What the device does with it |
 |---|---|---|---|
@@ -271,7 +271,7 @@ replaced by `mqttUrl`), so older firmware keeps working.
 | `accessToken` | `String` | yes | Registers itself with the server for this user. |
 | `refreshToken` | `String?` | no (1.0.6+) | Gets a new access token when `accessToken` expires. |
 | `expiresAt` | `String?` | no (1.0.8+) | Expiry time of `accessToken`. |
-| `streamUrl` | `String?` | no (1.0.8+) | Stream server URL; `mqttUrl` is used when `null`. |
+| `streamUrl` | `String?` | no (1.0.8+) | Stream server URL; not sent when `null` (1.0.8–1.1.0: `mqttUrl` was sent). |
 | `voiceUrl` | `String?` | no (1.0.8+) | Voice server URL. |
 | `serialNumber` | `String?` | no (1.0.8+) | Device serial number. |
 | `applicationId` | `String?` | no (1.0.8+) | Application id. |

@@ -707,7 +707,7 @@ class MainActivity : ComponentActivity() {
         "input.voiceUrl" to i.voiceUrl,
         "input.serialNumber" to i.serialNumber,
         "input.applicationId" to i.applicationId,
-        "input.streamUrl" to (i.streamUrl ?: "null (= mqttUrl)"),
+        "input.streamUrl" to (i.streamUrl ?: "null (not sent)"),
     )
 
     /** Device date time format of step 4. */

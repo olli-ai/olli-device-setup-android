@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.1.0`
+- Artifact: `ai.olli:olli-device-setup:1.1.1`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Từ bản 1.0.9, xác thực Bluetooth cần firmware thiết bị mới: với firmware cũ, `connect` thất bại với
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.1.0")
+    implementation("ai.olli:olli-device-setup:1.1.1")
 }
 ```
 
@@ -206,7 +206,7 @@ lifecycleScope.launch {
 
     // 4. Gửi thông tin Wifi + server. Khi thành công, SDK tự ngắt kết nối.
     // Không bắt buộc (null = không gửi cho thiết bị): refreshToken, serialNumber, applicationId, expiresAt, voiceUrl.
-    // streamUrl cũng không bắt buộc: null = gửi mqttUrl làm stream URL.
+    // streamUrl cũng không bắt buộc: null = không gửi.
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
         accessToken = accessToken, refreshToken = refreshToken, expiresAt = expiresAt,
@@ -257,8 +257,8 @@ Timeout mặc định (ms):
 ### Thiết bị nhận được gì (bước 4)
 
 `setupDevice` / `changeWifi` gửi các giá trị sau của `OlliSetupInput` cho thiết bị (qua BLE hoặc Wifi
-của thiết bị, được SDK mã hoá). Giá trị không bắt buộc mà là `null` thì không được gửi (trừ `streamUrl`,
-được thay bằng `mqttUrl`), nên firmware cũ vẫn chạy bình thường.
+của thiết bị, được SDK mã hoá). Giá trị không bắt buộc mà là `null` thì không được gửi
+(không có giá trị thay thế), nên firmware cũ vẫn chạy bình thường.
 
 | Giá trị | Kiểu | Bắt buộc | Thiết bị dùng để |
 |---|---|---|---|
@@ -267,7 +267,7 @@ của thiết bị, được SDK mã hoá). Giá trị không bắt buộc mà l
 | `accessToken` | `String` | có | Đăng ký thiết bị với server cho người dùng này. |
 | `refreshToken` | `String?` | không (từ 1.0.6) | Lấy access token mới khi `accessToken` hết hạn. |
 | `expiresAt` | `String?` | không (từ 1.0.8) | Thời điểm hết hạn của `accessToken`. |
-| `streamUrl` | `String?` | không (từ 1.0.8) | URL server stream; dùng `mqttUrl` khi là `null`. |
+| `streamUrl` | `String?` | không (từ 1.0.8) | URL server stream; không gửi khi là `null` (1.0.8–1.1.0: gửi `mqttUrl`). |
 | `voiceUrl` | `String?` | không (từ 1.0.8) | URL server voice. |
 | `serialNumber` | `String?` | không (từ 1.0.8) | Số serial của thiết bị. |
 | `applicationId` | `String?` | không (từ 1.0.8) | Application id. |
