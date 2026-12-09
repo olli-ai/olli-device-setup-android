@@ -11,7 +11,7 @@ Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low 
 - Từ bản 1.0.9, xác thực Bluetooth cần firmware thiết bị mới: với firmware cũ, `connect` thất bại với
   `AUTH_FAILED`.
 - Tài liệu API: [api.vi.html](https://olli-ai.github.io/olli-device-setup-android/api.vi.html), Tham chiếu Dokka: [website](https://olli-ai.github.io/olli-device-setup-android/).
-- Hướng dẫn firmware (cho bên làm thiết bị): [firmware.vi.html](https://olli-ai.github.io/olli-device-setup-android/firmware.vi.html).
+- Hướng dẫn firmware (cho bên làm thiết bị): [olli-device-firmware-guide](https://olli-ai.github.io/olli-device-firmware-guide/vi.html).
 
 ## 1. Thêm dependency
 
@@ -489,11 +489,11 @@ cd sample && ./gradlew :app:installDebug
 
 ## 7. Firmware thiết bị
 
-Bạn làm firmware cho thiết bị? [Hướng dẫn firmware](https://olli-ai.github.io/olli-device-setup-android/firmware.vi.html) mô tả những gì firmware phải làm
+Bạn làm firmware cho thiết bị? [Hướng dẫn firmware](https://olli-ai.github.io/olli-device-firmware-guide/vi.html) mô tả những gì firmware phải làm
 để dùng được với SDK này, theo cả hai cách (Bluetooth, ưu tiên, và Wifi access point), mỗi cách 4 bước:
 tên thiết bị, service và characteristic GATT, xác thực AES (kèm dữ liệu mẫu để kiểm tra), danh sách Wifi,
 thông tin setup thiết bị nhận được, các câu trả lời của thiết bị, mã lỗi và thời gian chờ.
-Có bản [English](https://olli-ai.github.io/olli-device-setup-android/firmware.html) và [简体中文](https://olli-ai.github.io/olli-device-setup-android/firmware.zh-CN.html).
+Có bản [English](https://olli-ai.github.io/olli-device-firmware-guide/) và [简体中文](https://olli-ai.github.io/olli-device-firmware-guide/zh-CN.html).
 
 ## Giấy phép
 

@@ -10,7 +10,7 @@
 - Kotlin 协程 API + Java 回调 API
 - 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
 - API 文档：[api.zh-CN.html](https://olli-ai.github.io/olli-device-setup-android/api.zh-CN.html)，Dokka 参考：[网站](https://olli-ai.github.io/olli-device-setup-android/)。
-- 固件指南（面向设备厂商）：[firmware.zh-CN.html](https://olli-ai.github.io/olli-device-setup-android/firmware.zh-CN.html)。
+- 固件指南（面向设备厂商）：[olli-device-firmware-guide](https://olli-ai.github.io/olli-device-firmware-guide/zh-CN.html)。
 
 ## 1. 添加依赖
 
@@ -472,9 +472,9 @@ cd sample && ./gradlew :app:installDebug
 
 ## 7. 设备固件
 
-开发设备固件？[固件指南](https://olli-ai.github.io/olli-device-setup-android/firmware.zh-CN.html)说明了固件为配合本 SDK 需要实现的内容，包括两种方式（蓝牙，优先；
+开发设备固件？[固件指南](https://olli-ai.github.io/olli-device-firmware-guide/zh-CN.html)说明了固件为配合本 SDK 需要实现的内容，包括两种方式（蓝牙，优先；
 以及 Wi-Fi 热点），每种 4 个步骤：设备名称、GATT 服务和特征、AES 认证（附测试向量）、Wi-Fi 列表、设备收到的
-配置数据、设备的应答、设备错误码和超时时间。另有 [English](https://olli-ai.github.io/olli-device-setup-android/firmware.html) 和 [Tiếng Việt](https://olli-ai.github.io/olli-device-setup-android/firmware.vi.html) 版本。
+配置数据、设备的应答、设备错误码和超时时间。另有 [English](https://olli-ai.github.io/olli-device-firmware-guide/) 和 [Tiếng Việt](https://olli-ai.github.io/olli-device-firmware-guide/vi.html) 版本。
 
 ## 许可
 

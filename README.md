@@ -11,7 +11,7 @@ find the device, connect, let the user pick a Wifi network, and register the dev
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
   `connect` fails with `AUTH_FAILED`.
 - API guide: [api.html](https://olli-ai.github.io/olli-device-setup-android/api.html), Dokka reference: [website](https://olli-ai.github.io/olli-device-setup-android/).
-- Firmware guide (for device makers): [firmware.html](https://olli-ai.github.io/olli-device-setup-android/firmware.html).
+- Firmware guide (for device makers): [olli-device-firmware-guide](https://olli-ai.github.io/olli-device-firmware-guide/).
 
 ## 1. Add the dependency
 
@@ -492,11 +492,11 @@ cd sample && ./gradlew :app:installDebug
 
 ## 7. Device firmware
 
-Making the device itself? The [firmware guide](https://olli-ai.github.io/olli-device-setup-android/firmware.html) describes what the firmware must do
+Making the device itself? The [firmware guide](https://olli-ai.github.io/olli-device-firmware-guide/) describes what the firmware must do
 for this SDK, with both methods (Bluetooth, preferred, and Wifi access point), 4 steps each: device
 name, GATT service and characteristics, the AES authentication (with a test vector), the Wifi list,
 the setup data the device receives, its answers, the device error codes and the timeouts.
-Also in [Tiếng Việt](https://olli-ai.github.io/olli-device-setup-android/firmware.vi.html) and [简体中文](https://olli-ai.github.io/olli-device-setup-android/firmware.zh-CN.html).
+Also in [Tiếng Việt](https://olli-ai.github.io/olli-device-firmware-guide/vi.html) and [简体中文](https://olli-ai.github.io/olli-device-firmware-guide/zh-CN.html).
 
 ## License
 

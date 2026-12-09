@@ -731,7 +731,9 @@ class MainActivity : ComponentActivity() {
                 accessToken = binding.accessToken.text.toString(),
                 timezone = binding.timezone.optional() ?: TimeZone.getDefault().id,
                 language = binding.language.optional() ?: DEFAULT_LANGUAGE,
-                mqttToken = BuildConfig.LOCAL_MQTT_TOKEN.ifBlank { binding.mqttToken.text.toString() },
+//                mqttToken = binding.mqttToken.text.toString(),
+                mqttToken = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6IkhITVNUMjYzMjAwMDAwNTciLCJ1c2VyX2lkIjozODg0LCJpYXQiOjE3OTYxODU4NjcsImlzcyI6ImJ1ZGR5b3MtdXNlci1zZXJ2aWNlIiwiYWNsIjpbeyJwZXJtaXNzaW9uIjoiYWxsb3ciLCJhY3Rpb24iOiJwdWJsaXNoIiwidG9waWMiOiJzdGFnaW5nL3YxL2RldmljZS9ISE1TVDI2MzIwMDAwMDU3L2V2ZW50In0seyJwZXJtaXNzaW9uIjoiYWxsb3ciLCJhY3Rpb24iOiJwdWJsaXNoIiwidG9waWMiOiJzdGFnaW5nL3YxL2RldmljZS9ISE1TVDI2MzIwMDAwMDU3L3dlYnJ0Yy9zaWduYWxsaW5nIn0seyJwZXJtaXNzaW9uIjoiYWxsb3ciLCJhY3Rpb24iOiJzdWJzY3JpYmUiLCJ0b3BpYyI6InN0YWdpbmcvdjEvZGV2aWNlL0hITVNUMjYzMjAwMDAwNTcvZGlyZWN0aXZlIn0seyJhY3Rpb24iOiJhbGwiLCJwZXJtaXNzaW9uIjoiZGVueSIsInRvcGljIjoiIyJ9XSwiZW52aXJvbm1lbnQiOiJzdGFnaW5nIn0.nACi2QfJQGyhXIFTQ1c4pqljq0r5fUkp7WziiUbvPRs",
+//                mqttToken = BuildConfig.LOCAL_MQTT_TOKEN.ifBlank { binding.mqttToken.text.toString() },
                 environment = binding.environment.text.toString(),
                 dateTime = binding.dateTime.optional() ?: nowDateTime(),
                 streamUrl = binding.mqttUrl.text.toString()
