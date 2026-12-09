@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.10 - 2026-12-09
+
+- Detailed Bluetooth authentication diagnostics in the step-by-step log (`logListener`) and in
+  `OlliResult.Failure.message`: each part is logged (`Auth 1/4` enable notifications, `2/4` write the
+  request, `3/4` wait for the device, `4/4` read and check the answer), and an `AUTH_FAILED` says why:
+  the answer cannot be decrypted (device firmware not up to date for SDK 1.0.9+), the device
+  `authPass` differs from `OlliBleConfig.authPass` (lengths only), wrong answer number, or bad
+  format. A GATT failure says which part failed. Secrets are never logged. No API change.
+
 ## 1.0.9 - 2026-12-09
 
 - **Device firmware compatibility:** the Bluetooth authentication with the device (`connect`, BLE)

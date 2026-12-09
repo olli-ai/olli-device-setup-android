@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.9`
+- Artifact: `ai.olli:olli-device-setup:1.0.10`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.9")
+    implementation("ai.olli:olli-device-setup:1.0.10")
 }
 ```
 
