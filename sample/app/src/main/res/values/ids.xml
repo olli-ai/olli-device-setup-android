@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- View tag: the clear button stays visible when its field is empty (ui/ClearableField.kt). -->
+    <item name="clear_always_visible" type="id" />
+</resources>

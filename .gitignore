@@ -7,3 +7,21 @@ local.properties
 .cxx/
 .kotlin/
 captures/
+
+# Build outputs outside build/ (APK / bundle copies, compiled classes, native, profiler, lint)
+# Not *.aar: the SDK releases in docs/maven/ are committed.
+*.apk
+*.aab
+*.ap_
+*.apks
+*.dex
+*.class
+.externalNativeBuild/
+*.hprof
+lint-results*.html
+lint-results*.xml
+output-metadata.json
+# Gradle / IDE caches
+.navigation/
+.vscode/
+*.log
