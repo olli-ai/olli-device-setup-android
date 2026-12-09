@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 - 2026-12-09
+
+- Detailed setup log (step 4, `setupDevice` / `changeWifi`, Bluetooth and Wifi) in the step-by-step
+  log (`logListener`):
+  - `Setup data sent: ...`: every `OlliSetupInput` value sent to the device, by property name.
+    The Wifi password and the tokens are replaced by their length; optional values that are not
+    sent (`null`) are listed.
+  - `Device answer: ...` (Wifi: `Device answer #n (HTTP code): ...`): every message of the device,
+    as received, for example `{"status":"connected"}`, `{"id":123,"device_id":"SN"}` or
+    `{"status":"failed","code":10002}`. Values of secret-looking keys are replaced by their length.
+  - Bluetooth: the device echo of the setup data is logged by its length only.
+
+  No API change.
+
 ## 1.0.10 - 2026-12-09
 
 - Detailed Bluetooth authentication diagnostics in the step-by-step log (`logListener`) and in

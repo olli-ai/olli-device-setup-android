@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.0.10`
+- Artifact: `ai.olli:olli-device-setup:1.1.0`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Từ bản 1.0.9, xác thực Bluetooth cần firmware thiết bị mới: với firmware cũ, `connect` thất bại với
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.0.10")
+    implementation("ai.olli:olli-device-setup:1.1.0")
 }
 ```
 
