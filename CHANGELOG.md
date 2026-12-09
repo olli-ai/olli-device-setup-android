@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.9 - 2026-12-09
+
+- **Device firmware compatibility:** the Bluetooth authentication with the device (`connect`, BLE)
+  uses new protocol credentials. It needs device firmware that supports them: with older firmware
+  `connect` fails with `AUTH_FAILED`. No API change.
+
 ## 1.0.8 - 2026-12-08
 
 - New optional `OlliSetupInput` values (all `String?`, default `null`), sent to the device in step 4
