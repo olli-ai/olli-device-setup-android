@@ -105,6 +105,8 @@
     <string name="ble_scan_wifi_uuid">scan_wifi_uuid</string>
     <string name="ble_auth_uuid">auth_uuid</string>
     <string name="ble_connect_wifi_uuid">connect_wifi_uuid</string>
+    <string name="ble_aes_key">aes_key</string>
+    <string name="ble_aes_iv">aes_iv</string>
     <string name="action_copy_all">Copy all</string>
     <string name="copied">Copied successfully</string>
     <!-- Device onboarding -->

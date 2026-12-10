@@ -96,6 +96,8 @@ class MainActivity : ComponentActivity() {
             serviceUuid = c.serviceUuid.orEmpty(),
             authUuid = c.authUuid.orEmpty(),
             scanWifiUuid = c.scanWifiUuid.orEmpty(),
+            aesKey = c.aesKey.orEmpty(),
+            aesIv = c.aesIv.orEmpty(),
         )
     }
     private val connectWifiUuid by lazy { organization!!.config.connectWifiUuid.orEmpty() }
@@ -389,6 +391,8 @@ class MainActivity : ComponentActivity() {
             R.string.ble_scan_wifi_uuid to c.scanWifiUuid,
             R.string.ble_auth_uuid to c.authUuid,
             R.string.ble_connect_wifi_uuid to c.connectWifiUuid,
+            R.string.ble_aes_key to c.aesKey,
+            R.string.ble_aes_iv to c.aesIv,
         ).map { (label, value) -> getString(label) to value.orEmpty() }
         binding.bleInfoTitle.text = getString(R.string.ble_info_title, org.code)
         binding.bleInfoValues.text = rows.joinToString("\n") { (k, v) -> "$k: $v" }
@@ -747,7 +751,7 @@ class MainActivity : ComponentActivity() {
         binding.scroll.post { binding.scroll.smoothScrollTo(0, 0) }
     }
 
-    /** BLE values passed with a BLUETOOTH step (auth pass hidden). */
+    /** BLE values passed with a BLUETOOTH step (auth pass and AES key / IV hidden). */
     private fun bleConfigLog(): List<Pair<String, Any?>> =
         if (type != OlliConnectionType.BLUETOOTH) listOf("bleConfig" to "null (WIFI)")
         else listOf(
@@ -755,6 +759,8 @@ class MainActivity : ComponentActivity() {
             "bleConfig.serviceUuid" to bleConfig.serviceUuid,
             "bleConfig.authUuid" to bleConfig.authUuid,
             "bleConfig.scanWifiUuid" to bleConfig.scanWifiUuid,
+            "bleConfig.aesKey" to Redact.secret(bleConfig.aesKey),
+            "bleConfig.aesIv" to Redact.secret(bleConfig.aesIv),
             "bleConfig.mtuSize" to bleConfig.mtuSize,
             "bleConfig.packageLength" to bleConfig.packageLength,
         )

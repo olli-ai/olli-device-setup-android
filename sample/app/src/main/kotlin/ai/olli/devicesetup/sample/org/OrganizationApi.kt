@@ -13,7 +13,7 @@ import java.io.IOException
 
 /**
  * GET {baseUrl}/api/organizations/{code}/device-setup  (Authorization: Bearer <accessToken>)
- * → {"code": 1000, "data": {auth_pass, service_uuid, scan_wifi_uuid, auth_uuid, connect_wifi_uuid}}
+ * → {"code": 1000, "data": {auth_pass, service_uuid, scan_wifi_uuid, auth_uuid, connect_wifi_uuid, aes_key, aes_iv}}
  */
 class OrganizationApi(context: Context) {
 
@@ -33,7 +33,9 @@ class OrganizationApi(context: Context) {
             authUuid = BuildConfig.LOCAL_BLE_AUTH_UUID,
             scanWifiUuid = BuildConfig.LOCAL_BLE_SCAN_WIFI_UUID,
             connectWifiUuid = BuildConfig.LOCAL_BLE_CONNECT_WIFI_UUID,
-        )
+            aesKey = BuildConfig.LOCAL_BLE_AES_KEY,
+            aesIv = BuildConfig.LOCAL_BLE_AES_IV,
+        ).takeIf { it.isComplete }
     }
 
     private val service = PlatformRetrofit.create(
