@@ -247,17 +247,19 @@ public final class ai.olli.devicesetup.model.OlliBleConfig {
   public static final ai.olli.devicesetup.model.OlliBleConfig$Companion Companion;
   public static final int DEFAULT_MTU_SIZE;
   public static final int DEFAULT_PACKAGE_LENGTH;
-  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String);
-  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, int, kotlin.jvm.internal.DefaultConstructorMarker);
-  public static ai.olli.devicesetup.model.OlliBleConfig copy$default(ai.olli.devicesetup.model.OlliBleConfig, int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, int, java.lang.Object);
-  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
-  public ai.olli.devicesetup.model.OlliBleConfig(java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public static ai.olli.devicesetup.model.OlliBleConfig copy$default(ai.olli.devicesetup.model.OlliBleConfig, int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.Object);
+  public ai.olli.devicesetup.model.OlliBleConfig(int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public ai.olli.devicesetup.model.OlliBleConfig(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
   public final int getMtuSize();
   public final java.lang.String getAuthPass();
   public final java.lang.String getServiceUuid();
   public final java.lang.String getAuthUuid();
   public final int getPackageLength();
   public final java.lang.String getScanWifiUuid();
+  public final java.lang.String getAesKey();
+  public final java.lang.String getAesIv();
   public java.lang.String toString();
   public final int component1();
   public final java.lang.String component2();
@@ -265,7 +267,9 @@ public final class ai.olli.devicesetup.model.OlliBleConfig {
   public final java.lang.String component4();
   public final int component5();
   public final java.lang.String component6();
-  public final ai.olli.devicesetup.model.OlliBleConfig copy(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String);
+  public final java.lang.String component7();
+  public final java.lang.String component8();
+  public final ai.olli.devicesetup.model.OlliBleConfig copy(int, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, java.lang.String);
   public int hashCode();
   public boolean equals(java.lang.Object);
 }

@@ -99,7 +99,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">API guide · v1.1.1</div>
+  <div class="ver">API guide · v1.2.0</div>
   <div class="lang"><a class="on" href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="Search the API… (e.g. connect, BUSY)">
   <div id="toc">
@@ -160,7 +160,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>API guide – Olli Device Setup SDK for Android</h1>
 <p class="lead">The whole public API of the SDK, written to be easy to read: every function has its Kotlin and Java signature, a parameter table (type, default, required or not), the return value, the errors you can get and an example.</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.1.1</code></span>
+  <span><code>ai.olli:olli-device-setup:1.2.0</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ or Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android">Integration guide (README)</a>
@@ -259,7 +259,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">property</span></h3>
-<p>SDK version, for example <code>"1.1.1"</code>. Useful in logs and bug reports.</p>
+<p>SDK version, for example <code>"1.2.0"</code>. Useful in logs and bug reports.</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -363,7 +363,7 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
   <tr><td><code>bleConfig</code></td><td><a href="#OlliBleConfig"><code>OlliBleConfig?</code></a></td><td><span class="req">required for BLUETOOTH</span></td><td>BLE firmware parameters provided by OLLI BuddyOS. WIFI: pass <code>null</code>.</td></tr>
 </table>
 <p><b>Common errors:</b> <code>NOT_CONNECTED</code> (<code>connect</code> not called), <code>INVALID_ARGUMENT</code> (no <code>bleConfig</code>), <code>AUTH_FAILED</code>, <code>MTU_FAILED</code>, <code>WIFI_LIST_FAILED</code>, <code>WIFI_LIST_TIMEOUT</code>, <code>DEVICE_DISCONNECTED</code>.</p>
-<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>)
+<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, aesKey = <span class="s">"&lt;aes_key&gt;"</span>, aesIv = <span class="s">"&lt;aes_iv&gt;"</span>)
 <span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = <span class="s">2</span>)) {
     <span class="k">is</span> OlliResult.Success -&gt; showWifiPicker(r.data)
     <span class="k">is</span> OlliResult.Failure -&gt; showError(r)
@@ -489,7 +489,7 @@ OlliDeviceSetup.init(context, config)</pre>
 }</pre>
 
 <h3 id="OlliLogEntry">OlliLogEntry <span class="tag cls">class</span></h3>
-<p>One log line. Never contains passwords, tokens, the <code>authPass</code> or request/response bodies — safe to attach to bug reports.</p>
+<p>One log line. Never contains passwords, tokens, the <code>authPass</code>, <code>aesKey</code> / <code>aesIv</code> or request/response bodies — safe to attach to bug reports.</p>
 <table>
   <tr><th>Property</th><th>Type</th><th>Description</th></tr>
   <tr><td><code>timeMillis</code></td><td><code>Long</code></td><td><code>System.currentTimeMillis()</code> when created.</td></tr>
@@ -625,24 +625,28 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>serviceUuid</code></td><td><code>String</code></td><td><span class="req">required</span></td><td>GATT service holding the characteristics (<code>SERVICE_UUID</code>).</td></tr>
   <tr><td><code>authUuid</code></td><td><code>String</code></td><td><span class="req">required</span></td><td>Authentication characteristic (<code>AUTH_UUID</code>).</td></tr>
   <tr><td><code>scanWifiUuid</code></td><td><code>String</code></td><td><span class="req">required</span></td><td>Characteristic used to ask for the Wifi list (<code>SCAN_WIFI_UUID</code>).</td></tr>
+  <tr><td><code>aesKey</code></td><td><code>String</code></td><td><span class="req">required</span></td><td><span class="opt">Since 1.2.0.</span> AES-256 key of the BLE authentication handshake (BuddyOS <code>aes_key</code>): text whose UTF-8 bytes are the key, exactly 32 bytes. Malformed → <code>INVALID_ARGUMENT</code>, not the firmware key → <code>AUTH_FAILED</code>.</td></tr>
+  <tr><td><code>aesIv</code></td><td><code>String</code></td><td><span class="req">required</span></td><td><span class="opt">Since 1.2.0.</span> AES IV of the BLE authentication handshake (BuddyOS <code>aes_iv</code>): 16 bytes written as 32 hex digits (case ignored). Malformed → <code>INVALID_ARGUMENT</code>, not the firmware IV → <code>AUTH_FAILED</code>.</td></tr>
   <tr><td><code>mtuSize</code></td><td><code>Int</code></td><td><span class="opt">default 517</span></td><td>MTU to request (<code>DEFAULT_MTU_SIZE</code>).</td></tr>
   <tr><td><code>packageLength</code></td><td><code>Int</code></td><td><span class="opt">default 200</span></td><td>Maximum bytes per BLE write; longer data is split (<code>DEFAULT_PACKAGE_LENGTH</code>).</td></tr>
 </table>
-<p>Constants: <code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>, <code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>. <code>toString()</code> hides <code>authPass</code>.</p>
+<p>Constants: <code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>, <code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>. <code>toString()</code> hides <code>authPass</code>, <code>aesKey</code> and <code>aesIv</code>.</p>
 <div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
 <pre><span class="k">val</span> bleConfig = OlliBleConfig(
     authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
+    aesKey = <span class="s">"&lt;OLLI BuddyOS: aes_key&gt;"</span>,
+    aesIv = <span class="s">"&lt;OLLI BuddyOS: aes_iv&gt;"</span>,
     <span class="c">// mtuSize = 517, packageLength = 200  (optional)</span>
 )</pre>
-<pre hidden><span class="c">// 4 required values (mtuSize = 517, packageLength = 200)</span>
-<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid);
+<pre hidden><span class="c">// 6 required values (mtuSize = 517, packageLength = 200)</span>
+<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid, aesKey, aesIv);
 <span class="c">// custom mtuSize</span>
-<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid);
-<span class="c">// every value: mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid</span>
-<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid);</pre></div>
+<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid, aesKey, aesIv);
+<span class="c">// every value: mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid, aesKey, aesIv</span>
+<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid, aesKey, aesIv);</pre></div>
 
 <h2 id="OlliWifiNetwork">OlliWifiNetwork <span class="tag cls">data class</span></h2>
 <p><code>ai.olli.devicesetup.model</code> — a Wifi network seen by the device (result of step 3).</p>
@@ -725,7 +729,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td>3003</td><td><code>GATEWAY_NOT_FOUND</code></td><td>Joined the device access point but no gateway address</td><td>Try again</td></tr>
   <tr><td>3004</td><td><code>DEVICE_DISCONNECTED</code></td><td>Connection lost during step 3/4 before the setup completed. The SDK closed the connection</td><td>Go back to step 2, call <code>connect</code> again</td></tr>
   <tr><td>3005</td><td><code>CONNECT_REJECTED</code></td><td>WIFI, Android 10+: the user rejected / dismissed the system Wifi dialog. Not retried</td><td>Ask the user, then call <code>connect</code> again</td></tr>
-  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>BLE authentication failed (wrong <code>authPass</code>)</td><td>Check <code>OlliBleConfig</code></td></tr>
+  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>BLE authentication failed (wrong <code>authPass</code>, <code>aesKey</code> or <code>aesIv</code>)</td><td>Check <code>OlliBleConfig</code></td></tr>
   <tr><td>4001</td><td><code>MTU_FAILED</code></td><td>MTU request failed</td><td>Try again</td></tr>
   <tr><td>4002</td><td><code>WIFI_LIST_FAILED</code></td><td>Step 3 failed</td><td>Try again</td></tr>
   <tr><td>4003</td><td><code>WIFI_LIST_TIMEOUT</code></td><td>Step 3 timed out</td><td>Try again</td></tr>
@@ -781,7 +785,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">Sample app</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK for Android · API guide v1.1.1 · Closed source, proprietary.</footer>
+<footer>Olli Device Setup SDK for Android · API guide v1.2.0 · Closed source, proprietary.</footer>
 </main>
 </div>
 

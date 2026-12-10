@@ -100,7 +100,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">API 文档 · v1.1.1</div>
+  <div class="ver">API 文档 · v1.2.0</div>
   <div class="lang"><a href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a class="on" href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="搜索 API…（如 connect、BUSY）">
   <div id="toc">
@@ -161,7 +161,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>API 文档 – Olli Device Setup SDK（Android）</h1>
 <p class="lead">SDK 的全部公开 API，以易读的方式重新整理：每个函数都给出 Kotlin 和 Java 签名、参数表（类型、默认值、是否必填）、返回值、可能的错误以及示例。</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.1.1</code></span>
+  <span><code>ai.olli:olli-device-setup:1.2.0</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ 或 Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.zh-CN.md">集成指南（README）</a>
@@ -260,7 +260,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">属性</span></h3>
-<p>SDK 版本，例如 <code>"1.1.1"</code>。可写入日志 / 错误报告。</p>
+<p>SDK 版本，例如 <code>"1.2.0"</code>。可写入日志 / 错误报告。</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -364,7 +364,7 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
   <tr><td><code>bleConfig</code></td><td><a href="#OlliBleConfig"><code>OlliBleConfig?</code></a></td><td><span class="req">BLUETOOTH 必填</span></td><td>由 OLLI BuddyOS 提供的 BLE 固件参数。WIFI：传 <code>null</code>。</td></tr>
 </table>
 <p><b>常见错误：</b><code>NOT_CONNECTED</code>（未调用 <code>connect</code>）、<code>INVALID_ARGUMENT</code>（缺少 <code>bleConfig</code>）、<code>AUTH_FAILED</code>、<code>MTU_FAILED</code>、<code>WIFI_LIST_FAILED</code>、<code>WIFI_LIST_TIMEOUT</code>、<code>DEVICE_DISCONNECTED</code>。</p>
-<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>)
+<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, aesKey = <span class="s">"&lt;aes_key&gt;"</span>, aesIv = <span class="s">"&lt;aes_iv&gt;"</span>)
 <span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = <span class="s">2</span>)) {
     <span class="k">is</span> OlliResult.Success -&gt; showWifiPicker(r.data)
     <span class="k">is</span> OlliResult.Failure -&gt; showError(r)
@@ -490,7 +490,7 @@ OlliDeviceSetup.init(context, config)</pre>
 }</pre>
 
 <h3 id="OlliLogEntry">OlliLogEntry <span class="tag cls">class</span></h3>
-<p>一条日志。永远不包含密码、token、<code>authPass</code> 或请求/响应内容——可附加到错误报告中。</p>
+<p>一条日志。永远不包含密码、token、<code>authPass</code>、<code>aesKey</code> / <code>aesIv</code> 或请求/响应内容——可附加到错误报告中。</p>
 <table>
   <tr><th>属性</th><th>类型</th><th>说明</th></tr>
   <tr><td><code>timeMillis</code></td><td><code>Long</code></td><td>创建时的 <code>System.currentTimeMillis()</code>。</td></tr>
@@ -626,24 +626,28 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>serviceUuid</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>包含所有 characteristic 的 GATT service（<code>SERVICE_UUID</code>）。</td></tr>
   <tr><td><code>authUuid</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>认证 characteristic（<code>AUTH_UUID</code>）。</td></tr>
   <tr><td><code>scanWifiUuid</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td>用于获取 Wi-Fi 列表的 characteristic（<code>SCAN_WIFI_UUID</code>）。</td></tr>
+  <tr><td><code>aesKey</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td><span class="opt">1.2.0 起。</span>BLE 认证的 AES-256 密钥（BuddyOS <code>aes_key</code>）：其 UTF-8 字节即为密钥，必须正好 32 字节。格式错误 → <code>INVALID_ARGUMENT</code>，与固件密钥不一致 → <code>AUTH_FAILED</code>。</td></tr>
+  <tr><td><code>aesIv</code></td><td><code>String</code></td><td><span class="req">必填</span></td><td><span class="opt">1.2.0 起。</span>BLE 认证的 AES IV（BuddyOS <code>aes_iv</code>）：16 字节，写成 32 位十六进制（不区分大小写）。格式错误 → <code>INVALID_ARGUMENT</code>，与固件 IV 不一致 → <code>AUTH_FAILED</code>。</td></tr>
   <tr><td><code>mtuSize</code></td><td><code>Int</code></td><td><span class="opt">默认 517</span></td><td>请求的 MTU（<code>DEFAULT_MTU_SIZE</code>）。</td></tr>
   <tr><td><code>packageLength</code></td><td><code>Int</code></td><td><span class="opt">默认 200</span></td><td>每次 BLE 写入的最大字节数；更长的数据会被拆分（<code>DEFAULT_PACKAGE_LENGTH</code>）。</td></tr>
 </table>
-<p>常量：<code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>、<code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>。<code>toString()</code> 会隐藏 <code>authPass</code>。</p>
+<p>常量：<code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>、<code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>。<code>toString()</code> 会隐藏 <code>authPass</code>、<code>aesKey</code> 和 <code>aesIv</code>。</p>
 <div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
 <pre><span class="k">val</span> bleConfig = OlliBleConfig(
     authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
+    aesKey = <span class="s">"&lt;OLLI BuddyOS: aes_key&gt;"</span>,
+    aesIv = <span class="s">"&lt;OLLI BuddyOS: aes_iv&gt;"</span>,
     <span class="c">// mtuSize = 517, packageLength = 200  （可选）</span>
 )</pre>
-<pre hidden><span class="c">// 4 个必填参数（mtuSize = 517, packageLength = 200）</span>
-<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid);
+<pre hidden><span class="c">// 6 个必填参数（mtuSize = 517, packageLength = 200）</span>
+<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid, aesKey, aesIv);
 <span class="c">// 自定义 mtuSize</span>
-<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid);
-<span class="c">// 完整：mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid</span>
-<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid);</pre></div>
+<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid, aesKey, aesIv);
+<span class="c">// 完整：mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid, aesKey, aesIv</span>
+<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid, aesKey, aesIv);</pre></div>
 
 <h2 id="OlliWifiNetwork">OlliWifiNetwork <span class="tag cls">data class</span></h2>
 <p><code>ai.olli.devicesetup.model</code> — 设备能看到的一个 Wi-Fi 网络（第 3 步结果）。</p>
@@ -726,7 +730,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td>3003</td><td><code>GATEWAY_NOT_FOUND</code></td><td>已连上设备 AP 但没有网关地址</td><td>重试</td></tr>
   <tr><td>3004</td><td><code>DEVICE_DISCONNECTED</code></td><td>第 3/4 步中、配置完成前连接断开。SDK 已关闭连接</td><td>回到第 2 步，重新调用 <code>connect</code></td></tr>
   <tr><td>3005</td><td><code>CONNECT_REJECTED</code></td><td>WIFI，Android 10+：用户拒绝 / 关闭系统 Wi-Fi 对话框。不会自动重试</td><td>询问用户后重新调用 <code>connect</code></td></tr>
-  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>BLE 认证失败（<code>authPass</code> 错误）</td><td>检查 <code>OlliBleConfig</code></td></tr>
+  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>BLE 认证失败（<code>authPass</code>、<code>aesKey</code> 或 <code>aesIv</code> 错误）</td><td>检查 <code>OlliBleConfig</code></td></tr>
   <tr><td>4001</td><td><code>MTU_FAILED</code></td><td>MTU 请求失败</td><td>重试</td></tr>
   <tr><td>4002</td><td><code>WIFI_LIST_FAILED</code></td><td>第 3 步失败</td><td>重试</td></tr>
   <tr><td>4003</td><td><code>WIFI_LIST_TIMEOUT</code></td><td>第 3 步超时</td><td>重试</td></tr>
@@ -782,7 +786,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">示例应用</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK（Android）· API 文档 v1.1.1 · 闭源，专有软件。</footer>
+<footer>Olli Device Setup SDK（Android）· API 文档 v1.2.0 · 闭源，专有软件。</footer>
 </main>
 </div>
 

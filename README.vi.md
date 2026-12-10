@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.1.1`
+- Artifact: `ai.olli:olli-device-setup:1.2.0`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Từ bản 1.0.9, xác thực Bluetooth cần firmware thiết bị mới: với firmware cũ, `connect` thất bại với
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.1.1")
+    implementation("ai.olli:olli-device-setup:1.2.0")
 }
 ```
 
@@ -127,7 +127,7 @@ data (hoặc mạng khác) vẫn là mạng mặc định cho phần còn lại 
 Để biết quá trình cài đặt dừng ở đâu (khi debug hoặc ngoài thực tế), hãy thêm log listener. Mọi giai
 đoạn của mọi bước đều được ghi lại: quét, kết nối BLE GATT / MTU / xác thực, xin mạng Wifi và gateway,
 từng request tới thiết bị (mã HTTP, thời gian), các lần thử lại, trạng thái thiết bị báo về, và lỗi kèm
-mã lỗi. Log không bao giờ chứa mật khẩu, token, `authPass` của BLE hay nội dung dữ liệu gửi đi.
+mã lỗi. Log không bao giờ chứa mật khẩu, token, `authPass`, `aesKey` / `aesIv` của BLE hay nội dung dữ liệu gửi đi.
 
 ```kotlin
 val config = OlliConfig.Builder()
@@ -184,8 +184,16 @@ val bleConfig = OlliBleConfig(
     serviceUuid = "<from OLLI BuddyOS>",
     authUuid = "<from OLLI BuddyOS>",
     scanWifiUuid = "<from OLLI BuddyOS>",
+    aesKey = "<from OLLI BuddyOS: aes_key>",  // từ 1.2.0: key AES-256, 32 ký tự
+    aesIv = "<from OLLI BuddyOS: aes_iv>",    // từ 1.2.0: IV của AES, 32 chữ số hex
 )
+```
 
+> **1.2.0**: `aesKey` và `aesIv` là tham số mới, bắt buộc. Lấy cùng các giá trị BLE khác từ
+> `GET /api/organizations/{code}/device-setup` (`aes_key`, `aes_iv`); phải trùng với firmware của thiết
+> bị. Giá trị sai định dạng trả về `INVALID_ARGUMENT`, khác với firmware trả về `AUTH_FAILED`.
+
+```kotlin
 lifecycleScope.launch {
     // 1. Tìm thiết bị tên "<PREFIX>-<serial>". Bỏ qua bước này nếu người dùng tự nhập tên thiết bị.
     // PREFIX: chính là organization code mà bạn đăng ký trên hệ thống OLLI BuddyOS
@@ -406,7 +414,7 @@ thử), nguyên nhân gốc, giai đoạn cuối cùng và thời gian:
 | 3003 | `GATEWAY_NOT_FOUND` | Đã vào AP của thiết bị nhưng không có địa chỉ gateway |
 | 3004 | `DEVICE_DISCONNECTED` | Mất kết nối trong bước 3/4 trước khi cài đặt xong (mất liên kết BLE, hoặc điện thoại rời AP của thiết bị). SDK đóng kết nối: hãy gọi lại `connect` |
 | 3005 | `CONNECT_REJECTED` | WIFI, Android 10+: người dùng từ chối/đóng hộp thoại Wifi của hệ thống hoặc đóng thông báo lỗi "không kết nối được". Không tự thử lại |
-| 4000 | `AUTH_FAILED` | Xác thực BLE thất bại (sai `authPass`) |
+| 4000 | `AUTH_FAILED` | Xác thực BLE thất bại (sai `authPass`, `aesKey` hoặc `aesIv`) |
 | 4001 | `MTU_FAILED` | Yêu cầu MTU thất bại |
 | 4002 | `WIFI_LIST_FAILED` | Bước 3 lỗi |
 | 4003 | `WIFI_LIST_TIMEOUT` | Bước 3 hết thời gian |
@@ -437,7 +445,7 @@ OLLI BuddyOS platform:
 
 1. **Đăng nhập**: email + mật khẩu, hoặc Google.
 2. **Organization code**: cũng là tiền tố tên thiết bị. App lấy thông tin xác thực Bluetooth của
-   organization (`auth_pass`, các UUID), hiển thị ở bước 2 kèm nút "Copy all".
+   organization (`auth_pass`, các UUID, `aes_key`, `aes_iv`), hiển thị ở bước 2 kèm nút "Copy all".
 3. **Device onboarding**: Application ID, End User ID, Device ID và Persona Code (không bắt buộc). App
    lấy token của thiết bị và thông tin MQTT, điền sẵn ở bước 4.
 4. **4 bước setup**: chọn Bluetooth hoặc Wifi (AP), đặt timeout và số lần thử lại cho từng bước.
@@ -467,13 +475,15 @@ sdk.dir=/path/to/Android/sdk
 sample.api.baseUrl=<url của platform API>
 # "Continue with Google": OAuth Web client ID của Google Cloud project của platform
 sample.google.webClientId=<web client id>.apps.googleusercontent.com
-# Không bắt buộc: với mã organization này, dùng các giá trị BLE sau thay vì gọi platform API (cần đủ cả 6)
+# Không bắt buộc: với mã organization này, dùng các giá trị BLE sau thay vì gọi platform API (cần đủ cả 8)
 sample.localOrg.code=<organization code>
 sample.localOrg.authPass=<auth pass>
 sample.localOrg.serviceUuid=<service UUID>
 sample.localOrg.authUuid=<auth UUID>
 sample.localOrg.scanWifiUuid=<scan Wifi UUID>
 sample.localOrg.connectWifiUuid=<connect Wifi UUID>
+sample.localOrg.aesKey=<aes_key>
+sample.localOrg.aesIv=<aes_iv>
 # Không bắt buộc: MQTT token gửi ở bước 4 cho organization đó
 sample.localOrg.mqttToken=<MQTT token>
 ```

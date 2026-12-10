@@ -99,7 +99,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">Tài liệu API · v1.1.1</div>
+  <div class="ver">Tài liệu API · v1.2.0</div>
   <div class="lang"><a href="api.html">English</a><a class="on" href="api.vi.html">Tiếng Việt</a><a href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="Tìm API… (vd. connect, BUSY)">
   <div id="toc">
@@ -160,7 +160,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>Tài liệu API – Olli Device Setup SDK cho Android</h1>
 <p class="lead">Toàn bộ API public của SDK, viết lại cho dễ đọc: mỗi hàm có chữ ký Kotlin và Java, bảng tham số (kiểu, mặc định, bắt buộc hay không), giá trị trả về, lỗi có thể gặp và ví dụ.</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.1.1</code></span>
+  <span><code>ai.olli:olli-device-setup:1.2.0</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ hoặc Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.vi.md">Hướng dẫn tích hợp (README)</a>
@@ -259,7 +259,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">thuộc tính</span></h3>
-<p>Phiên bản SDK, ví dụ <code>"1.1.1"</code>. Hữu ích để ghi vào log / báo lỗi.</p>
+<p>Phiên bản SDK, ví dụ <code>"1.2.0"</code>. Hữu ích để ghi vào log / báo lỗi.</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -363,7 +363,7 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
   <tr><td><code>bleConfig</code></td><td><a href="#OlliBleConfig"><code>OlliBleConfig?</code></a></td><td><span class="req">bắt buộc với BLUETOOTH</span></td><td>Thông số BLE của firmware do OLLI BuddyOS cung cấp. WIFI: truyền <code>null</code>.</td></tr>
 </table>
 <p><b>Lỗi thường gặp:</b> <code>NOT_CONNECTED</code> (chưa gọi <code>connect</code>), <code>INVALID_ARGUMENT</code> (thiếu <code>bleConfig</code>), <code>AUTH_FAILED</code>, <code>MTU_FAILED</code>, <code>WIFI_LIST_FAILED</code>, <code>WIFI_LIST_TIMEOUT</code>, <code>DEVICE_DISCONNECTED</code>.</p>
-<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>)
+<pre><span class="k">val</span> bleConfig = OlliBleConfig(authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>, aesKey = <span class="s">"&lt;aes_key&gt;"</span>, aesIv = <span class="s">"&lt;aes_iv&gt;"</span>)
 <span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.getWifiList(bleConfig = bleConfig, retryCount = <span class="s">2</span>)) {
     <span class="k">is</span> OlliResult.Success -&gt; showWifiPicker(r.data)
     <span class="k">is</span> OlliResult.Failure -&gt; showError(r)
@@ -489,7 +489,7 @@ OlliDeviceSetup.init(context, config)</pre>
 }</pre>
 
 <h3 id="OlliLogEntry">OlliLogEntry <span class="tag cls">class</span></h3>
-<p>Một dòng log. Không bao giờ chứa mật khẩu, token, <code>authPass</code> hay nội dung request/response — có thể đính kèm vào báo lỗi.</p>
+<p>Một dòng log. Không bao giờ chứa mật khẩu, token, <code>authPass</code>, <code>aesKey</code> / <code>aesIv</code> hay nội dung request/response — có thể đính kèm vào báo lỗi.</p>
 <table>
   <tr><th>Thuộc tính</th><th>Kiểu</th><th>Mô tả</th></tr>
   <tr><td><code>timeMillis</code></td><td><code>Long</code></td><td><code>System.currentTimeMillis()</code> lúc tạo.</td></tr>
@@ -625,24 +625,28 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>serviceUuid</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>GATT service chứa các characteristic (<code>SERVICE_UUID</code>).</td></tr>
   <tr><td><code>authUuid</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>Characteristic xác thực (<code>AUTH_UUID</code>).</td></tr>
   <tr><td><code>scanWifiUuid</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td>Characteristic để hỏi danh sách Wifi (<code>SCAN_WIFI_UUID</code>).</td></tr>
+  <tr><td><code>aesKey</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td><span class="opt">Từ 1.2.0.</span> Key AES-256 của bước xác thực BLE (BuddyOS <code>aes_key</code>): chuỗi có các byte UTF-8 chính là key, đúng 32 byte. Sai định dạng → <code>INVALID_ARGUMENT</code>, khác key của firmware → <code>AUTH_FAILED</code>.</td></tr>
+  <tr><td><code>aesIv</code></td><td><code>String</code></td><td><span class="req">bắt buộc</span></td><td><span class="opt">Từ 1.2.0.</span> IV AES của bước xác thực BLE (BuddyOS <code>aes_iv</code>): 16 byte viết thành 32 chữ số hex (không phân biệt hoa thường). Sai định dạng → <code>INVALID_ARGUMENT</code>, khác IV của firmware → <code>AUTH_FAILED</code>.</td></tr>
   <tr><td><code>mtuSize</code></td><td><code>Int</code></td><td><span class="opt">mặc định 517</span></td><td>MTU cần xin (<code>DEFAULT_MTU_SIZE</code>).</td></tr>
   <tr><td><code>packageLength</code></td><td><code>Int</code></td><td><span class="opt">mặc định 200</span></td><td>Số byte tối đa mỗi lần ghi BLE; dữ liệu dài hơn được chia nhỏ (<code>DEFAULT_PACKAGE_LENGTH</code>).</td></tr>
 </table>
-<p>Hằng số: <code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>, <code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>. <code>toString()</code> ẩn <code>authPass</code>.</p>
+<p>Hằng số: <code>OlliBleConfig.DEFAULT_MTU_SIZE = 517</code>, <code>OlliBleConfig.DEFAULT_PACKAGE_LENGTH = 200</code>. <code>toString()</code> ẩn <code>authPass</code>, <code>aesKey</code> và <code>aesIv</code>.</p>
 <div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
 <pre><span class="k">val</span> bleConfig = OlliBleConfig(
     authPass = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     serviceUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     authUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
     scanWifiUuid = <span class="s">"&lt;OLLI BuddyOS&gt;"</span>,
+    aesKey = <span class="s">"&lt;OLLI BuddyOS: aes_key&gt;"</span>,
+    aesIv = <span class="s">"&lt;OLLI BuddyOS: aes_iv&gt;"</span>,
     <span class="c">// mtuSize = 517, packageLength = 200  (không bắt buộc)</span>
 )</pre>
-<pre hidden><span class="c">// 4 tham số bắt buộc (mtuSize = 517, packageLength = 200)</span>
-<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid);
+<pre hidden><span class="c">// 6 tham số bắt buộc (mtuSize = 517, packageLength = 200)</span>
+<span class="t">OlliBleConfig</span> c1 = <span class="k">new</span> OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid, aesKey, aesIv);
 <span class="c">// tự đặt mtuSize</span>
-<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid);
-<span class="c">// đầy đủ: mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid</span>
-<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid);</pre></div>
+<span class="t">OlliBleConfig</span> c2 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, scanWifiUuid, aesKey, aesIv);
+<span class="c">// đầy đủ: mtuSize, authPass, serviceUuid, authUuid, packageLength, scanWifiUuid, aesKey, aesIv</span>
+<span class="t">OlliBleConfig</span> c3 = <span class="k">new</span> OlliBleConfig(<span class="s">517</span>, authPass, serviceUuid, authUuid, <span class="s">200</span>, scanWifiUuid, aesKey, aesIv);</pre></div>
 
 <h2 id="OlliWifiNetwork">OlliWifiNetwork <span class="tag cls">data class</span></h2>
 <p><code>ai.olli.devicesetup.model</code> — một mạng Wifi thiết bị nhìn thấy (kết quả bước 3).</p>
@@ -725,7 +729,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td>3003</td><td><code>GATEWAY_NOT_FOUND</code></td><td>Đã vào AP của thiết bị nhưng không có địa chỉ gateway</td><td>Thử lại</td></tr>
   <tr><td>3004</td><td><code>DEVICE_DISCONNECTED</code></td><td>Mất kết nối trong bước 3/4 trước khi cài xong. SDK đã đóng kết nối</td><td>Quay về bước 2, gọi lại <code>connect</code></td></tr>
   <tr><td>3005</td><td><code>CONNECT_REJECTED</code></td><td>WIFI, Android 10+: người dùng từ chối / đóng hộp thoại Wifi hệ thống. Không tự thử lại</td><td>Hỏi người dùng rồi gọi lại <code>connect</code></td></tr>
-  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>Xác thực BLE thất bại (sai <code>authPass</code>)</td><td>Kiểm tra <code>OlliBleConfig</code></td></tr>
+  <tr><td>4000</td><td><code>AUTH_FAILED</code></td><td>Xác thực BLE thất bại (sai <code>authPass</code>, <code>aesKey</code> hoặc <code>aesIv</code>)</td><td>Kiểm tra <code>OlliBleConfig</code></td></tr>
   <tr><td>4001</td><td><code>MTU_FAILED</code></td><td>Yêu cầu MTU thất bại</td><td>Thử lại</td></tr>
   <tr><td>4002</td><td><code>WIFI_LIST_FAILED</code></td><td>Bước 3 lỗi</td><td>Thử lại</td></tr>
   <tr><td>4003</td><td><code>WIFI_LIST_TIMEOUT</code></td><td>Bước 3 hết thời gian</td><td>Thử lại</td></tr>
@@ -781,7 +785,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">App sample</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK cho Android · Tài liệu API v1.1.1 · Mã nguồn đóng, độc quyền.</footer>
+<footer>Olli Device Setup SDK cho Android · Tài liệu API v1.2.0 · Mã nguồn đóng, độc quyền.</footer>
 </main>
 </div>
 

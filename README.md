@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.1.1`
+- Artifact: `ai.olli:olli-device-setup:1.2.0`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.1.1")
+    implementation("ai.olli:olli-device-setup:1.2.0")
 }
 ```
 
@@ -128,7 +128,7 @@ network, even while mobile data (or another network) stays the phone's default f
 To see where a setup stops (in debug or from the field), add a log listener. Every stage of every
 step is reported: scan, BLE GATT connection / MTU / authentication, Wifi network request and gateway,
 each device request (HTTP code, duration), retries, the status reported by the device, and the
-failure with its error code. Entries never contain passwords, tokens, the BLE `authPass` or payloads.
+failure with its error code. Entries never contain passwords, tokens, the BLE `authPass`, `aesKey` / `aesIv` or payloads.
 
 ```kotlin
 val config = OlliConfig.Builder()
@@ -185,8 +185,17 @@ val bleConfig = OlliBleConfig(
     serviceUuid = "<from OLLI BuddyOS>",
     authUuid = "<from OLLI BuddyOS>",
     scanWifiUuid = "<from OLLI BuddyOS>",
+    aesKey = "<from OLLI BuddyOS: aes_key>",  // 1.2.0+: AES-256 key, 32 characters
+    aesIv = "<from OLLI BuddyOS: aes_iv>",    // 1.2.0+: AES IV, 32 hex digits
 )
+```
 
+> **1.2.0**: `aesKey` and `aesIv` are new and required. Get them with the other BLE values from
+> `GET /api/organizations/{code}/device-setup` (`aes_key`, `aes_iv`); they must match the device
+> firmware. A malformed value fails with `INVALID_ARGUMENT`, a value different from the firmware's with
+> `AUTH_FAILED`.
+
+```kotlin
 lifecycleScope.launch {
     // 1. Find devices named "<PREFIX>-<serial>". Skip this step if the user types the device name.
     // PREFIX: the organization code you registered on OLLI BuddyOS.
@@ -410,7 +419,7 @@ failed. `message` (English, for logs and bug reports) says where and why it fail
 | 3003 | `GATEWAY_NOT_FOUND` | Joined the device AP but no gateway address |
 | 3004 | `DEVICE_DISCONNECTED` | Connection lost during step 3/4 before the setup finished (BLE link dropped, or the phone left the device AP). The SDK closes the connection: call `connect` again |
 | 3005 | `CONNECT_REJECTED` | WIFI, Android 10+: the user rejected/dismissed the system Wifi dialog or closed its "could not connect" error. Not retried automatically |
-| 4000 | `AUTH_FAILED` | BLE authentication failed (wrong `authPass`) |
+| 4000 | `AUTH_FAILED` | BLE authentication failed (wrong `authPass`, `aesKey` or `aesIv`) |
 | 4001 | `MTU_FAILED` | MTU request failed |
 | 4002 | `WIFI_LIST_FAILED` | Step 3 failed |
 | 4003 | `WIFI_LIST_TIMEOUT` | Step 3 timed out |
@@ -441,7 +450,8 @@ an OLLI BuddyOS platform account:
 
 1. **Login**: email + password, or Google.
 2. **Organization code**: also the device name prefix. The app gets the organization's Bluetooth
-   credentials (`auth_pass`, service / characteristic UUIDs), shown in step 2 with "Copy all".
+   credentials (`auth_pass`, service / characteristic UUIDs, `aes_key`, `aes_iv`), shown in step 2 with
+   "Copy all".
 3. **Device onboarding**: Application ID, End User ID, Device ID and Persona Code (optional). The app
    gets the device tokens and the MQTT values, filled in step 4.
 4. **The 4 steps**: choose Bluetooth or Wifi (AP) and set the timeout and retries of each step.
@@ -470,13 +480,15 @@ sdk.dir=/path/to/Android/sdk
 sample.api.baseUrl=<platform API url>
 # "Continue with Google": OAuth Web client ID of the platform's Google Cloud project
 sample.google.webClientId=<web client id>.apps.googleusercontent.com
-# Optional: for this organization code, use these BLE values instead of the platform API (all six needed)
+# Optional: for this organization code, use these BLE values instead of the platform API (all eight needed)
 sample.localOrg.code=<organization code>
 sample.localOrg.authPass=<auth pass>
 sample.localOrg.serviceUuid=<service UUID>
 sample.localOrg.authUuid=<auth UUID>
 sample.localOrg.scanWifiUuid=<scan Wifi UUID>
 sample.localOrg.connectWifiUuid=<connect Wifi UUID>
+sample.localOrg.aesKey=<aes_key>
+sample.localOrg.aesIv=<aes_iv>
 # Optional: MQTT token sent in step 4 for that organization
 sample.localOrg.mqttToken=<MQTT token>
 ```

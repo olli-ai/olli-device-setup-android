@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 - 2026-12-10
+
+- **Breaking**: `OlliBleConfig` has two new required properties, `aesKey` and `aesIv`: the AES key / IV
+  of the BLE authentication handshake are now given by the app instead of being built into the SDK.
+  `aesKey` is text whose UTF-8 bytes are the key (32 bytes, AES-256), `aesIv` is the 16-byte IV written
+  as 32 hex digits. Both must be the firmware values. A malformed value fails with `INVALID_ARGUMENT`;
+  another key / IV than the firmware one fails with `AUTH_FAILED`. They are hidden in `toString()` and
+  never logged. Java: `new OlliBleConfig(authPass, serviceUuid, authUuid, scanWifiUuid, aesKey, aesIv)`.
+  Get them for the organization from BuddyOS, `GET /api/organizations/{code}/device-setup` → `aes_key`,
+  `aes_iv`, like `auth_pass` and the UUIDs.
+
 ## 1.1.1 - 2026-12-09
 
 - `OlliSetupInput.streamUrl`: `stream_url` is now sent to the device only when `streamUrl` is set.

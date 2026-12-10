@@ -5,7 +5,9 @@ $dokka.location:ai.olli.devicesetup.model/OlliBleConfig.Companion///PointingToDe
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig.Companion/DEFAULT_MTU_SIZE/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-companion/-d-e-f-a-u-l-t_-m-t-u_-s-i-z-e.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig.Companion/DEFAULT_PACKAGE_LENGTH/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-companion/-d-e-f-a-u-l-t_-p-a-c-k-a-g-e_-l-e-n-g-t-h.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/index.html
-$dokka.location:ai.olli.devicesetup.model/OlliBleConfig/OlliBleConfig/#kotlin.Int#kotlin.String#kotlin.String#kotlin.String#kotlin.Int#kotlin.String/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-olli-ble-config.html
+$dokka.location:ai.olli.devicesetup.model/OlliBleConfig/OlliBleConfig/#kotlin.Int#kotlin.String#kotlin.String#kotlin.String#kotlin.Int#kotlin.String#kotlin.String#kotlin.String/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/-olli-ble-config.html
+$dokka.location:ai.olli.devicesetup.model/OlliBleConfig/aesIv/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/aes-iv.html
+$dokka.location:ai.olli.devicesetup.model/OlliBleConfig/aesKey/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/aes-key.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig/authPass/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/auth-pass.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig/authUuid/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/auth-uuid.html
 $dokka.location:ai.olli.devicesetup.model/OlliBleConfig/mtuSize/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-ble-config/mtu-size.html

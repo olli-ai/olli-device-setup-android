@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.1.1`
+- Artifact：`ai.olli:olli-device-setup:1.2.0`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.1.1")
+    implementation("ai.olli:olli-device-setup:1.2.0")
 }
 ```
 
@@ -119,7 +119,7 @@ targetSdk 为 37 的应用，如果没有运行时权限 `ACCESS_LOCAL_NETWORK`�
 
 要了解配置流程在哪一步中断（调试时或现场使用时），请添加日志监听器。每个步骤的每个阶段都会被记录：扫描、
 BLE GATT 连接 / MTU / 认证、Wi-Fi 网络请求与网关、每个发往设备的请求（HTTP 状态码、耗时）、重试、设备上报的
-状态，以及带错误码的失败信息。日志绝不包含密码、token、BLE `authPass` 或数据内容。
+状态，以及带错误码的失败信息。日志绝不包含密码、token、BLE `authPass`、`aesKey` / `aesIv` 或数据内容。
 
 ```kotlin
 val config = OlliConfig.Builder()
@@ -176,8 +176,16 @@ val bleConfig = OlliBleConfig(
     serviceUuid = "<from OLLI BuddyOS>",
     authUuid = "<from OLLI BuddyOS>",
     scanWifiUuid = "<from OLLI BuddyOS>",
+    aesKey = "<from OLLI BuddyOS: aes_key>",  // 1.2.0 起：AES-256 密钥，32 个字符
+    aesIv = "<from OLLI BuddyOS: aes_iv>",    // 1.2.0 起：AES IV，32 位十六进制
 )
+```
 
+> **1.2.0**：`aesKey` 和 `aesIv` 为新增的必填参数。与其他 BLE 参数一起从
+> `GET /api/organizations/{code}/device-setup`（`aes_key`、`aes_iv`）获取，必须与设备固件一致。
+> 格式错误返回 `INVALID_ARGUMENT`，与固件不一致返回 `AUTH_FAILED`。
+
+```kotlin
 lifecycleScope.launch {
     // 1. 查找名称为 "<PREFIX>-<serial>" 的设备。如果用户手动输入设备名，可跳过此步。
     // PREFIX：即您在 OLLI BuddyOS 系统上注册的组织代码（organization code）。
@@ -391,7 +399,7 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 | 3003 | `GATEWAY_NOT_FOUND` | 已连接设备 AP，但获取不到网关地址 |
 | 3004 | `DEVICE_DISCONNECTED` | 第 3/4 步完成前连接中断（BLE 连接断开，或手机离开设备 AP）。SDK 会关闭连接：请重新调用 `connect` |
 | 3005 | `CONNECT_REJECTED` | WIFI，Android 10+：用户拒绝/关闭了系统 Wi-Fi 对话框，或关闭了其“无法连接”错误提示。不会自动重试 |
-| 4000 | `AUTH_FAILED` | BLE 认证失败（`authPass` 错误） |
+| 4000 | `AUTH_FAILED` | BLE 认证失败（`authPass`、`aesKey` 或 `aesIv` 错误） |
 | 4001 | `MTU_FAILED` | MTU 请求失败 |
 | 4002 | `WIFI_LIST_FAILED` | 第 3 步失败 |
 | 4003 | `WIFI_LIST_TIMEOUT` | 第 3 步超时 |
@@ -420,7 +428,7 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 [`sample/`](https://github.com/olli-ai/olli-device-setup-android/tree/main/sample) 是一个通过 Maven 引入 SDK 来配置设备的应用，使用 OLLI BuddyOS 平台账号：
 
 1. **登录**：邮箱 + 密码，或 Google。
-2. **Organization code**：同时也是设备名称前缀。应用获取该组织的蓝牙认证参数（`auth_pass` 及各 UUID），
+2. **Organization code**：同时也是设备名称前缀。应用获取该组织的蓝牙认证参数（`auth_pass`、各 UUID、`aes_key`、`aes_iv`），
    显示在第 2 步，并可通过 “Copy all” 复制。
 3. **Device onboarding**：Application ID、End User ID、Device ID 和 Persona Code（可选）。应用获取设备的
    token 和 MQTT 参数，并自动填入第 4 步。
@@ -450,13 +458,15 @@ sdk.dir=/path/to/Android/sdk
 sample.api.baseUrl=<平台 API 地址>
 # “Continue with Google”：平台 Google Cloud 项目的 OAuth Web client ID
 sample.google.webClientId=<web client id>.apps.googleusercontent.com
-# 可选：对此组织代码使用以下 BLE 值，而不调用平台 API（6 项均需填写）
+# 可选：对此组织代码使用以下 BLE 值，而不调用平台 API（8 项均需填写）
 sample.localOrg.code=<organization code>
 sample.localOrg.authPass=<auth pass>
 sample.localOrg.serviceUuid=<service UUID>
 sample.localOrg.authUuid=<auth UUID>
 sample.localOrg.scanWifiUuid=<scan Wifi UUID>
 sample.localOrg.connectWifiUuid=<connect Wifi UUID>
+sample.localOrg.aesKey=<aes_key>
+sample.localOrg.aesIv=<aes_iv>
 # 可选：第 4 步为该组织发送的 MQTT token
 sample.localOrg.mqttToken=<MQTT token>
 ```
