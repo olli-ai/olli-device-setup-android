@@ -30,7 +30,7 @@ maven {
 ```toml
 # gradle/libs.versions.toml
 [versions]
-olliDeviceSetup = "1.2.0"
+olliDeviceSetup = "1.2.1"
 [libraries]
 olli-device-setup = { module = "ai.olli:olli-device-setup", version.ref = "olliDeviceSetup" }
 ```
