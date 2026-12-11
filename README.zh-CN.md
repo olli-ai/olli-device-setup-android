@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.2.0`
+- Artifact：`ai.olli:olli-device-setup:1.2.1`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.2.0")
+    implementation("ai.olli:olli-device-setup:1.2.1")
 }
 ```
 
@@ -205,12 +205,14 @@ lifecycleScope.launch {
     }
 
     // 4. 发送 Wi-Fi 凭据和服务器信息。成功后 SDK 会自动断开连接。
-    // 可选（null = 不发送给设备）：refreshToken、serialNumber、applicationId、expiresAt、voiceUrl。
+    // 可选（null = 不发送给设备）：mqttUrl、mqttToken、refreshToken、serialNumber、applicationId、
+    // expiresAt、voiceUrl、userProfileId。
     // streamUrl 也是可选的：null = 不发送。
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
         accessToken = accessToken, refreshToken = refreshToken, expiresAt = expiresAt,
         streamUrl = streamUrl, voiceUrl = voiceUrl, serialNumber = serialNumber, applicationId = applicationId,
+        userProfileId = userProfileId,
         timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
         environment = "production", dateTime = "2026.12.08-10:30:00",
     )
@@ -260,7 +262,7 @@ override fun onDestroy() {
 | 值 | 类型 | 必填 | 设备用途 |
 |---|---|---|---|
 | `ssid`、`password` | `String` | 是 | 连接该 Wi-Fi 网络（无密码网络为 `""`）。 |
-| `mqttUrl` | `String` | 是 | 设备连接的 MQTT/stream 服务器。 |
+| `mqttUrl` | `String?` | 否（1.2.1 起；之前为必填） | 设备连接的 MQTT 服务器。 |
 | `accessToken` | `String` | 是 | 以该用户身份向服务器注册设备。 |
 | `refreshToken` | `String?` | 否（1.0.6 起） | `accessToken` 过期时获取新的 access token。 |
 | `expiresAt` | `String?` | 否（1.0.8 起） | `accessToken` 的过期时间。 |
@@ -268,7 +270,8 @@ override fun onDestroy() {
 | `voiceUrl` | `String?` | 否（1.0.8 起） | voice 服务器 URL。 |
 | `serialNumber` | `String?` | 否（1.0.8 起） | 设备序列号。 |
 | `applicationId` | `String?` | 否（1.0.8 起） | 应用 ID。 |
-| `mqttToken` | `String` | 是 | 向 MQTT 服务器认证。 |
+| `userProfileId` | `String?` | 否（1.2.1 起） | 用户档案 ID（以 `userprofile_id` 发送）。 |
+| `mqttToken` | `String?` | 否（1.2.1 起；之前为必填） | 向 MQTT 服务器认证。 |
 | `environment` | `String` | 是 | 服务器环境名称。 |
 | `timezone`、`language` | `String` | 是 | 设备设置，例如 `Asia/Ho_Chi_Minh`、`vi-VN`。 |
 | `dateTime` | `String` | 是 | 设置设备时钟，格式 `yyyy.MM.dd-HH:mm:ss`。 |

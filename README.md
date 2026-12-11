@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.2.0`
+- Artifact: `ai.olli:olli-device-setup:1.2.1`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.2.0")
+    implementation("ai.olli:olli-device-setup:1.2.1")
 }
 ```
 
@@ -215,12 +215,14 @@ lifecycleScope.launch {
     }
 
     // 4. Send Wifi credentials + server info. On success the SDK disconnects by itself.
-    // Optional (null = not sent to the device): refreshToken, serialNumber, applicationId, expiresAt, voiceUrl.
+    // Optional (null = not sent to the device): mqttUrl, mqttToken, refreshToken, serialNumber, applicationId,
+    // expiresAt, voiceUrl, userProfileId.
     // streamUrl is optional too: null = not sent.
     val input = OlliSetupInput(
         mqttUrl = mqttUrl, ssid = wifi.first().ssid, password = wifiPassword,
         accessToken = accessToken, refreshToken = refreshToken, expiresAt = expiresAt,
         streamUrl = streamUrl, voiceUrl = voiceUrl, serialNumber = serialNumber, applicationId = applicationId,
+        userProfileId = userProfileId,
         timezone = "Asia/Ho_Chi_Minh", language = "vi-VN", mqttToken = mqttToken,
         environment = "production", dateTime = "2026.12.08-10:30:00",
     )
@@ -276,7 +278,7 @@ Wifi, encrypted by the SDK). Optional values that are `null` are not sent at all
 | Value | Type | Required | What the device does with it |
 |---|---|---|---|
 | `ssid`, `password` | `String` | yes | Joins this Wifi network (`""` password for an open network). |
-| `mqttUrl` | `String` | yes | MQTT/stream server it connects to. |
+| `mqttUrl` | `String?` | no (1.2.1+; required before) | MQTT server it connects to. |
 | `accessToken` | `String` | yes | Registers itself with the server for this user. |
 | `refreshToken` | `String?` | no (1.0.6+) | Gets a new access token when `accessToken` expires. |
 | `expiresAt` | `String?` | no (1.0.8+) | Expiry time of `accessToken`. |
@@ -284,7 +286,8 @@ Wifi, encrypted by the SDK). Optional values that are `null` are not sent at all
 | `voiceUrl` | `String?` | no (1.0.8+) | Voice server URL. |
 | `serialNumber` | `String?` | no (1.0.8+) | Device serial number. |
 | `applicationId` | `String?` | no (1.0.8+) | Application id. |
-| `mqttToken` | `String` | yes | Authenticates to the MQTT server. |
+| `userProfileId` | `String?` | no (1.2.1+) | User profile id (sent as `userprofile_id`). |
+| `mqttToken` | `String?` | no (1.2.1+; required before) | Authenticates to the MQTT server. |
 | `environment` | `String` | yes | Server environment name. |
 | `timezone`, `language` | `String` | yes | Device settings, for example `Asia/Ho_Chi_Minh`, `vi-VN`. |
 | `dateTime` | `String` | yes | Sets its clock, format `yyyy.MM.dd-HH:mm:ss`. |

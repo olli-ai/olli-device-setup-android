@@ -23,7 +23,7 @@ $dokka.location:ai.olli.devicesetup.model/OlliDevice/rssi/#/PointingToDeclaratio
 $dokka.location:ai.olli.devicesetup.model/OlliDevice/serial/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-device/serial.html
 $dokka.location:ai.olli.devicesetup.model/OlliDevice/type/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-device/type.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/index.html
-$dokka.location:ai.olli.devicesetup.model/OlliSetupInput/OlliSetupInput/#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String?#kotlin.String?#kotlin.String?#kotlin.String?#kotlin.String?#kotlin.String?/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/-olli-setup-input.html
+$dokka.location:ai.olli.devicesetup.model/OlliSetupInput/OlliSetupInput/#kotlin.String?#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String?#kotlin.String#kotlin.String#kotlin.String?#kotlin.String?#kotlin.String?#kotlin.String?#kotlin.String?#kotlin.String?#kotlin.String?/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/-olli-setup-input.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/accessToken/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/access-token.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/applicationId/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/application-id.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/dateTime/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/date-time.html
@@ -39,6 +39,7 @@ $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/ssid/#/PointingToDeclar
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/streamUrl/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/stream-url.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/timezone/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/timezone.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/toString/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/to-string.html
+$dokka.location:ai.olli.devicesetup.model/OlliSetupInput/userProfileId/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/user-profile-id.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupInput/voiceUrl/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-input/voice-url.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupResult///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-result/index.html
 $dokka.location:ai.olli.devicesetup.model/OlliSetupResult/OlliSetupResult/#kotlin.String#kotlin.String/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup.model/-olli-setup-result/-olli-setup-result.html

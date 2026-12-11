@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1 - 2026-12-11
+
+- New optional `OlliSetupInput.userProfileId` (`String?`, default `null`): user profile id, sent to the
+  device in step 4 (`setupDevice` / `changeWifi`) as `userprofile_id`. When `null` it is not sent.
+  Java: `OlliSetupInput` keeps its `@JvmOverloads` constructors; `userProfileId` is the last parameter.
+- `OlliSetupInput.mqttUrl` and `OlliSetupInput.mqttToken` are now optional (`String?`, default `null`):
+  `mqtt_url` / `mqtt_token` are sent to the device only when set. Their position in the constructor is
+  unchanged, so existing calls still compile. Kotlin code that reads `input.mqttUrl` /
+  `input.mqttToken` now gets a `String?`.
+
 ## 1.2.0 - 2026-12-10
 
 - **Breaking**: `OlliBleConfig` has two new required properties, `aesKey` and `aesIv`: the AES key / IV

@@ -99,7 +99,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">API guide · v1.2.0</div>
+  <div class="ver">API guide · v1.2.1</div>
   <div class="lang"><a class="on" href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="Search the API… (e.g. connect, BUSY)">
   <div id="toc">
@@ -160,7 +160,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>API guide – Olli Device Setup SDK for Android</h1>
 <p class="lead">The whole public API of the SDK, written to be easy to read: every function has its Kotlin and Java signature, a parameter table (type, default, required or not), the return value, the errors you can get and an example.</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.2.0</code></span>
+  <span><code>ai.olli:olli-device-setup:1.2.1</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ or Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android">Integration guide (README)</a>
@@ -259,7 +259,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">property</span></h3>
-<p>SDK version, for example <code>"1.2.0"</code>. Useful in logs and bug reports.</p>
+<p>SDK version, for example <code>"1.2.1"</code>. Useful in logs and bug reports.</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -660,16 +660,16 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
 <p>Constants: <code>OlliWifiNetwork.SECURITY_OPEN</code> (no password), <code>OlliWifiNetwork.SECURITY_SECURED</code> (needs a password).</p>
 
 <h2 id="OlliSetupInput">OlliSetupInput <span class="tag cls">data class</span></h2>
-<p><code>ai.olli.devicesetup.model</code> — data sent to the device in step 4 so it can join Wifi and register with the server. Every value is a required <code>String</code>, except the optional <code>refreshToken</code>, <code>streamUrl</code>, <code>serialNumber</code>, <code>applicationId</code>, <code>expiresAt</code> and <code>voiceUrl</code> (<code>String?</code>, default <code>null</code>). <code>toString()</code> hides secrets, so it is safe to log.</p>
+<p><code>ai.olli.devicesetup.model</code> — data sent to the device in step 4 so it can join Wifi and register with the server. Every value is a required <code>String</code>, except the optional <code>mqttUrl</code>, <code>mqttToken</code>, <code>refreshToken</code>, <code>streamUrl</code>, <code>serialNumber</code>, <code>applicationId</code>, <code>expiresAt</code>, <code>voiceUrl</code> and <code>userProfileId</code> (<code>String?</code>, default <code>null</code>). <code>toString()</code> hides secrets, so it is safe to log.</p>
 <table>
   <tr><th>Property</th><th>Description</th><th>Example</th></tr>
-  <tr><td><code>mqttUrl</code></td><td>URL of the MQTT/stream server the device connects to.</td><td>—</td></tr>
+  <tr><td><code>mqttUrl</code></td><td><span class="opt">Optional, default <code>null</code> (since 1.2.1; required before).</span> URL of the MQTT server the device connects to. Not sent to the device when <code>null</code>.</td><td>—</td></tr>
   <tr><td><code>ssid</code></td><td>Wifi network chosen by the user (from <code>OlliWifiNetwork.ssid</code>).</td><td><code>"MyHome"</code></td></tr>
   <tr><td><code>password</code></td><td>Password of <code>ssid</code>; empty string for an open network.</td><td><code>""</code></td></tr>
   <tr><td><code>accessToken</code></td><td>User access token, used by the device to register.</td><td>—</td></tr>
   <tr><td><code>timezone</code></td><td>IANA time zone.</td><td><code>"Asia/Ho_Chi_Minh"</code></td></tr>
   <tr><td><code>language</code></td><td>Language tag.</td><td><code>"vi-VN"</code></td></tr>
-  <tr><td><code>mqttToken</code></td><td>MQTT token for the device.</td><td>—</td></tr>
+  <tr><td><code>mqttToken</code></td><td><span class="opt">Optional, default <code>null</code> (since 1.2.1; required before).</span> MQTT token for the device. Not sent to the device when <code>null</code>.</td><td>—</td></tr>
   <tr><td><code>environment</code></td><td>Server environment name.</td><td>—</td></tr>
   <tr><td><code>dateTime</code></td><td>Current date-time for the device clock, format <code>yyyy.MM.dd-HH:mm:ss</code>.</td><td><code>"2026.12.02-10:30:00"</code></td></tr>
   <tr><td><code>refreshToken</code></td><td><span class="opt">Optional, default <code>null</code> (since 1.0.6).</span> Refresh token: the device uses it to get a new access token when <code>accessToken</code> expires. Not sent to the device when <code>null</code>.</td><td>—</td></tr>
@@ -678,9 +678,10 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>applicationId</code></td><td><span class="opt">Optional, default <code>null</code> (since 1.0.8).</span> Application id. Not sent to the device when <code>null</code>.</td><td>—</td></tr>
   <tr><td><code>expiresAt</code></td><td><span class="opt">Optional, default <code>null</code> (since 1.0.8).</span> Expiry time of <code>accessToken</code>. Not sent to the device when <code>null</code>.</td><td>—</td></tr>
   <tr><td><code>voiceUrl</code></td><td><span class="opt">Optional, default <code>null</code> (since 1.0.8).</span> Voice server URL. Not sent to the device when <code>null</code>.</td><td>—</td></tr>
+  <tr><td><code>userProfileId</code></td><td><span class="opt">Optional, default <code>null</code> (since 1.2.1).</span> User profile id, sent as <code>userprofile_id</code>. Not sent to the device when <code>null</code>.</td><td>—</td></tr>
 </table>
 <pre><span class="k">val</span> input = OlliSetupInput(
-    mqttUrl = MQTT_URL,
+    mqttUrl = MQTT_URL,                   <span class="c">// optional, null = not sent</span>
     ssid = wifi.ssid,
     password = wifiPassword,              <span class="c">// "" if !wifi.isSecured</span>
     accessToken = userAccessToken,
@@ -690,13 +691,14 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
     applicationId = APPLICATION_ID,       <span class="c">// optional, null = not sent</span>
     expiresAt = tokenExpiresAt,           <span class="c">// optional, null = not sent</span>
     voiceUrl = VOICE_URL,                 <span class="c">// optional, null = not sent</span>
+    userProfileId = USER_PROFILE_ID,      <span class="c">// optional, null = not sent</span>
     timezone = TimeZone.getDefault().id,
     language = <span class="s">"vi-VN"</span>,
-    mqttToken = mqttToken,
+    mqttToken = mqttToken,                <span class="c">// optional, null = not sent</span>
     environment = ENVIRONMENT,
     dateTime = SimpleDateFormat(<span class="s">"yyyy.MM.dd-HH:mm:ss"</span>, Locale.US).format(Date()),
 )</pre>
-<p class="opt">Java: <code>new OlliSetupInput(mqttUrl, ssid, password, accessToken, timezone, language, mqttToken, environment, dateTime)</code> — in this order; then the optional <code>refreshToken</code>, <code>streamUrl</code>, <code>serialNumber</code>, <code>applicationId</code>, <code>expiresAt</code>, <code>voiceUrl</code> as the 10th–15th arguments (or <code>null</code>).</p>
+<p class="opt">Java: <code>new OlliSetupInput(mqttUrl, ssid, password, accessToken, timezone, language, mqttToken, environment, dateTime)</code> — in this order; then the optional <code>refreshToken</code>, <code>streamUrl</code>, <code>serialNumber</code>, <code>applicationId</code>, <code>expiresAt</code>, <code>voiceUrl</code>, <code>userProfileId</code> as the 10th–16th arguments (or <code>null</code>). Since 1.2.1 <code>mqttUrl</code> and <code>mqttToken</code> may be <code>null</code>.</p>
 
 <h2 id="OlliSetupResult">OlliSetupResult <span class="tag cls">data class</span></h2>
 <p><code>ai.olli.devicesetup.model</code> — result of a successful <code>setupDevice</code>.</p>
@@ -785,7 +787,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">Sample app</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK for Android · API guide v1.2.0 · Closed source, proprietary.</footer>
+<footer>Olli Device Setup SDK for Android · API guide v1.2.1 · Closed source, proprietary.</footer>
 </main>
 </div>
 
