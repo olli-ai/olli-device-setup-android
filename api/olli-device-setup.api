@@ -66,42 +66,49 @@ public final class ai.olli.devicesetup.OlliDeviceErrorCode {
 }
 
 public final class ai.olli.devicesetup.OlliDeviceSetup$a extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
-  public ai.olli.devicesetup.OlliDeviceSetup$a(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$a>);
+  public ai.olli.devicesetup.OlliDeviceSetup$a(java.lang.String, java.lang.String, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$a>);
   public final java.lang.Object invokeSuspend(java.lang.Object);
   public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation);
   public final java.lang.Object invoke(java.lang.Object);
 }
 
 public final class ai.olli.devicesetup.OlliDeviceSetup$b extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
-  public ai.olli.devicesetup.OlliDeviceSetup$b(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.String, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$b>);
+  public ai.olli.devicesetup.OlliDeviceSetup$b(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$b>);
   public final java.lang.Object invokeSuspend(java.lang.Object);
   public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation);
   public final java.lang.Object invoke(java.lang.Object);
 }
 
 public final class ai.olli.devicesetup.OlliDeviceSetup$c extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
-  public ai.olli.devicesetup.OlliDeviceSetup$c(ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, ai.olli.devicesetup.model.OlliBleConfig, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$c>);
+  public ai.olli.devicesetup.OlliDeviceSetup$c(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.String, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$c>);
   public final java.lang.Object invokeSuspend(java.lang.Object);
   public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation);
   public final java.lang.Object invoke(java.lang.Object);
 }
 
 public final class ai.olli.devicesetup.OlliDeviceSetup$d extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
-  public ai.olli.devicesetup.OlliDeviceSetup$d(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$d>);
+  public ai.olli.devicesetup.OlliDeviceSetup$d(ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, ai.olli.devicesetup.model.OlliBleConfig, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$d>);
   public final java.lang.Object invokeSuspend(java.lang.Object);
   public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation);
   public final java.lang.Object invoke(java.lang.Object);
 }
 
 public final class ai.olli.devicesetup.OlliDeviceSetup$e extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
-  public ai.olli.devicesetup.OlliDeviceSetup$e(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$e>);
+  public ai.olli.devicesetup.OlliDeviceSetup$e(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$e>);
   public final java.lang.Object invokeSuspend(java.lang.Object);
   public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation);
   public final java.lang.Object invoke(java.lang.Object);
 }
 
 public final class ai.olli.devicesetup.OlliDeviceSetup$f extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
-  public ai.olli.devicesetup.OlliDeviceSetup$f(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$f>);
+  public ai.olli.devicesetup.OlliDeviceSetup$f(java.lang.String, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$f>);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object);
+}
+
+public final class ai.olli.devicesetup.OlliDeviceSetup$g extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
+  public ai.olli.devicesetup.OlliDeviceSetup$g(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliDeviceSetup$g>);
   public final java.lang.Object invokeSuspend(java.lang.Object);
   public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation);
   public final java.lang.Object invoke(java.lang.Object);
@@ -125,6 +132,8 @@ public final class ai.olli.devicesetup.OlliDeviceSetup {
   public static final ai.olli.devicesetup.OlliCancellable setupDevice(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<ai.olli.devicesetup.model.OlliSetupResult>);
   public static java.lang.Object changeWifi$default(ai.olli.devicesetup.OlliDeviceSetup, ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation, int, java.lang.Object);
   public static final ai.olli.devicesetup.OlliCancellable changeWifi(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<kotlin.Unit>);
+  public static java.lang.Object addNewWifi$default(ai.olli.devicesetup.OlliDeviceSetup, java.lang.String, java.lang.String, java.lang.Long, int, kotlin.coroutines.Continuation, int, java.lang.Object);
+  public static final ai.olli.devicesetup.OlliCancellable addNewWifi(java.lang.String, java.lang.String, java.lang.Long, int, ai.olli.devicesetup.OlliCallback<kotlin.Unit>);
   public static final void addConnectionListener(ai.olli.devicesetup.OlliConnectionListener);
   public static final void removeConnectionListener(ai.olli.devicesetup.OlliConnectionListener);
   public static final boolean isConnected();
@@ -136,6 +145,7 @@ public final class ai.olli.devicesetup.OlliDeviceSetup {
   public final java.lang.Object getWifiList(ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, ai.olli.devicesetup.model.OlliBleConfig, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<? extends java.util.List<ai.olli.devicesetup.model.OlliWifiNetwork>>>);
   public final java.lang.Object setupDevice(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<ai.olli.devicesetup.model.OlliSetupResult>>);
   public final java.lang.Object changeWifi(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<kotlin.Unit>>);
+  public final java.lang.Object addNewWifi(java.lang.String, java.lang.String, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<kotlin.Unit>>);
 }
 
 public final class ai.olli.devicesetup.OlliErrorCode {
@@ -234,6 +244,7 @@ public final class ai.olli.devicesetup.OlliStep extends java.lang.Enum<ai.olli.d
   public static final ai.olli.devicesetup.OlliStep GET_WIFI_LIST;
   public static final ai.olli.devicesetup.OlliStep SETUP_DEVICE;
   public static final ai.olli.devicesetup.OlliStep CHANGE_WIFI;
+  public static final ai.olli.devicesetup.OlliStep ADD_NEW_WIFI;
   public static ai.olli.devicesetup.OlliStep[] values();
   public static ai.olli.devicesetup.OlliStep valueOf(java.lang.String);
   public static kotlin.enums.EnumEntries<ai.olli.devicesetup.OlliStep> getEntries();

@@ -100,7 +100,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">API 文档 · v1.2.1</div>
+  <div class="ver">API 文档 · v1.3.0</div>
   <div class="lang"><a href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a class="on" href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="搜索 API…（如 connect、BUSY）">
   <div id="toc">
@@ -119,6 +119,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
     <a class="sub" href="#getWifiList">getWifiList · 第 3 步</a>
     <a class="sub" href="#setupDevice">setupDevice · 第 4 步</a>
     <a class="sub" href="#changeWifi">changeWifi</a>
+    <a class="sub" href="#addNewWifi">addNewWifi</a>
     <a class="sub" href="#isConnected">isConnected</a>
     <a class="sub" href="#connectedDeviceName">connectedDeviceName</a>
     <a class="sub" href="#disconnect">disconnect</a>
@@ -161,7 +162,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>API 文档 – Olli Device Setup SDK（Android）</h1>
 <p class="lead">SDK 的全部公开 API，以易读的方式重新整理：每个函数都给出 Kotlin 和 Java 签名、参数表（类型、默认值、是否必填）、返回值、可能的错误以及示例。</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.2.1</code></span>
+  <span><code>ai.olli:olli-device-setup:1.3.0</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ 或 Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android/blob/main/README.zh-CN.md">集成指南（README）</a>
@@ -220,6 +221,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
   <tr><td><a href="#getWifiList"><code>getWifiList(…)</code></a></td><td>第 3 步：获取 Wi-Fi 列表</td><td><code>OlliResult&lt;List&lt;OlliWifiNetwork&gt;&gt;</code></td></tr>
   <tr><td><a href="#setupDevice"><code>setupDevice(input, …)</code></a></td><td>第 4 步：配置 Wi-Fi 并注册到服务器</td><td><code>OlliResult&lt;OlliSetupResult&gt;</code></td></tr>
   <tr><td><a href="#changeWifi"><code>changeWifi(input, …)</code></a></td><td>为已注册设备更换 Wi-Fi</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
+  <tr><td><a href="#addNewWifi"><code>addNewWifi(ssid, password, …)</code></a></td><td>为已注册设备更换 Wi-Fi（仅 WIFI）</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
   <tr><td><a href="#isConnected"><code>isConnected()</code></a></td><td>是否仍与设备连接</td><td><code>Boolean</code></td></tr>
   <tr><td><a href="#connectedDeviceName"><code>connectedDeviceName()</code></a></td><td>当前连接的设备名称</td><td><code>String?</code></td></tr>
   <tr><td><a href="#disconnect"><code>disconnect()</code></a></td><td>取消操作、关闭连接、移除监听器</td><td>—</td></tr>
@@ -260,7 +262,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">属性</span></h3>
-<p>SDK 版本，例如 <code>"1.2.1"</code>。可写入日志 / 错误报告。</p>
+<p>SDK 版本，例如 <code>"1.3.0"</code>。可写入日志 / 错误报告。</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -421,6 +423,20 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
 <div class="sig"><div class="lbl">Java</div>
 <pre><span class="k">static</span> <span class="t">OlliCancellable</span> changeWifi(<span class="t">OlliSetupInput</span> input, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
                                   <span class="t">String</span> connectWifiUuid, <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
+
+<!-- addNewWifi -->
+<h3 id="addNewWifi">addNewWifi <span class="tag fn">函数</span></h3>
+<p>1.3.0 起。通过设备热点为<b>已注册</b>设备更换 Wi-Fi 网络（仅 <code>WIFI</code>，需先以 <code>OlliConnectionType.WIFI</code> 调用 <code>connect</code>；<code>getWifiList</code> 可选）。只发送 <code>ssid</code> 和 <code>password</code>，不发送 token 或服务器信息。设备报告已连上网络即成功；随后与 WIFI 下的 <code>setupDevice</code> 相同，SDK 关闭设备热点、等待 2 秒并释放网络后才返回。失败时保留连接，固件错误码在 <code>deviceCode</code> 中。通过 BLUETOOTH 调用返回 <code>INVALID_ARGUMENT</code>（请使用 <a href="#changeWifi"><code>changeWifi</code></a>）。<code>timeout</code>：<code>null</code> = 60 000 ms。</p>
+<div class="sig"><div class="lbl">Kotlin</div>
+<pre><span class="k">suspend fun</span> addNewWifi(
+    ssid: <span class="t">String</span>,
+    password: <span class="t">String</span>,
+    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
+    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
+): <span class="t">OlliResult</span>&lt;<span class="t">Unit</span>&gt;</pre></div>
+<div class="sig"><div class="lbl">Java</div>
+<pre><span class="k">static</span> <span class="t">OlliCancellable</span> addNewWifi(<span class="t">String</span> ssid, <span class="t">String</span> password, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
+                                  <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
 
 <!-- isConnected -->
 <h3 id="isConnected">isConnected <span class="tag fn">函数</span></h3>
@@ -605,6 +621,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>GET_WIFI_LIST</code></td><td>第 3 步 · <code>getWifiList</code></td></tr>
   <tr><td><code>SETUP_DEVICE</code></td><td>第 4 步 · <code>setupDevice</code></td></tr>
   <tr><td><code>CHANGE_WIFI</code></td><td><code>changeWifi</code></td></tr>
+  <tr><td><code>ADD_NEW_WIFI</code></td><td><code>addNewWifi</code></td></tr>
 </table>
 
 <h2 id="OlliDevice">OlliDevice <span class="tag cls">data class</span></h2>
@@ -788,7 +805,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">示例应用</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK（Android）· API 文档 v1.2.1 · 闭源，专有软件。</footer>
+<footer>Olli Device Setup SDK（Android）· API 文档 v1.3.0 · 闭源，专有软件。</footer>
 </main>
 </div>
 

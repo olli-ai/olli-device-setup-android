@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.2.1`
+- Artifact：`ai.olli:olli-device-setup:1.3.0`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.2.1")
+    implementation("ai.olli:olli-device-setup:1.3.0")
 }
 ```
 
@@ -233,6 +233,9 @@ override fun onDestroy() {
 `"password"`，还需向 `connect` 传入 `password`）；不需要 `bleConfig` / `connectWifiUuid`。
 
 `changeWifi(...)` 用于将已注册的设备切换到其他 Wi-Fi 网络（参数与 `setupDevice` 相同，设备连上网络即视为成功）。
+
+`addNewWifi(ssid, password)`（1.3.0 起，仅 WIFI）同样为已注册设备更换 Wi-Fi，但只发送 SSID 和密码（不发送 token 或服务器信息）。
+在以 `OlliConnectionType.WIFI` 调用 `connect` 之后调用；设备连上网络即成功，随后像 `setupDevice` 一样关闭设备热点。通过 BLUETOOTH 调用返回 `INVALID_ARGUMENT`。
 
 规则：
 

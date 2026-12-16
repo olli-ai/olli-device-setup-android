@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.2.1`
+- Artifact: `ai.olli:olli-device-setup:1.3.0`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.2.1")
+    implementation("ai.olli:olli-device-setup:1.3.0")
 }
 ```
 
@@ -245,6 +245,11 @@ are not needed.
 
 `changeWifi(...)` moves an already registered device to another Wifi network (same parameters as
 `setupDevice`, succeeds when the device joins the network).
+
+`addNewWifi(ssid, password)` (1.3.0+, WIFI only) also gives an already registered device a new Wifi
+network, but sends only the SSID and password (no token or server information). Call it after
+`connect` with `OlliConnectionType.WIFI`; it succeeds when the device joins the network, then turns
+the device access point off like `setupDevice`. Over BLUETOOTH it fails with `INVALID_ARGUMENT`.
 
 Rules:
 
