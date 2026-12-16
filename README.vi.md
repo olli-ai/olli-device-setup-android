@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.3.2`
+- Artifact: `ai.olli:olli-device-setup:1.4.0`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Từ bản 1.0.9, xác thực Bluetooth cần firmware thiết bị mới: với firmware cũ, `connect` thất bại với
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.3.2")
+    implementation("ai.olli:olli-device-setup:1.4.0")
 }
 ```
 
@@ -412,6 +412,7 @@ thử), nguyên nhân gốc, giai đoạn cuối cùng và thời gian:
 | 1104 | `BLUETOOTH_NOT_SUPPORTED` | Điện thoại không hỗ trợ BLE |
 | 2000 | `SCAN_FAILED` | Bước 1 lỗi |
 | 2001 | `SCAN_TIMEOUT` | Bước 1 hết thời gian (API quét báo lỗi) |
+| 2002 | `SCAN_THROTTLED` | Bước 1 WIFI: Android từ chối quét Wifi (giới hạn của app: 4 lần / 2 phút) và kết quả cũ không có thiết bị. Thiết bị có thể vẫn ở đó: gọi `connect` với tên thiết bị, hoặc quét lại sau ~2 phút (từ 1.4.0) |
 | 3000 | `CONNECT_FAILED` | Bước 2 lỗi |
 | 3001 | `CONNECT_TIMEOUT` | Bước 2 hết thời gian |
 | 3002 | `DEVICE_NOT_FOUND` | Không có thiết bị với tên này |

@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.3.2`
+- Artifact: `ai.olli:olli-device-setup:1.4.0`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.3.2")
+    implementation("ai.olli:olli-device-setup:1.4.0")
 }
 ```
 
@@ -417,6 +417,7 @@ failed. `message` (English, for logs and bug reports) says where and why it fail
 | 1104 | `BLUETOOTH_NOT_SUPPORTED` | No BLE on this phone |
 | 2000 | `SCAN_FAILED` | Step 1 failed |
 | 2001 | `SCAN_TIMEOUT` | Step 1 timed out (scan API error) |
+| 2002 | `SCAN_THROTTLED` | WIFI step 1: Android refused the Wifi scan (app limit: 4 scans per 2 min) and no device in its older results. The device may still be there: call `connect` with its name, or scan again in ~2 min (1.4.0+) |
 | 3000 | `CONNECT_FAILED` | Step 2 failed |
 | 3001 | `CONNECT_TIMEOUT` | Step 2 timed out |
 | 3002 | `DEVICE_NOT_FOUND` | No device with that name |

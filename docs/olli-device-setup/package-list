@@ -136,6 +136,7 @@ $dokka.location:ai.olli.devicesetup/OlliErrorCode/NOT_CONNECTED/#/PointingToDecl
 $dokka.location:ai.olli.devicesetup/OlliErrorCode/NOT_INITIALIZED/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-error-code/-n-o-t_-i-n-i-t-i-a-l-i-z-e-d.html
 $dokka.location:ai.olli.devicesetup/OlliErrorCode/PERMISSION_DENIED/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-error-code/-p-e-r-m-i-s-s-i-o-n_-d-e-n-i-e-d.html
 $dokka.location:ai.olli.devicesetup/OlliErrorCode/SCAN_FAILED/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-error-code/-s-c-a-n_-f-a-i-l-e-d.html
+$dokka.location:ai.olli.devicesetup/OlliErrorCode/SCAN_THROTTLED/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-error-code/-s-c-a-n_-t-h-r-o-t-t-l-e-d.html
 $dokka.location:ai.olli.devicesetup/OlliErrorCode/SCAN_TIMEOUT/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-error-code/-s-c-a-n_-t-i-m-e-o-u-t.html
 $dokka.location:ai.olli.devicesetup/OlliErrorCode/SETUP_FAILED/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-error-code/-s-e-t-u-p_-f-a-i-l-e-d.html
 $dokka.location:ai.olli.devicesetup/OlliErrorCode/SETUP_TIMEOUT/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-error-code/-s-e-t-u-p_-t-i-m-e-o-u-t.html

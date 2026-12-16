@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0 - 2026-12-16
+
+- New `OlliErrorCode.SCAN_THROTTLED` (2002), WIFI step 1 (`scanDevices`): Android 9+ lets an app
+  scan Wifi 4 times per 2 minutes. When Android refuses the scan and the networks it still remembers
+  from an earlier scan contain no device with the prefix, `scanDevices` now fails with
+  `SCAN_THROTTLED` instead of returning an empty list, so the app can tell "no device around" from
+  "could not scan". The device may still be there: the limit does not apply to connecting, so call
+  `connect` with the device name (`<PREFIX>-<serial>`), or scan again in about 2 minutes. Not retried
+  by `retryCount` (another scan would be refused too). When the older results contain the device,
+  `scanDevices` still succeeds.
+- **Code with an exhaustive `when` on error codes**: `OlliErrorCode` values are `Int` constants, so
+  existing code compiles; add a branch for `SCAN_THROTTLED` to handle it.
+
 ## 1.3.2 - 2026-12-16
 
 - WIFI flow, step 4: while waiting for the device access point to come back

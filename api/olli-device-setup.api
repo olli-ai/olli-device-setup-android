@@ -161,6 +161,7 @@ public final class ai.olli.devicesetup.OlliErrorCode {
   public static final int BLUETOOTH_NOT_SUPPORTED;
   public static final int SCAN_FAILED;
   public static final int SCAN_TIMEOUT;
+  public static final int SCAN_THROTTLED;
   public static final int CONNECT_FAILED;
   public static final int CONNECT_TIMEOUT;
   public static final int DEVICE_NOT_FOUND;

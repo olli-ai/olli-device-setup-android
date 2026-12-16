@@ -86,6 +86,9 @@ Hỏi gộp một lần (AskUserQuestion) những gì chưa suy ra được:
    `getWifiList(bleConfig)` → user chọn Wifi + nhập mật khẩu → `setupDevice(input, connectWifiUuid)`.
    - WIFI: truyền `type = OlliConnectionType.WIFI` cho **mọi** bước; không cần `bleConfig` / `connectWifiUuid`.
    - `addConnectionListener` **trước mỗi** `connect` (vì `disconnect()` xoá hết listener); gỡ khi màn bị huỷ.
+   - WIFI, bước 1: `SCAN_THROTTLED` (từ 1.4.0) = Android từ chối quét (4 lần / 2 phút) và kết quả cũ không có
+     thiết bị; thiết bị có thể vẫn ở đó → gọi thẳng `connect("<PREFIX>-<serial>")` thay vì báo "không tìm thấy".
+     Chỉ quét ở lần kết nối đầu; các lần nối lại gọi thẳng `connect`.
    - `DEVICE_DISCONNECTED` (từ bước đang chạy) và `onConnectionLost` là cùng một sự kiện: chỉ xử lý một lần, đưa user
      về bước 2.
    - Thoát màn setup → `OlliDeviceSetup.disconnect()` (khi `isFinishing` / màn bị pop hẳn, không phải khi xoay màn).

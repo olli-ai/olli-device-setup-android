@@ -99,7 +99,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">API guide · v1.3.2</div>
+  <div class="ver">API guide · v1.4.0</div>
   <div class="lang"><a class="on" href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="Search the API… (e.g. connect, BUSY)">
   <div id="toc">
@@ -160,7 +160,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>API guide – Olli Device Setup SDK for Android</h1>
 <p class="lead">The whole public API of the SDK, written to be easy to read: every function has its Kotlin and Java signature, a parameter table (type, default, required or not), the return value, the errors you can get and an example.</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.3.2</code></span>
+  <span><code>ai.olli:olli-device-setup:1.4.0</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ or Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android">Integration guide (README)</a>
@@ -259,7 +259,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">property</span></h3>
-<p>SDK version, for example <code>"1.3.2"</code>. Useful in logs and bug reports.</p>
+<p>SDK version, for example <code>"1.4.0"</code>. Useful in logs and bug reports.</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -304,7 +304,7 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
   <tr><td><code>retryCount</code></td><td><code>Int</code></td><td><span class="opt">default 0</span></td><td>Extra scans when a scan fails <b>or finds no device</b>.</td></tr>
   <tr><td><code>callback</code></td><td><a href="#OlliCallback"><code>OlliCallback</code></a></td><td>Java</td><td>Receives the result on the main thread.</td></tr>
 </table>
-<p><b>Returns:</b> <code>Success(List&lt;OlliDevice&gt;)</code>. <b>Common errors:</b> <code>PERMISSION_DENIED</code>, <code>BLUETOOTH_DISABLED</code>, <code>WIFI_DISABLED</code>, <code>LOCATION_DISABLED</code>, <code>BLUETOOTH_NOT_SUPPORTED</code>, <code>SCAN_FAILED</code>, <code>SCAN_TIMEOUT</code>, <code>BUSY</code>.</p>
+<p><b>Returns:</b> <code>Success(List&lt;OlliDevice&gt;)</code>. <b>Common errors:</b> <code>PERMISSION_DENIED</code>, <code>BLUETOOTH_DISABLED</code>, <code>WIFI_DISABLED</code>, <code>LOCATION_DISABLED</code>, <code>BLUETOOTH_NOT_SUPPORTED</code>, <code>SCAN_FAILED</code>, <code>SCAN_TIMEOUT</code>, <code>SCAN_THROTTLED</code> (WIFI), <code>BUSY</code>.</p>
 <div class="tabs"><div class="bar"><button class="on">Kotlin</button><button>Java</button></div>
 <pre><span class="k">when</span> (<span class="k">val</span> r = OlliDeviceSetup.scanDevices(prefix = <span class="s">"HMT"</span>, retryCount = <span class="s">1</span>)) {
     <span class="k">is</span> OlliResult.Success -&gt; showDevices(r.data)   <span class="c">// empty = nothing found</span>
@@ -727,6 +727,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td>1104</td><td><code>BLUETOOTH_NOT_SUPPORTED</code></td><td>The phone does not support BLE</td><td>Use the WIFI flow</td></tr>
   <tr><td>2000</td><td><code>SCAN_FAILED</code></td><td>Step 1 failed</td><td>Try again</td></tr>
   <tr><td>2001</td><td><code>SCAN_TIMEOUT</code></td><td>Step 1 timed out (scan API reported an error)</td><td>Try again</td></tr>
+  <tr><td>2002</td><td><code>SCAN_THROTTLED</code></td><td>WIFI step 1: Android refused the Wifi scan (app limit: 4 scans per 2 min) and its older results contain no device. Since 1.4.0. Not retried by <code>retryCount</code>.</td><td>Call <code>connect</code> with the device name (connecting is not limited), or scan again in ~2 min</td></tr>
   <tr><td>3000</td><td><code>CONNECT_FAILED</code></td><td>Step 2 failed</td><td>Try again</td></tr>
   <tr><td>3001</td><td><code>CONNECT_TIMEOUT</code></td><td>Step 2 timed out</td><td>Check the device is nearby, try again</td></tr>
   <tr><td>3002</td><td><code>DEVICE_NOT_FOUND</code></td><td>No device with this name</td><td>Check the name / scan again</td></tr>
@@ -789,7 +790,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">Sample app</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK for Android · API guide v1.3.2 · Closed source, proprietary.</footer>
+<footer>Olli Device Setup SDK for Android · API guide v1.4.0 · Closed source, proprietary.</footer>
 </main>
 </div>
 

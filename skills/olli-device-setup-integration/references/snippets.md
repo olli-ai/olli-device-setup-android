@@ -30,7 +30,7 @@ maven {
 ```toml
 # gradle/libs.versions.toml
 [versions]
-olliDeviceSetup = "1.3.2"
+olliDeviceSetup = "1.4.0"
 [libraries]
 olli-device-setup = { module = "ai.olli:olli-device-setup", version.ref = "olliDeviceSetup" }
 ```
@@ -171,6 +171,8 @@ Kiểm tra tên tham số với `api/olli-device-setup.api` (vd. `scanDevices(pr
     OlliErrorCode.LOCATION_DISABLED -> R.string.setup_err_location_off
     OlliErrorCode.BLUETOOTH_NOT_SUPPORTED -> R.string.setup_err_no_ble
     OlliErrorCode.DEVICE_NOT_FOUND -> R.string.setup_err_device_not_found
+    // WIFI bước 1: nên gọi thẳng connect(name) thay vì hiện lỗi (xem SKILL.md)
+    OlliErrorCode.SCAN_THROTTLED -> R.string.setup_err_scan_limit
     OlliErrorCode.CONNECT_REJECTED -> R.string.setup_err_wifi_dialog_closed
     OlliErrorCode.DEVICE_DISCONNECTED -> R.string.setup_err_device_lost
     OlliErrorCode.AUTH_FAILED -> R.string.setup_err_auth // sai auth_pass/aes_key/aes_iv hoặc firmware cũ

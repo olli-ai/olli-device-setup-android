@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.3.2`
+- Artifact：`ai.olli:olli-device-setup:1.4.0`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.3.2")
+    implementation("ai.olli:olli-device-setup:1.4.0")
 }
 ```
 
@@ -397,6 +397,7 @@ OlliCancellable task = OlliDeviceSetup.scanDevices("HMT", OlliConnectionType.BLU
 | 1104 | `BLUETOOTH_NOT_SUPPORTED` | 手机不支持 BLE |
 | 2000 | `SCAN_FAILED` | 第 1 步失败 |
 | 2001 | `SCAN_TIMEOUT` | 第 1 步超时（扫描 API 报错） |
+| 2002 | `SCAN_THROTTLED` | WIFI 第 1 步：Android 拒绝了 Wi-Fi 扫描（应用限制：每 2 分钟 4 次），且旧的扫描结果中没有设备。设备可能仍在：直接用设备名调用 `connect`，或约 2 分钟后再扫描（1.4.0 起） |
 | 3000 | `CONNECT_FAILED` | 第 2 步失败 |
 | 3001 | `CONNECT_TIMEOUT` | 第 2 步超时 |
 | 3002 | `DEVICE_NOT_FOUND` | 找不到该名称的设备 |
