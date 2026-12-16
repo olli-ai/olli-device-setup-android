@@ -4,8 +4,8 @@
 
 - New `OlliDeviceSetup.addNewWifi(ssid, password, timeout = null, retryCount = 0)` (and its callback
   version): gives an **already registered** device a new Wifi network over its access point
-  (`OlliConnectionType.WIFI`, after `connect` with WIFI). Only the SSID and password are sent (firmware
-  `POST /wifi-manager/add-new-wifi`), no token or server information. Succeeds when the device reports
+  (`OlliConnectionType.WIFI`, after `connect` with WIFI). Only the SSID and password are sent (dedicated
+  firmware command), no token or server information. Succeeds when the device reports
   `{"status":"connected"}`; then, like `setupDevice` over WIFI, the SDK turns the device access point
   off, waits 2 s and releases the network before returning. On failure the connection is kept; a
   firmware error code is in `OlliResult.Failure.deviceCode` (for example 10002 wrong password →
