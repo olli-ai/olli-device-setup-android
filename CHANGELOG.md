@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.2 - 2026-12-16
+
+- WIFI flow, step 4: while waiting for the device access point to come back
+  (`OlliConfig.deviceReconnectTimeout`), the phone may join another saved Wifi (one with Internet).
+  The SDK now asks Android to join the device access point again every 3 s until it is back or the
+  wait ends (1.3.1 asked once, after 3 s). It does not ask while the app is covered (system Wifi
+  dialog shown) or while Android is already joining the access point.
+- The step-by-step log shows the phone Wifi at each check (for example `phone Wifi "Home", COMPLETED`)
+  and how many new requests were needed. No API change.
+
 ## 1.3.1 - 2026-12-16
 
 - WIFI flow, step 4 (`setupDevice` / `changeWifi`): while the device joins the Wifi network it may
