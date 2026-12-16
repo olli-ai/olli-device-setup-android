@@ -5,7 +5,7 @@
 在您的应用中通过**低功耗蓝牙（BLE）**或设备发出的 **Wi-Fi 热点（AP）**配置 Olli 设备：查找设备、连接设备、
 让用户选择 Wi-Fi 网络，并将设备注册到服务器。
 
-- Artifact：`ai.olli:olli-device-setup:1.3.0`
+- Artifact：`ai.olli:olli-device-setup:1.3.1`
 - minSdk 21，compileSdk 37（Android 17）
 - Kotlin 协程 API + Java 回调 API
 - 自 1.0.9 起，蓝牙认证需要较新的设备固件：使用旧固件时 `connect` 会以 `AUTH_FAILED` 失败。
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.3.0")
+    implementation("ai.olli:olli-device-setup:1.3.1")
 }
 ```
 
@@ -62,6 +62,7 @@ class MyApp : Application() {
 | `debug(Boolean)` | `false` | 将 SDK 日志输出到 Logcat（tag `OlliDeviceSetup`） |
 | `logListener(OlliLogListener?)` | `null` | 在应用中接收分步日志（release 版本同样可用） |
 | `okHttpClient(OkHttpClient?)` | `null` | 通过您的客户端发送 WIFI 流程的请求（Chucker、OkHttp Profiler 等） |
+| `deviceReconnectTimeout(Long)` | `10000` | WIFI 流程第 4 步：设备连接 Wi-Fi 时会重启其热点，等待热点恢复的时间（毫秒）；`0` = 立即报错（1.3.1 起） |
 
 ## 3. 权限
 

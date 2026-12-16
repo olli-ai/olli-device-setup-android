@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.1 - 2026-12-16
+
+- WIFI flow, step 4 (`setupDevice` / `changeWifi`): while the device joins the Wifi network it may
+  turn its access point off and on again for a few seconds, so its answer was lost and the step
+  failed with `DEVICE_DISCONNECTED`. The SDK now keeps the connection, waits for the phone to be back
+  on the access point (without asking the user; at most 2 times per step) and asks the device again.
+  `DEVICE_DISCONNECTED` (and `OlliConnectionListener.onConnectionLost`) now means the access point did
+  not come back in time. The step-by-step log shows the wait and the reconnection.
+- New `OlliConfig.Builder.deviceReconnectTimeout(ms)` (and `OlliConfig.deviceReconnectTimeout`): how
+  long to wait for the access point, default 10000 ms; `0` restores the previous behaviour. The
+  per-attempt `timeout` of step 4 still applies and includes this wait.
+
 ## 1.3.0 - 2026-12-16
 
 - No change for partner apps.

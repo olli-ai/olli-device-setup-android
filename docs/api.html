@@ -99,7 +99,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <div class="layout">
 <nav class="side">
   <div class="brand">Olli Device Setup SDK</div>
-  <div class="ver">API guide · v1.3.0</div>
+  <div class="ver">API guide · v1.3.1</div>
   <div class="lang"><a class="on" href="api.html">English</a><a href="api.vi.html">Tiếng Việt</a><a href="api.zh-CN.html">简体中文</a></div>
   <input id="filter" type="search" placeholder="Search the API… (e.g. connect, BUSY)">
   <div id="toc">
@@ -160,7 +160,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 <h1>API guide – Olli Device Setup SDK for Android</h1>
 <p class="lead">The whole public API of the SDK, written to be easy to read: every function has its Kotlin and Java signature, a parameter table (type, default, required or not), the return value, the errors you can get and an example.</p>
 <div class="meta">
-  <span><code>ai.olli:olli-device-setup:1.3.0</code></span>
+  <span><code>ai.olli:olli-device-setup:1.3.1</code></span>
   <span>minSdk 21 · compileSdk 37</span>
   <span>Kotlin 1.9.20+ or Java</span>
   <a href="https://github.com/olli-ai/olli-device-setup-android">Integration guide (README)</a>
@@ -259,7 +259,7 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
 
 <!-- version -->
 <h3 id="version">version <span class="tag fn">property</span></h3>
-<p>SDK version, for example <code>"1.3.0"</code>. Useful in logs and bug reports.</p>
+<p>SDK version, for example <code>"1.3.1"</code>. Useful in logs and bug reports.</p>
 <div class="sig"><div class="lbl">Kotlin · Java</div>
 <pre><span class="k">val</span> version: <span class="t">String</span>                 <span class="c">// Kotlin: OlliDeviceSetup.version</span>
 <span class="k">static</span> <span class="t">String</span> getVersion()           <span class="c">// Java:   OlliDeviceSetup.getVersion()</span></pre></div>
@@ -466,6 +466,7 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
   <tr><td><code>debug</code></td><td><code>Boolean</code></td><td><code>false</code></td><td>Print SDK logs to Logcat (tag <code>OlliDeviceSetup</code>). Never enable it in production.</td></tr>
   <tr><td><code>logListener</code></td><td><code>OlliLogListener?</code></td><td><code>null</code></td><td>Receives the step-by-step log in the app.</td></tr>
   <tr><td><code>okHttpClient</code></td><td><code>OkHttpClient?</code></td><td><code>null</code></td><td>Client for the WIFI-flow requests; <code>null</code> = the SDK built-in client.</td></tr>
+  <tr><td><code>deviceReconnectTimeout</code></td><td><code>Long</code></td><td><code>10000</code></td><td>WIFI step 4: wait (ms) for the device access point to come back. Since 1.3.1.</td></tr>
 </table>
 
 <h3 id="OlliConfig.Builder">OlliConfig.Builder <span class="tag cls">class</span></h3>
@@ -475,6 +476,7 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
   <tr><td><code>debug(enabled: Boolean): Builder</code></td><td>Prints logs to Logcat. Passwords and tokens are never logged. Default <code>false</code>.</td></tr>
   <tr class="wrap"><td><code>logListener(listener: OlliLogListener?): Builder</code></td><td>Receives an <a href="#OlliLogEntry"><code>OlliLogEntry</code></a> for every stage of every step (scan, GATT, MTU, authentication, Wifi network request, gateway, each request, retries, device status, failures with their code). Independent of <code>debug</code>: works in release builds. Called on the main thread.</td></tr>
   <tr><td><code>okHttpClient(client: OkHttpClient?): Builder</code></td><td>Sends the WIFI-flow requests (<code>http://&lt;device gateway&gt;:8080</code>) through your client so its interceptors (Chucker, OkHttp Profiler) see them. Debug builds must allow cleartext.</td></tr>
+  <tr><td><code>deviceReconnectTimeout(ms: Long): Builder</code></td><td>Since 1.3.1. WIFI flow, step 4 (<code>setupDevice</code> / <code>changeWifi</code>): while joining the Wifi the device may turn its access point off and on again for a few seconds and its answer is lost. The SDK waits up to <code>ms</code> for the phone to be back on the access point (without asking the user, at most 2 times per step) and asks the device again, instead of failing with <code>DEVICE_DISCONNECTED</code>. Default 10000; <code>0</code> disables the wait. The step <code>timeout</code> includes this wait.</td></tr>
   <tr><td><code>build(): OlliConfig</code></td><td>Creates the <code>OlliConfig</code>.</td></tr>
 </table>
 <pre><span class="k">val</span> config = OlliConfig.Builder()
@@ -787,7 +789,7 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <li><a href="https://github.com/olli-ai/olli-device-setup-android/tree/main/sample">Sample app</a></li>
 </ul>
 
-<footer>Olli Device Setup SDK for Android · API guide v1.3.0 · Closed source, proprietary.</footer>
+<footer>Olli Device Setup SDK for Android · API guide v1.3.1 · Closed source, proprietary.</footer>
 </main>
 </div>
 

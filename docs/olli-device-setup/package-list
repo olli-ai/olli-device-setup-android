@@ -65,10 +65,12 @@ $dokka.location:ai.olli.devicesetup/OlliConfig.Builder///PointingToDeclaration/
 $dokka.location:ai.olli.devicesetup/OlliConfig.Builder/Builder/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/-builder/-builder.html
 $dokka.location:ai.olli.devicesetup/OlliConfig.Builder/build/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/-builder/build.html
 $dokka.location:ai.olli.devicesetup/OlliConfig.Builder/debug/#kotlin.Boolean/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/-builder/debug.html
+$dokka.location:ai.olli.devicesetup/OlliConfig.Builder/deviceReconnectTimeout/#kotlin.Long/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/-builder/device-reconnect-timeout.html
 $dokka.location:ai.olli.devicesetup/OlliConfig.Builder/logListener/#ai.olli.devicesetup.OlliLogListener?/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/-builder/log-listener.html
 $dokka.location:ai.olli.devicesetup/OlliConfig.Builder/okHttpClient/#okhttp3.OkHttpClient?/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/-builder/ok-http-client.html
 $dokka.location:ai.olli.devicesetup/OlliConfig///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/index.html
 $dokka.location:ai.olli.devicesetup/OlliConfig/debug/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/debug.html
+$dokka.location:ai.olli.devicesetup/OlliConfig/deviceReconnectTimeout/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/device-reconnect-timeout.html
 $dokka.location:ai.olli.devicesetup/OlliConfig/logListener/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/log-listener.html
 $dokka.location:ai.olli.devicesetup/OlliConfig/okHttpClient/#/PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-config/ok-http-client.html
 $dokka.location:ai.olli.devicesetup/OlliConnectionListener///PointingToDeclaration/olli-device-setup/ai.olli.devicesetup/-olli-connection-listener/index.html

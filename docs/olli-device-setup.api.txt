@@ -19,14 +19,16 @@ public final class ai.olli.devicesetup.OlliConfig$Builder {
   public final ai.olli.devicesetup.OlliConfig$Builder debug(boolean);
   public final ai.olli.devicesetup.OlliConfig$Builder okHttpClient(okhttp3.OkHttpClient);
   public final ai.olli.devicesetup.OlliConfig$Builder logListener(ai.olli.devicesetup.OlliLogListener);
+  public final ai.olli.devicesetup.OlliConfig$Builder deviceReconnectTimeout(long);
   public final ai.olli.devicesetup.OlliConfig build();
 }
 
 public final class ai.olli.devicesetup.OlliConfig {
-  public ai.olli.devicesetup.OlliConfig(boolean, okhttp3.OkHttpClient, ai.olli.devicesetup.OlliLogListener, kotlin.jvm.internal.DefaultConstructorMarker);
+  public ai.olli.devicesetup.OlliConfig(boolean, okhttp3.OkHttpClient, ai.olli.devicesetup.OlliLogListener, long, kotlin.jvm.internal.DefaultConstructorMarker);
   public final boolean getDebug();
   public final okhttp3.OkHttpClient getOkHttpClient();
   public final ai.olli.devicesetup.OlliLogListener getLogListener();
+  public final long getDeviceReconnectTimeout();
 }
 
 public final class ai.olli.devicesetup.OlliConnectionListener$DefaultImpls {

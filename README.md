@@ -5,7 +5,7 @@
 Set up Olli devices from your app over **Bluetooth Low Energy** or the device **Wifi access point**:
 find the device, connect, let the user pick a Wifi network, and register the device with your server.
 
-- Artifact: `ai.olli:olli-device-setup:1.3.0`
+- Artifact: `ai.olli:olli-device-setup:1.3.1`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - Kotlin coroutines API + Java callback API
 - Since 1.0.9 the Bluetooth authentication needs up-to-date device firmware: with older firmware
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.3.0")
+    implementation("ai.olli:olli-device-setup:1.3.1")
 }
 ```
 
@@ -63,6 +63,7 @@ Wifi dialog (see [Staying on the device Wifi](#staying-on-the-device-wifi-mobile
 | `debug(Boolean)` | `false` | Print SDK logs to Logcat (tag `OlliDeviceSetup`) |
 | `logListener(OlliLogListener?)` | `null` | Receive the step-by-step log in your app (also in release) |
 | `okHttpClient(OkHttpClient?)` | `null` | Send WIFI-flow requests through your client (Chucker, OkHttp Profiler...) |
+| `deviceReconnectTimeout(Long)` | `10000` | WIFI step 4: how long to wait (ms) for the device access point to come back when the device restarts it while joining the Wifi; `0` = fail at once (1.3.1+) |
 
 ## 3. Permissions
 

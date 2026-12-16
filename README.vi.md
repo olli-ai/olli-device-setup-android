@@ -5,7 +5,7 @@
 Cài đặt thiết bị Olli từ ứng dụng của bạn qua **Bluetooth Low Energy** hoặc **Wifi do thiết bị phát ra
 (access point)**: tìm thiết bị, kết nối, cho người dùng chọn mạng Wifi và đăng ký thiết bị với server.
 
-- Artifact: `ai.olli:olli-device-setup:1.3.0`
+- Artifact: `ai.olli:olli-device-setup:1.3.1`
 - minSdk 21, compileSdk 37 (Android 17), Kotlin 1.9.20+ (or Java)
 - API Kotlin coroutines + API callback cho Java
 - Từ bản 1.0.9, xác thực Bluetooth cần firmware thiết bị mới: với firmware cũ, `connect` thất bại với
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("ai.olli:olli-device-setup:1.3.0")
+    implementation("ai.olli:olli-device-setup:1.3.1")
 }
 ```
 
@@ -63,6 +63,7 @@ Các tuỳ chọn của `OlliConfig.Builder`:
 | `debug(Boolean)` | `false` | In log của SDK ra Logcat (tag `OlliDeviceSetup`) |
 | `logListener(OlliLogListener?)` | `null` | Nhận log từng bước trong app (cả bản release) |
 | `okHttpClient(OkHttpClient?)` | `null` | Gửi request của luồng WIFI qua client của bạn (Chucker, OkHttp Profiler...) |
+| `deviceReconnectTimeout(Long)` | `10000` | Bước 4 luồng WIFI: thời gian chờ (ms) access point của thiết bị bật lại khi thiết bị khởi động lại nó lúc vào Wifi; `0` = báo lỗi ngay (từ 1.3.1) |
 
 ## 3. Quyền (permission)
 
