@@ -246,11 +246,6 @@ are not needed.
 `changeWifi(...)` moves an already registered device to another Wifi network (same parameters as
 `setupDevice`, succeeds when the device joins the network).
 
-`addNewWifi(ssid, password)` (1.3.0+, WIFI only) also gives an already registered device a new Wifi
-network, but sends only the SSID and password (no token or server information). Call it after
-`connect` with `OlliConnectionType.WIFI`; it succeeds when the device joins the network, then turns
-the device access point off like `setupDevice`. Over BLUETOOTH it fails with `INVALID_ARGUMENT`.
-
 Rules:
 
 - One operation at a time: a second call returns `BUSY`.

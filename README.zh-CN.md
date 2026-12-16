@@ -234,9 +234,6 @@ override fun onDestroy() {
 
 `changeWifi(...)` 用于将已注册的设备切换到其他 Wi-Fi 网络（参数与 `setupDevice` 相同，设备连上网络即视为成功）。
 
-`addNewWifi(ssid, password)`（1.3.0 起，仅 WIFI）同样为已注册设备更换 Wi-Fi，但只发送 SSID 和密码（不发送 token 或服务器信息）。
-在以 `OlliConnectionType.WIFI` 调用 `connect` 之后调用；设备连上网络即成功，随后像 `setupDevice` 一样关闭设备热点。通过 BLUETOOTH 调用返回 `INVALID_ARGUMENT`。
-
 规则：
 
 - 同一时间只能执行一个操作：在运行期间再次调用会返回 `BUSY`。

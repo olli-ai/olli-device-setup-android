@@ -118,7 +118,6 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
     <a class="sub" href="#getWifiList">getWifiList · bước 3</a>
     <a class="sub" href="#setupDevice">setupDevice · bước 4</a>
     <a class="sub" href="#changeWifi">changeWifi</a>
-    <a class="sub" href="#addNewWifi">addNewWifi</a>
     <a class="sub" href="#isConnected">isConnected</a>
     <a class="sub" href="#connectedDeviceName">connectedDeviceName</a>
     <a class="sub" href="#disconnect">disconnect</a>
@@ -220,7 +219,6 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
   <tr><td><a href="#getWifiList"><code>getWifiList(…)</code></a></td><td>Bước 3: lấy danh sách Wifi</td><td><code>OlliResult&lt;List&lt;OlliWifiNetwork&gt;&gt;</code></td></tr>
   <tr><td><a href="#setupDevice"><code>setupDevice(input, …)</code></a></td><td>Bước 4: cài Wifi + đăng ký server</td><td><code>OlliResult&lt;OlliSetupResult&gt;</code></td></tr>
   <tr><td><a href="#changeWifi"><code>changeWifi(input, …)</code></a></td><td>Đổi Wifi cho thiết bị đã đăng ký</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
-  <tr><td><a href="#addNewWifi"><code>addNewWifi(ssid, password, …)</code></a></td><td>Đổi Wifi cho thiết bị đã đăng ký (chỉ WIFI)</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
   <tr><td><a href="#isConnected"><code>isConnected()</code></a></td><td>Còn kết nối với thiết bị không</td><td><code>Boolean</code></td></tr>
   <tr><td><a href="#connectedDeviceName"><code>connectedDeviceName()</code></a></td><td>Tên thiết bị đang kết nối</td><td><code>String?</code></td></tr>
   <tr><td><a href="#disconnect"><code>disconnect()</code></a></td><td>Huỷ thao tác, đóng kết nối, gỡ listener</td><td>—</td></tr>
@@ -423,20 +421,6 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
 <pre><span class="k">static</span> <span class="t">OlliCancellable</span> changeWifi(<span class="t">OlliSetupInput</span> input, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
                                   <span class="t">String</span> connectWifiUuid, <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
 
-<!-- addNewWifi -->
-<h3 id="addNewWifi">addNewWifi <span class="tag fn">hàm</span></h3>
-<p>Từ 1.3.0. Đổi mạng Wifi cho thiết bị <b>đã đăng ký</b> qua access point của thiết bị (chỉ <code>WIFI</code>, sau <code>connect</code> với <code>OlliConnectionType.WIFI</code>; <code>getWifiList</code> không bắt buộc). Chỉ gửi <code>ssid</code> và <code>password</code>: không gửi token hay thông tin server. Thành công ngay khi thiết bị báo đã vào mạng; sau đó, giống <code>setupDevice</code> qua WIFI, SDK tắt access point của thiết bị, chờ 2 s và nhả mạng rồi mới trả kết quả. Khi lỗi, kết nối được giữ; mã lỗi firmware nằm trong <code>deviceCode</code>. Qua BLUETOOTH trả về <code>INVALID_ARGUMENT</code> (dùng <a href="#changeWifi"><code>changeWifi</code></a>). <code>timeout</code>: <code>null</code> = 60 000 ms.</p>
-<div class="sig"><div class="lbl">Kotlin</div>
-<pre><span class="k">suspend fun</span> addNewWifi(
-    ssid: <span class="t">String</span>,
-    password: <span class="t">String</span>,
-    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
-    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
-): <span class="t">OlliResult</span>&lt;<span class="t">Unit</span>&gt;</pre></div>
-<div class="sig"><div class="lbl">Java</div>
-<pre><span class="k">static</span> <span class="t">OlliCancellable</span> addNewWifi(<span class="t">String</span> ssid, <span class="t">String</span> password, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
-                                  <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
-
 <!-- isConnected -->
 <h3 id="isConnected">isConnected <span class="tag fn">hàm</span></h3>
 <p>App còn kết nối với thiết bị không: <code>connect</code> đã thành công và kết nối vẫn sống (BLUETOOTH: liên kết BLE còn mở; WIFI: điện thoại vẫn ở trên AP của thiết bị). Rẻ và thread-safe — gọi được từ UI, ví dụ trước bước 3 và 4 để đưa người dùng về bước 2.</p>
@@ -620,7 +604,6 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>GET_WIFI_LIST</code></td><td>Bước 3 · <code>getWifiList</code></td></tr>
   <tr><td><code>SETUP_DEVICE</code></td><td>Bước 4 · <code>setupDevice</code></td></tr>
   <tr><td><code>CHANGE_WIFI</code></td><td><code>changeWifi</code></td></tr>
-  <tr><td><code>ADD_NEW_WIFI</code></td><td><code>addNewWifi</code></td></tr>
 </table>
 
 <h2 id="OlliDevice">OlliDevice <span class="tag cls">data class</span></h2>

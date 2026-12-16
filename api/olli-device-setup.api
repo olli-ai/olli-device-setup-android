@@ -132,8 +132,6 @@ public final class ai.olli.devicesetup.OlliDeviceSetup {
   public static final ai.olli.devicesetup.OlliCancellable setupDevice(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<ai.olli.devicesetup.model.OlliSetupResult>);
   public static java.lang.Object changeWifi$default(ai.olli.devicesetup.OlliDeviceSetup, ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation, int, java.lang.Object);
   public static final ai.olli.devicesetup.OlliCancellable changeWifi(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, ai.olli.devicesetup.OlliCallback<kotlin.Unit>);
-  public static java.lang.Object addNewWifi$default(ai.olli.devicesetup.OlliDeviceSetup, java.lang.String, java.lang.String, java.lang.Long, int, kotlin.coroutines.Continuation, int, java.lang.Object);
-  public static final ai.olli.devicesetup.OlliCancellable addNewWifi(java.lang.String, java.lang.String, java.lang.Long, int, ai.olli.devicesetup.OlliCallback<kotlin.Unit>);
   public static final void addConnectionListener(ai.olli.devicesetup.OlliConnectionListener);
   public static final void removeConnectionListener(ai.olli.devicesetup.OlliConnectionListener);
   public static final boolean isConnected();
@@ -145,7 +143,6 @@ public final class ai.olli.devicesetup.OlliDeviceSetup {
   public final java.lang.Object getWifiList(ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, ai.olli.devicesetup.model.OlliBleConfig, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<? extends java.util.List<ai.olli.devicesetup.model.OlliWifiNetwork>>>);
   public final java.lang.Object setupDevice(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<ai.olli.devicesetup.model.OlliSetupResult>>);
   public final java.lang.Object changeWifi(ai.olli.devicesetup.model.OlliSetupInput, ai.olli.devicesetup.OlliConnectionType, java.lang.Long, int, java.lang.String, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<kotlin.Unit>>);
-  public final java.lang.Object addNewWifi(java.lang.String, java.lang.String, java.lang.Long, int, kotlin.coroutines.Continuation<? super ai.olli.devicesetup.OlliResult<kotlin.Unit>>);
 }
 
 public final class ai.olli.devicesetup.OlliErrorCode {
@@ -244,7 +241,6 @@ public final class ai.olli.devicesetup.OlliStep extends java.lang.Enum<ai.olli.d
   public static final ai.olli.devicesetup.OlliStep GET_WIFI_LIST;
   public static final ai.olli.devicesetup.OlliStep SETUP_DEVICE;
   public static final ai.olli.devicesetup.OlliStep CHANGE_WIFI;
-  public static final ai.olli.devicesetup.OlliStep ADD_NEW_WIFI;
   public static ai.olli.devicesetup.OlliStep[] values();
   public static ai.olli.devicesetup.OlliStep valueOf(java.lang.String);
   public static kotlin.enums.EnumEntries<ai.olli.devicesetup.OlliStep> getEntries();

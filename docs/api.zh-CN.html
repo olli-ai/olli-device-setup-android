@@ -119,7 +119,6 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
     <a class="sub" href="#getWifiList">getWifiList · 第 3 步</a>
     <a class="sub" href="#setupDevice">setupDevice · 第 4 步</a>
     <a class="sub" href="#changeWifi">changeWifi</a>
-    <a class="sub" href="#addNewWifi">addNewWifi</a>
     <a class="sub" href="#isConnected">isConnected</a>
     <a class="sub" href="#connectedDeviceName">connectedDeviceName</a>
     <a class="sub" href="#disconnect">disconnect</a>
@@ -221,7 +220,6 @@ footer { margin-top: 80px; color: var(--fg2); font-size: 13px; border-top: 1px s
   <tr><td><a href="#getWifiList"><code>getWifiList(…)</code></a></td><td>第 3 步：获取 Wi-Fi 列表</td><td><code>OlliResult&lt;List&lt;OlliWifiNetwork&gt;&gt;</code></td></tr>
   <tr><td><a href="#setupDevice"><code>setupDevice(input, …)</code></a></td><td>第 4 步：配置 Wi-Fi 并注册到服务器</td><td><code>OlliResult&lt;OlliSetupResult&gt;</code></td></tr>
   <tr><td><a href="#changeWifi"><code>changeWifi(input, …)</code></a></td><td>为已注册设备更换 Wi-Fi</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
-  <tr><td><a href="#addNewWifi"><code>addNewWifi(ssid, password, …)</code></a></td><td>为已注册设备更换 Wi-Fi（仅 WIFI）</td><td><code>OlliResult&lt;Unit&gt;</code></td></tr>
   <tr><td><a href="#isConnected"><code>isConnected()</code></a></td><td>是否仍与设备连接</td><td><code>Boolean</code></td></tr>
   <tr><td><a href="#connectedDeviceName"><code>connectedDeviceName()</code></a></td><td>当前连接的设备名称</td><td><code>String?</code></td></tr>
   <tr><td><a href="#disconnect"><code>disconnect()</code></a></td><td>取消操作、关闭连接、移除监听器</td><td>—</td></tr>
@@ -424,20 +422,6 @@ launcher.launch(OlliDeviceSetup.requiredPermissions(OlliConnectionType.BLUETOOTH
 <pre><span class="k">static</span> <span class="t">OlliCancellable</span> changeWifi(<span class="t">OlliSetupInput</span> input, <span class="t">OlliConnectionType</span> type, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
                                   <span class="t">String</span> connectWifiUuid, <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
 
-<!-- addNewWifi -->
-<h3 id="addNewWifi">addNewWifi <span class="tag fn">函数</span></h3>
-<p>1.3.0 起。通过设备热点为<b>已注册</b>设备更换 Wi-Fi 网络（仅 <code>WIFI</code>，需先以 <code>OlliConnectionType.WIFI</code> 调用 <code>connect</code>；<code>getWifiList</code> 可选）。只发送 <code>ssid</code> 和 <code>password</code>，不发送 token 或服务器信息。设备报告已连上网络即成功；随后与 WIFI 下的 <code>setupDevice</code> 相同，SDK 关闭设备热点、等待 2 秒并释放网络后才返回。失败时保留连接，固件错误码在 <code>deviceCode</code> 中。通过 BLUETOOTH 调用返回 <code>INVALID_ARGUMENT</code>（请使用 <a href="#changeWifi"><code>changeWifi</code></a>）。<code>timeout</code>：<code>null</code> = 60 000 ms。</p>
-<div class="sig"><div class="lbl">Kotlin</div>
-<pre><span class="k">suspend fun</span> addNewWifi(
-    ssid: <span class="t">String</span>,
-    password: <span class="t">String</span>,
-    timeout: <span class="t">Long</span>? = <span class="k">null</span>,
-    retryCount: <span class="t">Int</span> = <span class="s">0</span>,
-): <span class="t">OlliResult</span>&lt;<span class="t">Unit</span>&gt;</pre></div>
-<div class="sig"><div class="lbl">Java</div>
-<pre><span class="k">static</span> <span class="t">OlliCancellable</span> addNewWifi(<span class="t">String</span> ssid, <span class="t">String</span> password, <span class="t">Long</span> timeout, <span class="k">int</span> retryCount,
-                                  <span class="t">OlliCallback</span>&lt;<span class="t">Unit</span>&gt; callback)</pre></div>
-
 <!-- isConnected -->
 <h3 id="isConnected">isConnected <span class="tag fn">函数</span></h3>
 <p>应用是否仍与设备连接：<code>connect</code> 已成功且连接仍然有效（BLUETOOTH：BLE 链路仍开启；WIFI：手机仍在设备 AP 上）。开销小且线程安全——可在 UI 中调用，例如在第 3、4 步之前检查，以便把用户带回第 2 步。</p>
@@ -621,7 +605,6 @@ OlliDeviceSetup.removeConnectionListener(connectionListener);  <span class="c">/
   <tr><td><code>GET_WIFI_LIST</code></td><td>第 3 步 · <code>getWifiList</code></td></tr>
   <tr><td><code>SETUP_DEVICE</code></td><td>第 4 步 · <code>setupDevice</code></td></tr>
   <tr><td><code>CHANGE_WIFI</code></td><td><code>changeWifi</code></td></tr>
-  <tr><td><code>ADD_NEW_WIFI</code></td><td><code>addNewWifi</code></td></tr>
 </table>
 
 <h2 id="OlliDevice">OlliDevice <span class="tag cls">data class</span></h2>

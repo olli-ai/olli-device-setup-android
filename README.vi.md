@@ -243,11 +243,6 @@ mật khẩu AP của thiết bị không phải mặc định `"password"`); kh
 `changeWifi(...)` chuyển thiết bị đã đăng ký sang mạng Wifi khác (tham số giống `setupDevice`, thành công
 khi thiết bị kết nối được vào mạng).
 
-`addNewWifi(ssid, password)` (từ 1.3.0, chỉ WIFI) cũng đổi Wifi cho thiết bị đã đăng ký nhưng chỉ gửi
-SSID và mật khẩu (không gửi token hay thông tin server). Gọi sau `connect` với `OlliConnectionType.WIFI`;
-thành công khi thiết bị vào được mạng, rồi tắt access point của thiết bị như `setupDevice`. Qua
-BLUETOOTH trả về `INVALID_ARGUMENT`.
-
 Quy tắc:
 
 - Mỗi lúc chỉ chạy một thao tác: gọi thêm khi đang chạy sẽ trả về `BUSY`.
